@@ -34,10 +34,12 @@ function measure() {
 function center(file, i, tag, axes) {
   // These panels have no ordinary axes frame. Use their grid or column edges.
   if (file === "References/Columns/proof.svg") return 1080 * (i + .5) / 3;
-  if (file.endsWith("/material-catalogue.svg")) return 1080 * (125 + 545*i + 257) / 1200;
-  if (file === "Supplements/Reactions/fields.svg") return 1080 * (.032 + .51*(i%2) + .428/2);
+  if (file.endsWith("/material-catalogue.svg")) return 1080 * (.25 + i*.5);
+  if (file === "Supplements/Reactions/fields.svg") return 1.25 * (52+181+432*(i%2));
   if (file.endsWith("/grid.svg") && i === 0) return 540;
-  if (file.endsWith("/patterns.svg") && i < 4) return 1080 * (.037 + .245*i + .191/2);
+  if (file.endsWith("/patterns.svg") && i < 4) return 1.25 * (108+115+432*(i%2));
+  if (file.endsWith("/assembly.svg") && i === 1) return 1.25 * (432+90+156);
+  if (file.endsWith("/deluxe.svg") && i < 2) return 1080 * (.25+i*.5);
   if (file.endsWith("/transfer.svg")) return axes["axes_" + (2*i+2)];
   return axes[tag.axis || "axes_" + (i+1)];
 }

@@ -43,18 +43,18 @@ LINKS = (
 CUT_LAYOUT = (
     ("step_left", 91, 26, "Left update", "common"),
     ("step_right", 259, 26, "Right update", "common"),
-    ("pair_left", 91, 116, "Left after two steps", "common"),
-    ("pair_right", 259, 116, "Right after two steps", "common"),
+    ("pair_left", 91, 116, "Left, step two", "common"),
+    ("pair_right", 259, 116, "Right, step two", "common"),
     ("gain_upper", 91, 206, "Upper bound", "common"),
     ("gain_lower", 259, 206, "Attaining input", "common"),
     ("exact_gain", 175, 301, "Exact two-step norm", "common"),
-    ("right_dominates", 436, 26, "Right peak dominates", "sweep"),
-    ("left_dominates", 600, 26, "Left peak dominates", "sweep"),
+    ("right_dominates", 436, 26, "Right dominates", "sweep"),
+    ("left_dominates", 600, 26, "Left dominates", "sweep"),
     ("before", 436, 116, "Strict decrease", "sweep"),
     ("after", 600, 116, "Strict increase", "sweep"),
     ("strict_outside", 518, 301, "Exclude other cuts", "sweep"),
     ("admissible", 775, 26, "Crossing in range", "edge"),
-    ("neighbors", 775, 206, "Two legal candidates", "edge"),
+    ("neighbors", 775, 206, "Two candidates", "edge"),
     ("minimizers", 259, 436, "All minimizers, including ties", "result"),
     ("optimal", 600, 436, "Minimum over all legal cuts", "result"),
 )
@@ -108,6 +108,7 @@ def check(layout=LAYOUT, links=LINKS, stem="weighted_proof"):
         assert abs(page.width-W)<.01 and abs(page.height-H)<.01
         assert all(c["fontname"].split("+")[-1] in
                    ["TimesNewRomanPSMT","TimesNewRomanPS-BoldMT"] for c in page.chars)
+        assert min(c["size"] for c in page.chars) >= 18.2
         assert all(0<=c["x0"]<=c["x1"]<=W and 0<=c["top"]<=c["bottom"]<=H for c in page.chars)
         labels=page.extract_text()
         for _,_,_,label,_ in layout:
@@ -163,7 +164,7 @@ def draw(preview, layout=LAYOUT, links=LINKS, stem="weighted_proof"):
                           edgecolor="white",linewidth=.7,zorder=3)
         marker.set_gid("node-"+names[a].replace(".","-"))
         ax.text(x,y+17,label,va="center",ha="center",weight="bold" if heavy else "normal",
-                fontsize=15 if heavy else 14,color=tint[a] if heavy else "black")
+                fontsize=19 if heavy else 18.25,color=tint[a] if heavy else "black")
     fig.canvas.draw()
     labels=[t.get_window_extent().padded(2.5) for t in ax.texts]
     for i,box in enumerate(labels):

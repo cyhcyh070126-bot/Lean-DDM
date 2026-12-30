@@ -77,6 +77,9 @@ def plot():
     fig.legend(*ax.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .012),
                ncol=2, frameon=False, columnspacing=3, handlelength=3)
     paper.finish(fig, data_colors=(BLUE, ORANGE, "#654176", "#5b447f"))
+    from Visualization.study_plates import compose
+    path = HERE.parents[1]/"docs/figures/first-exchange-mobile.svg"
+    compose(fig, 23, path if "--write" in sys.argv else None)
     for text in fig.findobj(matplotlib.text.Text):
         if text.get_text() and text.get_visible():
             box = text.get_window_extent()

@@ -136,7 +136,7 @@ for name, x in trials.items():
 
 ## Finite catalogue check
 
-[![The two correction bounds for all material and starting-trace combinations.](figures/material-catalogue.svg)](figures/material-catalogue.pdf?raw=1)
+<p align="center"><a href="figures/material-catalogue.pdf?raw=1"><picture><source media="(max-width: 680px)" srcset="figures/material-catalogue-mobile.svg"><img src="figures/material-catalogue.svg" width="1080" alt="The two correction bounds for all material and starting-trace combinations."></picture></a></p><p><strong>Fig. 1.</strong> Each row fixes one of 16 materials. Across seven starts per row, the bounds certify 3 reference corrections and 112 conditioned ones.</p>
 
 [Cell-by-cell record](../Visualization/catalogue.csv) · [Vector drawing](figures/material-catalogue.pdf?raw=1) · [Exact calculations and plot](../Visualization/catalogue.py)
 

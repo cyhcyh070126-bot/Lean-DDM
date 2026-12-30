@@ -130,7 +130,11 @@ def draw():
                 ms=[6, 9, 4.5][k], drawstyle="steps-post")
         bars = bx.bar(np.arange(3)+(k-1)*.266, totals[k], width=.234, color=col,
                       label=NAMES[k])
-        bx.bar_label(bars, padding=3, fontsize=12.8, color=INK)
+        labels = bx.bar_label(bars, padding=3, fontsize=12.8, color=INK)
+        if k == 2:
+            # Neighbouring three-digit counts share nearly the same height.
+            for number in labels[1:]:
+                number.set_position((0, 23))
     ax.set(xlabel="Trace update", ylabel="Cumulative Newton calls", xticks=range(0,11,2),
            yticks=range(6), ylim=(-.28,5.54), xlim=(-.4,10.4))
     ax.annotate("Both hybrids", (8.55,2), xytext=(7.95,.36), ha="center", fontsize=13,
@@ -142,6 +146,9 @@ def draw():
                         bbox_to_anchor=(.51,.006), ncol=3, frameon=False,
                         columnspacing=2, fontsize=14, handlelength=1.6, handleheight=.75)
     paper.finish(fig)
+    from Visualization.study_plates import compose
+    compose(fig, 54, nl.HERE/"nonlinear-mobile.svg" if "--write" in sys.argv else None)
+    legend, = fig.legends
     rd = fig.canvas.get_renderer()
     for a in fig.axes:
         box = a.get_tightbbox(rd)

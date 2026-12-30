@@ -47,13 +47,13 @@ const fs=require('node:fs'),path=require('node:path');
       emit('</svg>');
       return out.join('\n')+'\n'
     });
-    fs.writeFileSync('schwarz.svg',svg);
+    require("node:child_process").execFileSync(process.env.PYTHON || "python",["network_sheet.py"],{input:svg});
     await page.setViewportSize({width:980,height:855});
     await page.goto(pathToFileURL(path.resolve('schwarz.svg')).href);
     const stats=await page.evaluate(()=>{
       const labels=[...document.querySelectorAll('text')].map(el=>el.getBBox());
       const bad=labels.filter(p=>p.x<0||p.x+p.width>980||p.y<0||p.y+p.height>855||
-        (p.x<500?p.x+p.width>191:p.x<789));
+        (p.x<500?p.x+p.width>199:p.x<781));
       return [labels.length,bad.length,document.querySelectorAll('path').length];
     });
     const meta=JSON.parse(fs.readFileSync('manifest.json','utf8'));

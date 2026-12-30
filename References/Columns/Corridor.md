@@ -91,12 +91,12 @@ See [the perturbation theorem](ColumnCut.lean#L1148) and [the sharp example](Col
   <a href="movement.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/movement-mobile.svg">
-      <img src="movement.svg" alt="Three linear gains and eleven minimum movement budgets">
+      <img src="movement.svg" width="1080" alt="Three linear gains and eleven minimum movement budgets">
     </picture>
   </a>
 </p>
 
-The [original grid and residual enclosures](ColumnCut.md#discretization-and-independent-checks) supply two-sided rational bounds on each retained value. The test uses two updates, zero reference and input radius $r$. Gains are errors divided by $r$. The allowance $s$ is the largest permitted change in the last retained column between adjacent rows.
+**Fig. 1.** The [original grid and residual enclosures](ColumnCut.md#discretization-and-independent-checks) supply two-sided rational bounds on each retained value. The test uses two updates, zero reference and input radius $r$. Gains are errors divided by $r$. The allowance $s$ is the largest permitted change in the last retained column between adjacent rows. Panel (a) reports the largest two-step gain. Panel (b) varies the input radius $t$.
 
 | Linear test at unit radius | Lower bound | Upper bound | A feasible boundary for the upper bound |
 |---|---:|---:|---|

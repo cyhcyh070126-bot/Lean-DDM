@@ -261,7 +261,7 @@ z
    </g>
    <g id="text_1">
     <!-- Row inequality -->
-    <g transform="translate(60.032031 51.350156) scale(0.14 -0.14)">
+    <g transform="translate(46.988184 52.367168) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-52" d="M 4325 0 
 L 3194 0 
@@ -687,7 +687,7 @@ z
    </g>
    <g id="text_2">
     <!-- Weighted maximum -->
-    <g transform="translate(266.2125 51.350156) scale(0.14 -0.14)">
+    <g transform="translate(248.973437 52.367168) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-57" d="M 5991 4238 
 L 5991 4122 
@@ -1012,7 +1012,7 @@ z
    </g>
    <g id="text_3">
     <!-- Patch equations -->
-    <g transform="translate(499.869375 51.363281) scale(0.14 -0.14)">
+    <g transform="translate(486.472578 52.384277) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-50" d="M 1313 1984 
 L 1313 750 
@@ -1136,7 +1136,7 @@ z
    </g>
    <g id="text_4">
     <!-- Local estimate -->
-    <g transform="translate(61.989844 135.363281) scale(0.14 -0.14)">
+    <g transform="translate(49.540332 136.384277) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-4c" d="M 3669 1172 
 L 3772 1150 
@@ -1203,7 +1203,7 @@ z
    </g>
    <g id="text_5">
     <!-- Patch contraction -->
-    <g style="fill: #164972" transform="translate(266.139453 135.362109) scale(0.15 -0.15)">
+    <g style="fill: #164972" transform="translate(250.976641 136.258672) scale(0.19 -0.19)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-50" d="M 1728 1919 
 L 1728 744 
@@ -1513,7 +1513,7 @@ z
    </g>
    <g id="text_6">
     <!-- Unique local solve -->
-    <g style="fill: #164972" transform="translate(486.080078 135.479297) scale(0.15 -0.15)">
+    <g style="fill: #164972" transform="translate(470.634766 136.407109) scale(0.19 -0.19)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-55" d="M 150 4238 
 L 2338 4238 
@@ -1764,7 +1764,7 @@ z
    </g>
    <g id="text_7">
     <!-- Ordered visits -->
-    <g transform="translate(63.535312 219.363281) scale(0.14 -0.14)">
+    <g transform="translate(51.554961 220.384277) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-4f" d="M 2341 4334 
 Q 3166 4334 3770 3707 
@@ -1869,7 +1869,7 @@ z
    </g>
    <g id="text_8">
     <!-- Additive estimate -->
-    <g transform="translate(273.427969 219.363281) scale(0.14 -0.14)">
+    <g transform="translate(258.379316 220.384277) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-41" d="M 2928 1419 
 L 1288 1419 
@@ -1928,7 +1928,7 @@ z
    </g>
    <g id="text_9">
     <!-- Exact correction -->
-    <g transform="translate(497.942187 219.363281) scale(0.14 -0.14)">
+    <g transform="translate(483.960352 220.384277) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-45" d="M 1338 4006 
 L 1338 2331 
@@ -1998,7 +1998,7 @@ z
    </g>
    <g id="text_10">
     <!-- Successive estimate -->
-    <g transform="translate(47.208906 303.363281) scale(0.14 -0.14)">
+    <g transform="translate(30.272324 304.384277) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-53" d="M 2934 4334 
 L 2934 2869 
@@ -2072,7 +2072,7 @@ z
    </g>
    <g id="text_11">
     <!-- Geometric decay -->
-    <g transform="translate(275.385781 303.350156) scale(0.14 -0.14)">
+    <g transform="translate(260.931465 304.367168) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-47" d="M 3928 4334 
 L 4038 2997 
@@ -2150,7 +2150,7 @@ z
    </g>
    <g id="text_12">
     <!-- Successive limit -->
-    <g style="fill: #006e6a" transform="translate(52.799219 387.362109) scale(0.15 -0.15)">
+    <g style="fill: #006e6a" transform="translate(39.412344 388.258672) scale(0.19 -0.19)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-53" d="M 3006 4334 
 L 3041 2922 
@@ -2275,7 +2275,7 @@ z
    </g>
    <g id="text_13">
     <!-- Additive limit -->
-    <g style="fill: #006e6a" transform="translate(278.628125 387.362109) scale(0.15 -0.15)">
+    <g style="fill: #006e6a" transform="translate(266.795625 388.258672) scale(0.19 -0.19)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-41" d="M 2663 1206 
 L 1166 1206 
@@ -2369,7 +2369,7 @@ z
    </g>
    <g id="text_14">
     <!-- Both exact iterations converge -->
-    <g style="fill: #164972" transform="translate(447.150391 466.465234) scale(0.15 -0.15)">
+    <g style="fill: #164972" transform="translate(421.323828 467.389297) scale(0.19 -0.19)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-42" d="M 2847 2247 
 Q 3450 2106 3694 1906 
@@ -2558,7 +2558,7 @@ z
    </g>
    <g id="text_15">
     <!-- Positive weights -->
-    <g transform="translate(497.914844 387.350156) scale(0.14 -0.14)">
+    <g transform="translate(483.924707 388.367168) scale(0.1825 -0.1825)">
      <use xlink:href="#TimesNewRomanPSMT-50"/>
      <use xlink:href="#TimesNewRomanPSMT-6f" transform="translate(55.615234 0)"/>
      <use xlink:href="#TimesNewRomanPSMT-73" transform="translate(105.615234 0)"/>
@@ -2584,7 +2584,7 @@ z
    </g>
    <g id="text_16">
     <!-- Comparison rows -->
-    <g transform="translate(494.418125 303.363281) scale(0.14 -0.14)">
+    <g transform="translate(479.366484 304.384277) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-43" d="M 3853 4334 
 L 3950 2894 
@@ -2695,7 +2695,7 @@ z
    </g>
    <g id="text_17">
     <!-- Stationary mode -->
-    <g transform="translate(708.925781 135.350156) scale(0.14 -0.14)">
+    <g transform="translate(694.938965 136.367168) scale(0.1825 -0.1825)">
      <use xlink:href="#TimesNewRomanPSMT-53"/>
      <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(55.615234 0)"/>
      <use xlink:href="#TimesNewRomanPSMT-61" transform="translate(83.398438 0)"/>
@@ -2720,7 +2720,7 @@ z
    </g>
    <g id="text_18">
     <!-- Failure at equality -->
-    <g transform="translate(704.071719 219.350156) scale(0.14 -0.14)">
+    <g transform="translate(688.611348 220.367168) scale(0.1825 -0.1825)">
      <defs>
       <path id="TimesNewRomanPSMT-46" d="M 1309 4006 
 L 1309 2341 
@@ -2802,7 +2802,7 @@ z
    </g>
    <g id="text_19">
     <!-- Two-site witness -->
-    <g style="fill: #b5440d" transform="translate(702.846875 303.362109) scale(0.15 -0.15)">
+    <g style="fill: #b5440d" transform="translate(688.939375 304.258672) scale(0.19 -0.19)">
      <defs>
       <path id="TimesNewRomanPS-BoldMT-54" d="M 4038 4238 
 L 4038 3091 
@@ -2918,8 +2918,8 @@ z
 <polyline data-from="SchwarzPatch.shrink" data-to="WeightedSweep.visits" points="306,139 212,160 212,489 115,522" fill="none" stroke="#006e6a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-sweep)"/>
 <polyline data-from="WeightedSweep.visits" data-to="WeightedSweep.multiplicative" points="108,559 108,604" fill="none" stroke="#006e6a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-sweep)"/>
 <polyline data-from="WeightedSweep.multiplicative" data-to="SchwarzRate.successive_limit" points="108,643 108,688" fill="none" stroke="#006e6a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-sweep)"/>
-<polyline data-from="SchwarzPatch.shrink" data-to="WeightedSweep.additive" points="334,108 408,108 408,492 332,522" fill="none" stroke="#006e6a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-sweep)"/>
-<polyline data-from="WeightedSweep.additive" data-to="SchwarzRate.parallel_limit" points="334,528 406,528 406,675 334,696" fill="none" stroke="#006e6a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-sweep)"/>
+<polyline data-from="SchwarzPatch.shrink" data-to="WeightedSweep.additive" points="334,108 425,108 425,492 332,522" fill="none" stroke="#006e6a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-sweep)"/>
+<polyline data-from="WeightedSweep.additive" data-to="SchwarzRate.parallel_limit" points="334,528 425,528 425,675 334,696" fill="none" stroke="#006e6a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-sweep)"/>
 <polyline data-from="SchwarzRate.limit" data-to="SchwarzRate.parallel_limit" points="324,643 324,688" fill="none" stroke="#006e6a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-sweep)"/>
 <polyline data-from="SchwarzRate.limit" data-to="SchwarzRate.successive_limit" points="311,643 116,688" fill="none" stroke="#006e6a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-sweep)"/>
 <polyline data-from="SchwarzRate.successive_limit" data-to="HSchwarz.full" points="121,727 208,782" fill="none" stroke="#006e6a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-sweep)"/>
@@ -2929,7 +2929,7 @@ z
 <polyline data-from="SchwarzEndpoint.obstruction" data-to="SchwarzEndpoint.sharp" points="108,391 108,436" fill="none" stroke="#b5440d" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-edge)"/>
 <polyline data-from="WeightedRows.split" data-to="WeightedRows.scaling" points="324,391 324,436" fill="none" stroke="#164972" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-common)"/>
 <polyline data-from="WeightedRows.scaling" data-to="HSchwarz.full" points="306,475 237,498 237,739 217,780" fill="none" stroke="#164972" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-common)"/>
-<polyline data-from="SchwarzPatch.exact_patch" data-to="HSchwarz.full" points="334,276 391,276 391,763 227,788" fill="none" stroke="#164972" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-common)"/>
+<polyline data-from="SchwarzPatch.exact_patch" data-to="HSchwarz.full" points="334,276 414,276 414,763 227,788" fill="none" stroke="#164972" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#tip-common)"/>
 <circle cx="108" cy="24" r="4" fill="#164972"/>
 <use xlink:href="#text_1" transform="translate(5 -7)"/>
 <circle cx="324" cy="24" r="4" fill="#164972"/>

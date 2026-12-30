@@ -4,9 +4,9 @@
 
 On a one-dimensional grid, two numbers determine the squared error of an entire **reconstructed** field. An interior change to a separately supplied field can escape the same interface check. The distinction matters when a solver predicts both interface values and a volume field.
 
-[![Eight-node ramp problem. Inexact and exact traces produce different reconstructions. A unit defect on the first interior node leaves the trace unchanged in both panels.](../../Experiments/Figures/fields.svg)](../../Experiments/Figures/README.md#7-reconstructing-the-global-field)
+<p align="center"><a href="../../Experiments/Figures/README.md#7-reconstructing-the-global-field"><picture><source media="(max-width: 680px)" srcset="../../Experiments/Figures/fields-mobile.svg"><img src="../../Experiments/Figures/fields.svg" width="1080" alt="Eight-node ramp problem. Inexact and exact traces produce different reconstructions. A unit defect on the first interior node leaves the trace unchanged in both panels."></picture></a></p>
 
-**An eight-node test.** Take unit stiffness, $f_j=j/9$, homogeneous end values and $k=3$. Dotted lines mark nodes 3 and 6. Nodes 4 and 5 belong to both patches. Each patch receives one of the two trial values as an artificial boundary condition. The assembled field retains the first four rows from the left and the last four from the right. The orange diamond replaces just the first interior value by that value plus one.
+**Fig. 1. An eight-node test.** Take unit stiffness, $f_j=j/9$, homogeneous end values and $k=3$. Dotted lines mark nodes 3 and 6. Nodes 4 and 5 belong to both patches. Each patch receives one of the two trial values as an artificial boundary condition. The assembled field retains the first four rows from the left and the last four from the right. The orange diamond replaces just the first interior value by that value plus one. The abscissa $i$ indexes the nodes.
 
 | Input $y$ | Reduced residual $g$ | Predicted squared error of the reconstruction | Direct comparison with the global solve | Squared error after the interior change |
 | --- | --- | ---: | ---: | ---: |

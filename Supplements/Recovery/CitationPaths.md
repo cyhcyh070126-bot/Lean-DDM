@@ -4,7 +4,7 @@
 
 A paper can cite an earlier method and use a different transmission condition. The diagram follows selected **citing → cited** links. The tables locate all 40 links checked for this sample. Each page number counts from the start of the **citing PDF**, including any cover. The entry column opens that file at the reference. The other two columns lead to the mathematical passages checked in each work.
 
-```mermaid
+<p id="chapter-route-42" align="center"><a href="../../Visualization/routes/chapter-route-42.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-42-mobile.svg"><img src="../../Visualization/routes/chapter-route-42.svg" width="1080" alt="Citation paths to alternating Schwarz"></picture></a></p><p><strong>Fig. A1.</strong> Citation paths to alternating Schwarz. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     ghosh["Ghosh · inexact Schwarz (2026)"] --> reusken["Reusken · Schwarz–Fourier (2025)"]
     reusken --> cg["Ciaramella & Gander · Part III (2018)"]
@@ -16,7 +16,7 @@ flowchart TD
     gander["Gander · survey (2008)"] --> one
     gander --> three
     gander --> old["Schwarz · alternating solves (1870)"]
-```
+```</pre></details>
 
 ### Transfer of the original argument
 

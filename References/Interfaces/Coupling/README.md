@@ -11,7 +11,7 @@ A learned field supplies a reaction to a finite element (FE) solver across a com
   </a>
 </p>
 
-**Antiplane shear.** Two triangular meshes with ten and eight divisions along the interface carry a common trace. The left material has a cubic stress contribution. The learned interior field in (b) induces a reaction by element assembly. The right subdomain is solved by static condensation. The first two panels use one displacement scale. Panel (c) interpolates the absolute errors at the nodes of each mesh. The interface values on the left are interpolated from the right. This is model 9, load 4 in [the case table](data/shear_cases.csv).
+**Fig. 1. Antiplane shear.** Two triangular meshes with ten and eight divisions along the interface carry a common trace. The left material has a cubic stress contribution. The learned interior field in (b) induces a reaction by element assembly. The right subdomain is solved by static condensation. The first two panels use one displacement scale. Panel (c) interpolates the absolute errors at the nodes of each mesh. The interface values on the left are interpolated from the right. This is model 9, load 4 in [the case table](data/shear_cases.csv). $x$ and $y$ are the mesh coordinates and $u$ is the antiplane displacement.
 
 ## Equilibrium and accuracy
 
@@ -42,7 +42,7 @@ A returned trace must satisfy two independent tolerances. We use the trace norm 
   </a>
 </p>
 
-**High accuracy in the learned equation.** Model 1, load 3. Fixed relaxation, Aitken and IQN-ILS all reach the proxy tolerance in (b). The physical residual in (c) remains near 0.01946 of the load. The trace error in (d) settles near 1.855%. Both the step and the trace error use the norm of the FE trace as denominator. A step starts at iteration 1. The horizontal lines in (b) and (d) mark different tolerances. The temporary dip in (d) illustrates why the exclusion below concerns *simultaneous* acceptance.
+**Fig. 2. High accuracy in the learned equation.** Model 1, load 3. Fixed relaxation, Aitken and IQN-ILS all reach the proxy tolerance in (b). The physical residual in (c) remains near 0.01946 of the load. The trace error in (d) settles near 1.855%. Both the step and the trace error use the norm of the FE trace as denominator. A step starts at iteration 1. The horizontal lines in (b) and (d) mark different tolerances. The temporary dip in (d) illustrates why the exclusion below concerns *simultaneous* acceptance. $k$ counts Schwarz iterations. Step length measures the change in the interface displacement.
 
 Twelve fitted maps and five loads per map give 60 deterministic cases. For each map we reconstruct the actual finite element operators, enclose the exact-real iteration for the stored coefficients and check the following alternatives.
 
@@ -65,7 +65,7 @@ Twelve fitted maps and five loads per map give 60 deterministic cases. For each 
   </a>
 </p>
 
-**Three distinct errors.** The horizontal coordinate of (a) is the relative full-field prediction error at $z$. The common force coordinate is $\lVert e(z)\rVert/\lVert f\rVert$. The ordinate of (b) is the error of the proxy trace relative to $z$. The diagonal denotes equal relative errors. Forty of the 60 problems have nonmatching meshes. The points correspond to test loads, including 42 with reference trace norm above the training radius. The harmonic labels identify the second sine term in the imposed load.
+**Fig. 3. Three distinct errors.** The horizontal coordinate of (a) is the relative full-field prediction error at $z$. The common force coordinate is $\lVert e(z)\rVert/\lVert f\rVert$. The ordinate of (b) is the error of the proxy trace relative to $z$. The diagonal denotes equal relative errors. Forty of the 60 problems have nonmatching meshes. The points correspond to test loads, including 42 with reference trace norm above the training radius. The harmonic labels identify the second sine term in the imposed load.
 
 ## Results and proofs
 

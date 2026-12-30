@@ -129,14 +129,16 @@ def render(dest, preview=None):
             "Diffusivity on nonmatching P1 grids", "Trace correction for seed 617",
             "Error bounds for five trials", "Repeated queries at updated centers"]):
         paper.header(ax, letter, name, pad=24)
+    from Visualization.study_plates import compose
     paper.finish(fig)
+    compose(fig, 48, dest.with_name(dest.stem+"-mobile.svg"))
     renderer = fig.canvas.get_renderer()
     boxes = [ax.get_tightbbox(renderer) for ax in axs]
     for i, box in enumerate(boxes):
         assert 0 < box.x0 < box.x1 < fig.bbox.width and 0 < box.y0 < box.y1 < fig.bbox.height
         assert not any(box.overlaps(other) for other in boxes[:i])
-        legend = axs[i].get_legend().get_window_extent(renderer)
-        # The mobile layout crops at the midpoint of the original canvas.
+        legend = fig.legends[i].get_window_extent(renderer)
+        # Each legend must fit in its own column.
         split = fig.bbox.width / 2
         assert (i % 2) * split + 5 < legend.x0 < legend.x1 < (i % 2 + 1) * split - 5
         assert legend.y1+3 < axs[i].xaxis.label.get_window_extent(renderer).y0

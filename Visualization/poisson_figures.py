@@ -233,8 +233,8 @@ def reference(mesh,ref):
     a.axvline(1,color=tf.INK,ls="--",lw=1)
     a.text(.43,.48,r"$\Omega_L$",fontsize=21,ha="center",color=tf.GREEN)
     a.text(1.56,.48,r"$\Omega_R$",fontsize=21,ha="center",color=COL[0])
-    a.text(.2,.8,r"$u=0$ on $\partial\Omega$")
-    a.text(1.3,.15,r"$-\Delta u=f$")
+    a.text(.10,.8,r"$u=0$ on $\partial\Omega$")
+    a.text(1.19,.15,r"$-\Delta u=f$")
     b.triplot(mesh,lw=.34,color="#687f98",rasterized=True)
     b.axvline(1,color=tf.RUST,lw=1.6)
     surface(c,mesh,ref)
@@ -244,7 +244,7 @@ def reference(mesh,ref):
     scale = Normalize(0,5)
     d.tripcolor(mesh,facecolors=flux,cmap="magma",norm=scale,shading="flat",rasterized=True)
     bar(fig,[.094,.114,.35,.017],FIELD,r"Field value",[0,.3,.6,.9,1.2])
-    bar(fig,[.60,.114,.35,.017],scale,r"Flux magnitude",range(6),"magma")
+    bar(fig,[.60,.114,.35,.017],scale,r"Flux magnitude",np.linspace(0, 5, 5),"magma")
     return fig
 
 
@@ -274,37 +274,9 @@ def comparison(mesh,ref,arrays,neural=False):
             else:
                 surface(ax,mesh,delta if neural else delta*1e9,err,"magma")
     bar(fig,[.168,.10,.422,.017],FIELD,"Field value",[0,.3,.6,.9,1.2])
-    ticks = [1e-10,1e-7,1e-4,.1] if neural else range(0,11,2)
+    ticks = [1e-10,1e-7,1e-4,.1] if neural else np.linspace(0, 10, 5)
     desc = "Absolute error"
     bar(fig,[.746,.10,.211,.017],err,desc,ticks,"magma")
-    return fig
-
-
-def narrow_comparison(mesh, ref, arrays):
-    """Pair the two fields on phones and place the error below them, next to both scales."""
-    width, step = 7.2, 5.55
-    height = step*len(METHODS)
-    fig = plt.figure(figsize=(width, height))
-    err = Normalize(0, 10)
-    for i, (method, k, values) in enumerate(zip(METHODS, SWEEPS, arrays, strict=True)):
-        top = step*i
-        fig.text(.5, 1-(top+.26)/height, method, ha="center", va="center",
-                 fontsize=18, weight="bold")
-        for j, (x, offset, title, data) in enumerate([
-                (.093, 1.11, "Global FE", ref),
-                (.595, 1.11, f"After {k} sweeps", values),
-                (.093, 3.55, "Absolute error", abs(values-ref)*1e9)]):
-            h = .365*width/2
-            ax = fig.add_axes([x, 1-(top+offset+h)/height, .365, h/height])
-            label(ax, 3*i+j, title)
-            if j == 2:
-                surface(ax, mesh, data, err, "magma")
-            else:
-                surface(ax, mesh, data)
-        bar(fig, [.595, 1-(top+3.33)/height, .365, .10/height],
-            FIELD, "Field value", [0, .3, .6, .9, 1.2])
-        bar(fig, [.595, 1-(top+4.58)/height, .365, .10/height],
-            err, "Absolute error", range(0, 11, 2), "magma")
     return fig
 
 
@@ -493,17 +465,24 @@ def figures(*, with_mobile=False):
     mesh,ref,learned,D,g,fields,pairs,traces,pred,meas = solve_mesh(groups)
     sample,ratio = decisions()
     print("714 Poisson sweeps, 62 assembled reconstructions, 504 reaction records and 29 decisions checked.")
-    yield "reference", reference(mesh,ref)
-    snapshots = [fields[i,k] for i,k in enumerate(SWEEPS)]
-    yield "comparison", comparison(mesh,ref,snapshots)
-    if with_mobile:
-        yield "comparison-mobile", narrow_comparison(mesh, ref, snapshots)
-    yield "schwarz", schwarz(mesh,pairs,fields)
-    yield "transmission", transmission(mesh,D,g,fields,traces)
-    yield "rates", rates(groups,pred,meas)
-    yield "stress", stress(groups)
-    yield "matched", comparison(mesh,ref,learned,True)
-    yield "decisions", guards(sample,ratio)
+    snapshots = [fields[i, k] for i, k in enumerate(SWEEPS)]
+    plots = [
+        ("reference", reference, (mesh, ref)),
+        ("comparison", comparison, (mesh, ref, snapshots)),
+        ("schwarz", schwarz, (mesh, pairs, fields)),
+        ("transmission", transmission, (mesh, D, g, fields, traces)),
+        ("rates", rates, (groups, pred, meas)),
+        ("stress", stress, (groups,)),
+        ("matched", comparison, (mesh, ref, learned, True)),
+        ("decisions", guards, (sample, ratio)),
+    ]
+    from journal import mesh_plate
+    for i, (name, draw, data) in enumerate(plots, 15):
+        for mobile in range(1+int(with_mobile)):
+            fig = draw(*data)
+            tf.paper.finish(fig, data_colors=(tf.BLUE, tf.RUST, tf.GREEN, COL[0]))
+            yield name+("-mobile" if mobile else ""), mesh_plate(fig, i, bool(mobile))
+
 
 def check_layout(fig,name):
     fig.canvas.draw()
@@ -524,8 +503,7 @@ def check_layout(fig,name):
                 gap = max(h.x0-b.x1, b.x0-h.x1, h.y0-b.y1, b.y0-h.y1)
                 assert gap*1080/fig.bbox.width >= 12, (name, ax.header[0].get_text(), gap)
         boxes.append(box)
-    if name == "comparison-mobile":
-        boxes.extend(t.get_window_extent(renderer) for t in fig.texts)
+    boxes.extend(t.get_window_extent(renderer) for t in fig.texts)
     boxes.extend(lg.get_window_extent(renderer) for lg in fig.legends)
     for i,box in enumerate(boxes):
         assert box.x0>0 and box.y0>0 and box.x1<fig.bbox.width and box.y1<fig.bbox.height, (name,i,box)
@@ -576,8 +554,8 @@ def print_page(pdf,fig,name):
     heading,caption,source = PAGES[name]
     index = list(PAGES).index(name)+1
     w,h = fig.get_size_inches()
-    width,height = 13.1,h+2.13
-    bottom = 1.40
+    width, height = w, h+234/72
+    bottom = 174/72
     left = (width-w)/2
     legends = [leg.get_bbox_to_anchor().transformed(fig.transFigure.inverted())
                for leg in fig.legends]
@@ -588,38 +566,49 @@ def print_page(pdf,fig,name):
                          w*pos.width/width,h*pos.height/height])
     for leg,pos in zip(fig.legends,legends):
         leg.set_bbox_to_anchor(((left+w*pos.x0)/width,(bottom+h*pos.y0)/height))
-    fig.text(.052,1-.48/height,heading,color=tf.paper.INK,fontsize=21,weight="bold")
-    fig.text(.95,1-.45/height,f"Lean-DDM    /    {index:02d}",ha="right",
-             color=tf.paper.INK,weight="bold",fontsize=13)
-    # Balance the caption by measured line width and keep quantities together.
+    for t in fig.texts:
+        x, y = t.get_position()
+        t.set_position((x, (bottom+h*y)/height))
+    fw, fh = width*72, height*72
+    fig.text(18/fw, 1-36/fh, heading, color="black", fontsize=23, weight="bold")
+    fig.text(1-18/fw, 1-36/fh, f"Lean-DDM    /    {index:02d}", ha="right",
+             color="black", weight="bold", fontsize=16)
+    # Keep the units with their values. Centre the figures and justify the caption.
     from matplotlib.font_manager import FontProperties
-    font = FontProperties(family=tf.paper.FACE, size=13.5)
+    font = FontProperties(family=tf.paper.FACE, size=18)
     rd = fig.canvas.get_renderer()
-    words = caption.split()
+
     def length(line):
-        return rd.get_text_width_height_descent(line, font, False)[0]
-    options = []
-    for n in range(1,len(words)):
-        if words[n-1] in {"×","a","the","of","at","and","to","in","by","for"} or words[n]=="×":
+        return rd.get_text_width_height_descent(line, font, False)[0]*72/fig.dpi
+
+    lines = []
+    words = []
+    for word in [f"Fig. {index}.", *caption.split()]:
+        if length(" ".join(words+[word])) > fw-42:
+            lines.append(words)
+            words = []
+            if lines[-1][-1] == "×" or word == "×":
+                count = 2 if word != "×" else 1
+                words = lines[-1][-count:]
+                lines[-1] = lines[-1][:-count]
+        words.append(word)
+    lines.append(words)
+    assert len(lines) <= 5
+    for j, row in enumerate(lines):
+        y = (140-23*j)/fh
+        if j == len(lines)-1:
+            fig.text(18/fw, y, " ".join(row), fontsize=18, color="black")
             continue
-        a,b = " ".join(words[:n])," ".join(words[n:])
-        options.append((max(length(a),length(b)),a,b))
-    extent,first,last = min(options)
-    assert extent < .89*width*fig.dpi, name
-    fig.text(.052,1.21/height,first+"\n"+last,
-             va="top",color=tf.paper.INK,family=tf.paper.FACE,fontsize=13.5,linespacing=1.25)
-    fig.text(.052,.225/height,source,fontsize=11.8,color=tf.paper.INK)
-    for p in [height-.62,1.35]:
-        fig.add_artist(tf.Line2D([.052,.95],[p/height]*2,transform=fig.transFigure,
-                                 color="#9eb6c9",lw=.85))
-    check_layout(fig,name)
-    r = fig.canvas.get_renderer()
-    for i,t in enumerate(fig.texts):
-        box = t.get_window_extent(r)
-        assert box.x1<fig.bbox.width and box.y0>0
-        assert all(not box.overlaps(prev.get_window_extent(r)) for prev in fig.texts[:i])
-        assert all(not box.overlaps(ax.get_tightbbox(r)) for ax in fig.axes)
-        assert all(not box.overlaps(leg.get_window_extent(r)) for leg in fig.legends)
+        gap = (fw-36-sum(map(length, row)))/(len(row)-1)
+        x = 18
+        for word in row:
+            fig.text(x/fw, y, word, fontsize=18, color="black")
+            x += length(word)+gap
+    fig.text(18/fw, 12/fh, source, fontsize=16, color="black")
+    for p in [fh-50, 167]:
+        fig.add_artist(tf.Line2D([18/fw, 1-18/fw], [p/fh]*2, transform=fig.transFigure,
+                                 color="#9eb6c9", lw=.85))
+    check_layout(fig, name)
     pdf.savefig(fig,dpi=450)
 
 
@@ -649,14 +638,12 @@ def main():
 def output(args,book):
     for name,fig in figures(with_mobile=True):
         mobile = name.endswith("-mobile")
-        tf.paper.finish(fig, data_colors=(tf.BLUE, tf.RUST, tf.GREEN, COL[0]),
-                        nominal_width=fig.get_figwidth() if mobile else 12)
         check_layout(fig,name)
         if args.out or args.check_pixels:
             from PIL import Image
             target = name+".png"
             data = io.BytesIO()
-            fig.savefig(data,format="png",dpi=300 if mobile else 600)
+            fig.savefig(data,format="png",dpi=360 if mobile else 600)
             if args.check_pixels:
                 data.seek(0)
                 with Image.open(data) as a, Image.open(tf.ROOT/"docs/figures"/target) as b:

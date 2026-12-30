@@ -264,24 +264,24 @@ function render(cv,f,mode='cinema'){
   if(portrait){
     const progress=ease(sat((f-.02)/.87));
     phase=MAX*progress;
-    c.save();c.translate(560,696);c.scale(.805,1.30);c.translate(-500,-500);
+    c.save();c.translate(560,696);c.scale(.678,1.30);c.translate(-500,-500);
     const p=paint(c,project,phase,-1,-1,.042);c.restore();
     const names=[['DDM.Schur','Schur complement'],['DDM.Schwarz','Schwarz exchange'],['DDM.SharpDN','Optimal relaxation'],['DDM.XZ','Subspace correction'],['TraceRecovery','Field recovery'],['FieldStop','Learned reactions'],['FieldsDN','Energy control'],['WindowDN','History search'],['DDM.Interface','Force balance'],['DDM.Projection','Projections'],['DDM.Thin','Thin overlap'],['MortarWork','Mortar transfer'],['Substructures','Substructuring'],['NoisyTrace','Noisy traces']];
     for(let side of [-1,1]){
       const rows=names.map(([m,s])=>[M.findIndex(n=>n.m===m),s]).filter(([i])=>Math.sign(p.pts[i][0]-500)===side).sort(([a],[b])=>p.pts[a][1]-p.pts[b][1]);
       let last=-50;
       rows.forEach(([i,s],n)=>{
-        const [a,b]=p.pts[i],x=560+(a-500)*.805,y=696+(b-500)*1.30;
+        const [a,b]=p.pts[i],x=560+(a-500)*.678,y=696+(b-500)*1.30;
         const Y=Math.max(last+80,Math.min(1280-80*(rows.length-1-n),y));
         last=Y;const u=ease((phase-M[i].t)/.34);
         if(!u)return;
         let dx=side<0?26:1094;
         const col=nodeColor[i];
-        const bend=side<0?196:924;
+        const bend=side<0?221:899;
         line(c,dx,Y+11,bend,Y+11,1.05,col,.59*u);
         line(c,bend,Y+11,x,y,1.1,col,.56*u);
         dot(c,[x,y],3,col,u);
-        label(c,s,dx,Y,19,'#e5eef8',side<0?'left':'right','Times New Roman',400,u)
+        label(c,s,dx,Y,21,'#e5eef8',side<0?'left':'right','Times New Roman',400,u)
       })
     }
     label(c,'LEAN–DDM',26,1392,23,'#bed4e5','left','Times New Roman',600);
@@ -304,9 +304,16 @@ function render(cv,f,mode='cinema'){
     }
     if(energy>0){
       const x0=X,uu=energy,dy=(1-uu)*9;
-      label(c,'0'+(scene+1)+'    /    0'+S.length+'      '+D.decl[curr.id][0],x0,559+dy,21,ink,'left','Consolas, monospace',400,uu);
-      label(c,curr.label,x0,626+dy,52,'#f4f7ff','left','Georgia, serif',400,uu);
-      label(c,curr.eq,x0,693+dy,38,'#eef4fa','left','Cambria Math, Georgia, serif',400,uu);
+      label(c,'0'+(scene+1)+'    /    0'+S.length+'      '+D.decl[curr.id][0],x0,558+dy,23,ink,'left','Times New Roman',400,uu);
+      label(c,curr.label,x0,620+dy,50,'#f4f7ff','left','Times New Roman',600,uu);
+      const {path,box}=equations[scene];
+      c.save();
+      c.translate(x0-.45*box[0],690+dy);
+      c.scale(.45,.45);
+      c.fillStyle='#eef4fa';
+      c.globalAlpha=uu;
+      c.fill(new Path2D(path));
+      c.restore();
       let a='',h0=749;
       c.font='26px Times New Roman';
       for(const word of curr.read.split(' ')){
@@ -319,8 +326,8 @@ function render(cv,f,mode='cinema'){
     if(pull<1){
       const u=1-pull, x=X;
       label(c,'LEAN–DDM     /     PROOF ATLAS',x,254,24,'#66e3de','left','Times New Roman',600,u);
-      label(c,'Schwarz methods',x,354,76,'#f7faff','left','Georgia, serif',400,u);
-      label(c,'in Lean 4',x,438,76,'#f7faff','left','Georgia, serif',400,u);
+      label(c,'Schwarz methods',x,354,76,'#f7faff','left','Times New Roman',600,u);
+      label(c,'in Lean 4',x,438,76,'#f7faff','left','Times New Roman',600,u);
       const ct=M.length+' modules     ·     '+L.length.toLocaleString('en-US')+' source points';
       label(c,ct,x,525,32,'#d0dff4','left','Times New Roman',400,u);
       label(c,A.length+' cross-module links',x,576,30,'#a8bcd4','left','Times New Roman',400,u)
@@ -360,8 +367,8 @@ function printFrame(cv,f,kind){
         const [px,py]=p.pts[i],x=w/2+(px-500)*scale,y=h/2+ty+(py-500)*scale;
         return {i,s,x,y,anchor:arb?x:y}
       }).sort((a,b)=>a.anchor-b.anchor);
-      const size=tall?17:arb?16:15.5, gap=arb?184:tall?70:44;
-      const lower=arb?105:tall?60:51,upper=arb?w-105:tall?h-62:h-64;
+      const size=tall?21:arb?19:19.6, gap=arb?197:tall?70:44;
+      const lower=arb?108:tall?60:51,upper=arb?w-108:tall?h-62:h-64;
       let last=lower-gap;
       rows.forEach(({i,s,x,y,anchor},j)=>{
         const k=Math.max(last+gap, Math.min(upper-gap*(rows.length-1-j),!arb&&M[i].m==='SearchSpace'?anchor+32:anchor));
@@ -369,8 +376,8 @@ function printFrame(cv,f,kind){
         const u=ease((phase-M[i].t)/.33)*lum;
         if(u<=0)return;
         const color=nodeColor[i];
-        const x0=arb?k:col?w-192:192,y0=arb?(col?h-74:74):k;
-        const dx=col?w-(tall?20:25):tall?20:25,dy=col?h-37:45;
+        const x0=arb?k:col?w-208:208,y0=arb?(col?h-74:74):k;
+        const dx=col?w-15:15,dy=col?h-37:45;
         line(c,x,y,x0,y0,tall?.83:.63,color,u*.64);
         dot(c,[x0,y0],tall?1.8:1.22,color,u);
         label(c,s,arb?k:dx,arb?dy:k+size*.34,size,color,arb?'center':col?'right':'left','Times New Roman',400,u)

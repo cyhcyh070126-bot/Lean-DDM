@@ -9,7 +9,7 @@ import sys
 import numpy as np
 from verify import HERE, H, a, b, N, CUTS, audit, profiles_by_cut, chain
 sys.path.insert(0, str(HERE.parent / "Figures"))
-from plots import configure, plt, PdfPages, BLUE, RED, TEAL, VIOLET, GRAY
+from plots import arrange, metadata, configure, plt, PdfPages, BLUE, RED, TEAL, VIOLET, GRAY
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
 from matplotlib.ticker import NullLocator
@@ -61,11 +61,11 @@ def graded():
         p.plot(X[k:k+2],[height,height],lw=6.5,color=color,zorder=1)
         p.scatter(X[k:k+2],[height,height],s=45,c=color,zorder=4)
         for j,x in enumerate(X):
-            p.text(x,height-.18,str(j),fontsize=13,va="top",ha="center")
+            p.text(x,height-.16-(.32 if j in (9,11) else 0),str(j),fontsize=13,va="top",ha="center")
         p.text(0,height+.29,lab,color=color,fontsize=14,weight="bold")
     p.axvline(float(y),ymin=.158,color="black",ls=(0,(3,3)),lw=1.15)
     p.text(float(y)+.35,1.82,"Target 9.5",fontsize=13,va="center")
-    p.text(0,.14,"Numbers below the nodes are indices.",fontsize=13.5)
+    p.text(0,.14,"Node indices below each line",fontsize=13.5)
     m=np.array(list(values))
     peak=np.array(list(values.values()),float)
     q.set(xlabel="Last node retained on the left",ylabel="Worst two-step gain",xticks=m,
@@ -286,9 +286,10 @@ def main():
     with PdfPages(HERE/"columns.pdf",metadata={"CreationDate":None,"ModDate":None,
                   "Title":"Optimal retained columns after two parallel updates"}) as pdf:
         for name,fig in zip(names,plates,strict=True):
+            arrange(fig, names.index(name)+58)
             pdf.savefig(fig)
             path=HERE/(name+".svg")
-            fig.savefig(path,metadata={"Date":None})
+            fig.savefig(path,metadata=metadata(fig))
             art = path.read_bytes().replace(b"\r\n",b"\n")
             if name in ("straight", "reacting"):
                 art = re.sub(rb'[ \t]+\n', b'\n', art)

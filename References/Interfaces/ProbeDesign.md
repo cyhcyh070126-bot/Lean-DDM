@@ -109,7 +109,7 @@ Its right side vanishes at $G_A$. The [equality characterization](DualPrimal.lea
   </a>
 </p>
 
-**Tight and unrestricted frames.** The horizontal value is $x=s_1$. Panel (a) uses $s=(x,9/7,1)$. The unrestricted and tight scores coincide through $16/7$, then separate. The unrestricted score reaches $36/49$ at $19/7$. In (b), $s=(x,11/6,22/15,1,1)$ and the second plateau is $400/529$ from $23/12$ onward. The corresponding tight scores are $18/25$ and $44/59$. See the [planar](DualPrimal.lean#L12660) and [four-dimensional](DualPrimal.lean#L12676) formulas.
+**Fig. 1. Tight and unrestricted frames.** The horizontal value is $x=s_1$. Panel (a) uses $s=(x,9/7,1)$. The unrestricted and tight scores coincide through $16/7$, then separate. The unrestricted score reaches $36/49$ at $19/7$. In (b), $s=(x,11/6,22/15,1,1)$ and the second plateau is $400/529$ from $23/12$ onward. The corresponding tight scores are $18/25$ and $44/59$. See the [planar](DualPrimal.lean#L12660) and [four-dimensional](DualPrimal.lean#L12676) formulas. $x$ is the parameter of the first probe.
 
 <p align="center">
   <a href="allocation.svg">
@@ -120,7 +120,7 @@ Its right side vanishes at $G_A$. The [equality characterization](DualPrimal.lea
   </a>
 </p>
 
-**Energy allocation.** The two profiles are the same as above, over different parameter ranges. The first coordinate reaches its largest share in (a) when the leverage cap first binds. In (b), the two lowest-strength probes have equal shares. The [data](retention.csv) give the undamaged and damaged losses for 244 designs.
+**Fig. 2. Energy allocation.** The two profiles are the same as above, over different parameter ranges. The first coordinate reaches its largest share in (a) when the leverage cap first binds. In (b), the two lowest-strength probes have equal shares. The [data](retention.csv) give the undamaged and damaged losses for 244 designs. $x$ is the parameter of the first probe.
 
 ## Redistribution of leverage
 
@@ -259,7 +259,7 @@ For $s=(x,9/7,1)$ with $x\ge16/7$, choose the first axis perpendicular to the ot
   </a>
 </p>
 
-**Two objectives.** The first share maximizing the trace score is $\max(3/7,9/(7x+2))$. Maximizing the floor gives $9x/(25x-16)$. The allocations [coincide](DualPrimal.lean#L13116) at $16/7$ and $4$. The [paired data](direction.csv) include both profiles in the first figure.
+**Fig. 3. Two objectives.** The first share maximizing the trace score is $\max(3/7,9/(7x+2))$. Maximizing the floor gives $9x/(25x-16)$. The allocations [coincide](DualPrimal.lean#L13116) at $16/7$ and $4$. The [paired data](direction.csv) include both profiles in the first figure. $x$ is the parameter of the first probe. The gain floor is the minimum squared gain.
 
 For smaller $p$, replace the denominator of $G$ by $x/((x-1)p)+1/(1-p)$. The [constrained optimum](DualPrimal.lean#L13053) uses the projection of the trace-optimal share onto $[dx/(x-1),1-16d/9]$ for $0\le d\le d_E$. Along this path the displayed value is exact.
 
@@ -272,6 +272,6 @@ For smaller $p$, replace the denominator of $G$ by $x/((x-1)p)+1/(1-p)$. The [co
   </a>
 </p>
 
-**Cost of directional protection.** The vertical coordinate is $100(1-G/G_A)$, with $G_A=36/49$ in these panels. At $x=3$ a gain of 6.78% in $D$ costs 0.339% in $G$. At $x=5$ the changes are 2.75% and 0.102%. The [relative loss](DualPrimal.lean#L13132) on these paths is $(7p-3)^2/(9+7p)$. The [338 points](frontier.csv) use rational inputs including the endpoints.
+**Fig. 4. Cost of directional protection.** The vertical coordinate is $100(1-G/G_A)$, with $G_A=36/49$ in these panels. At $x=3$ a gain of 6.78% in $D$ costs 0.339% in $G$. At $x=5$ the changes are 2.75% and 0.102%. The [relative loss](DualPrimal.lean#L13132) on these paths is $(7p-3)^2/(9+7p)$. The [338 points](frontier.csv) use rational inputs including the endpoints. The abscissa gives the minimum squared gain. The ordinate measures the relative loss in the A score in percent.
 
 The [corner test](Corners.md) treats the dependence on the required floor rather than only the efficient portion of a tradeoff curve.

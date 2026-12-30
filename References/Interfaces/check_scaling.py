@@ -1,5 +1,6 @@
 """Audit the interface plates, experiment rows, source editions and page markers."""
 import argparse
+import sys
 import csv
 from fractions import Fraction as Q
 from hashlib import sha256
@@ -9,6 +10,14 @@ import unicodedata
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "Visualization"))
+from plate_keys import display, heading
+
+
+def caption(plate, label):
+    return "<!-- "+heading(display(plate, label))+" -->"
+
+
 PANELS = ["envelope", "patches", "saddle", "conductance", "blocks", "price", "deluxe", "links", "gap", "bounded", "excess", "layer", "finite", "phase", "primal", "fan", "mixed", "sharp", "contact", "tilt", "blocktest", "retention", "allocation", "direction", "frontier", "switches", "corners", "step", "passive", "allowance", "nested", "oblique", "spectral", "spectral_cap", "completion", "gainwindow", "switching", "optimal-probes", "exchange-envelope", "optimal-exchange", "probe-chord", "weighted-switch", "varied-exchanges", "redundant-frame"]
 
 
@@ -838,7 +847,7 @@ def check_coordinates():
         shift = digits[i-1].find("{*}g").get("transform")
         tx,ty = map(float,re.search(r"translate\(([\d.]+) ([\d.]+)\)",shift).groups())
         (x0,y0),_,(x1,y1),_ = points(patches[i])
-        assert abs((x0+x1)/2-tx-3.625) < .02 and abs(ty-(y0+y1)/2-3.48) < .02
+        assert abs((x0+x1)/2-tx-17.7/4) < .02 and abs(ty-(y0+y1)/2-17.7*.24) < .02
         boxes[i] = [(r+dx,n+dy) for dx,dy in
                     ((-.475,-.475),(.475,-.475),(.475,.475),(-.475,.475))]
     boxes[37] = [(.52,2.52),(3.48,2.52),(3.48,3.48),(.52,3.48),(.52,2.52)]
@@ -1208,7 +1217,7 @@ def check_coordinates():
                      "Exact reaction","Probe error 0.10","Probe error 0.17",
                      f"Threshold  {x:.4f}", f"(0.10, {profile[10][1]:.4f})","1/4096",
                      f"{history[10][-1][1]:.4f}",f"{history[18][-1][1]:.4f}"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(99, text) in svg, text
 
     interface_step()
 
@@ -1277,7 +1286,7 @@ def check_coordinates():
                      "One-step gain","Number of updates","Signed modal error",
                      "Unrestricted","Positive semidefinite","Plateau  0.75",
                      "Level 1","Level 5","Level 6","Level 6.25"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(100, text) in svg, text
 
     positive_reactions()
 
@@ -1359,7 +1368,7 @@ def check_coordinates():
                      "Normalized floor","Relative score loss","Normalized allowance",
                      "(0.04, 1)","(0.04, 0.04)","Five interior corners",
                      "Left limit","Value at the jump","Interior corner"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(101, text) in svg, text
 
     minimax_trace()
 
@@ -1410,7 +1419,7 @@ def check_coordinates():
                      "Outer error","Error","Limit","−0.4","0","0.4","Absolute error bound",
                      "Signed limit","Cancellation","4/3","Outer error 0","Outer error 0.5",
                      "Outer error 1"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(102, text) in svg, text
 
     nested_cancellation()
 
@@ -1481,7 +1490,7 @@ def check_coordinates():
         for text in ("Loss of strict contraction","Squared cost at weight 25","Second column weight",
                      "Critical cost","Second column norm","Squared cost","3.46410","3.93191",
                      "16","(0.13583, 15.45989)","First column only","Optimum at weight 25"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(103, text) in svg, text
 
     oblique_threshold()
 
@@ -1552,9 +1561,9 @@ def check_coordinates():
         for text in ("Critical costs","Matrix powers at weight 1","Second column weight",
                      "Measurement cost","Number of steps","Worst gain","Switch at 3.5",
                      "Norm boundary","Spectral boundary"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(104, text) in svg, text
         for text in ("1/4","1/16","1/64"):
-            assert svg.count("<!-- "+text+" -->")==2, text
+            assert svg.count(caption(104, text))==2, text
 
     spectral_threshold()
 
@@ -1619,7 +1628,7 @@ def check_coordinates():
         for text in ("Admissible relaxation","Changes of critical mode","Measurement cost",
                      "Relaxation limit","Included","1/3","1/4","3.236","6","27.866",
                      "Real mode","Weight 1","Weight 3.5","Weight 25"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(105, text) in svg, text
 
     spectral_limits()
 
@@ -1666,7 +1675,7 @@ def check_coordinates():
         for text in ("Feasible second columns","Least cost at fixed upper entry","Upper right entry",
                      "Lower right entry","Squared Frobenius norm","Feasible set","(−3, 0)",
                      "(−1, 1)","19","12","Cost 12","Tangent","Lower entry zero","Minimum"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(106, text) in svg, text
 
     least_completion()
 
@@ -1720,7 +1729,7 @@ def check_coordinates():
         for text in ("Equal weights","Second column weight 25","Relaxation",
                      "Measurement cost","3.46410","3.93191","One-step threshold",
                      "Spectral threshold"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(107, text) in svg, text
 
     threshold_separation()
 
@@ -1782,7 +1791,7 @@ def check_coordinates():
         for text in ("Error over twelve exchanges","Critical measurement budgets",
                      "Relative error norm","Exchange count","Relaxation parameter",
                      "Squared cost","12","16","Fixed operator","Alternating pair"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(108, text) in svg, text
 
     alternating_exchange()
 
@@ -1901,7 +1910,7 @@ def check_coordinates():
                      "Relative margin change","Dimension","Relative change","Equal retained strengths",
                      "One-step margin change","Spectral margin loss",f"Peak at {float(peak):.6f}",
                      f"{gains[4][1]:.6f}%",f"{losses[4][1]:.6f}%"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(109, text) in svg, text
 
         # Sample the active frontier uniformly in spectral margin. Recover
         # tau by solving S = 36*tau/(25*tau+140), independently of balance.py.
@@ -1946,7 +1955,7 @@ def check_coordinates():
         for text in ("Frontier for six probes","Deviation from linear interpolation",
                      "Spectral margin","Contraction margin","Excess over chord",
                      "Near crossing","Midpoint","Equal retention","0.90616"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(112, text) in svg, text
 
     balanced_probes()
 
@@ -2021,7 +2030,7 @@ def check_coordinates():
                      "Relaxation shift","Parameter value","Exchange count","Normalized squared norm",
                      "Critical budget","Sufficient weight","Necessary weight","Euclidean","Weighted","Energy bound",
                      "36","400","9","17/16","9/80"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(113, text) in svg, text
 
     weighted_switch()
 
@@ -2106,7 +2115,7 @@ def check_coordinates():
                      "Cumulative gain","Relaxation weight","Excess squared gain","Half step",
                      "Quarter step","Optimal weights","Sharp penalty","Unit penalty",
                      f"{paths[2][-1][1]:.5f}",f"{opt:.5f}"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(114, text) in svg, text
 
 
     varied_exchanges()
@@ -2176,7 +2185,7 @@ def check_coordinates():
                      "Energy in the first pair","Squared failure cost","Spectral branch change",
                      "Contraction margin","Spectral margin","1/7","6/7",
                      f"{matched[0][0]:.4f}",f"{matched[0][1]:.4f}"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(115, text) in svg, text
 
     redundant_frame()
 
@@ -2246,7 +2255,7 @@ def check_coordinates():
         for text in ("Maximum gain in one exchange","Maximum gain after repeated exchanges",
                      "Measurement budget","One-step gain","Exchange count","Cumulative gain",
                      "0.75","Budget 8","Budget 12","Budget 16"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(110, text) in svg, text
 
     exchange_bounds()
 
@@ -2314,7 +2323,7 @@ def check_coordinates():
                      "Measurement budget","Relaxation parameter","One-step gain",
                      f"{opts[knot][0]:.5f}",f"{opts[j][1]:.5f}",f"{best[j][1]:.5f}",
                      "Optimal relaxation","Quarter step"):
-            assert "<!-- "+text+" -->" in svg, text
+            assert caption(111, text) in svg, text
 
     optimal_relaxation()
 
@@ -2332,13 +2341,20 @@ def pages():
                                  and doc.extract_font(f[0])[3] for f in fonts)
             spans = [s for b in page.get_text("dict")["blocks"] for l in b["lines"] for s in l["spans"]]
             assert all("TimesNewRomanPS" in s["font"] or
-                       (page.number == 6 and "STIXGeneral" in s["font"]) for s in spans)
+                       (s["font"] == "STIXGeneral-BoldItalic" and abs(s["size"]-24.8) < .01) or
+                       (page.number == 6 and s["font"] in {"STIXGeneral-Regular", "STIXGeneral-Italic"}) for s in spans)
             assert all(s["color"] == 0 and page.rect.contains(s["bbox"]) for s in spans)
             labels = ["(a)", "(b)"] + (["(c)", "(d)"] if page.number == 6 else [])
             for i, letter in enumerate(labels):
                 marker, = [s for s in spans if s["text"] == letter]
-                assert "Bold" in marker["font"] and abs(marker["size"]-17) < .01
-                x = (0.084 + 0.501*(i%2) + .385/2)*page.rect.width
+                assert "Bold" in marker["font"] and abs(marker["size"]-24.8) < .01
+                x = 246 + 432*(i%2)
+                if page.number==4 or (page.number==6 and i<2):
+                    x = 216 + 432*(i%2)
+                if page.number==37 and i==0:
+                    x = 251.5
+                if page.number==40 and i==0:
+                    x = 258.5
                 title, = [s for s in spans if abs(s["origin"][1]-marker["origin"][1]) < .5
                           and s["text"] not in ("(a)", "(b)") and
                           abs((s["bbox"][0]+s["bbox"][2])/2-x) < 2]

@@ -20,10 +20,11 @@ def check_reactions():
     with pdfplumber.open(ART / "reaction-bounds.pdf") as doc:
         page, = doc.pages
         text = " ".join(clean(page).split())
-        for phrase in ["(a) Diffusivity on nonmatching P1 grids", "(b) Trace correction for seed 617",
-                       "(c) Error bounds for five trials", "(d) Repeated queries at updated centers",
-                       "Target FE FE–NO trial Corrected", "Trial interval Trial error Corrected upper bound",
-                       "Rational 90 digits", "Tolerance", "Squared energy error"]:
+        for phrase in ["(a) Nonmatching grids", "(b) Trace correction",
+                       "(c) Five trial bounds", "(d) Updated centers",
+                       "Target FE FE–NO trial Corrected", "Trial interval", "Trial error",
+                       "Corrected upper bound", "Rational 90 digits", "Tolerance",
+                       "Squared energy error"]:
             assert phrase in text, phrase
 
 
@@ -38,8 +39,8 @@ def check_materials():
 
     def near(x, y):
         hits = [a["text"] for a in words
-                if abs((a["x0"] + a["x1"])/2 - x*.72) < 3
-                and abs((a["top"] + a["bottom"])/2 - y*.72) < 4]
+                if abs((a["x0"] + a["x1"])/2 - x) < 3
+                and abs((a["top"] + a["bottom"])/2 - y) < 4]
         assert len(hits) == 1, (x, y, hits)
         return hits[0]
 
@@ -47,12 +48,12 @@ def check_materials():
     keys = titles[:5] + ["Nominal FE", "Reference"]
     for n, r in enumerate(rows):
         i, j = divmod(n, 7)
-        y = 111 + 34*i
-        assert near(81, y) == r["material"] == f"{i:04b}"
+        y = 115 + 30*i
+        assert near(54, y) == near(486, y) == r["material"] == f"{i:04b}"
         assert r["start"] == keys[j]
         for h, key in enumerate(["reference", "center"]):
-            x = 160 + h*545 + j*73 + 6*(j >= 5)
-            assert near(x, 80) == titles[j]
+            x = 108 + h*432 + j*48 + 5*(j >= 5)
+            assert near(x, 84) == titles[j]
             assert near(x, y) == r[key + "_ceiling_1e6"], (i, j, h)
 
 

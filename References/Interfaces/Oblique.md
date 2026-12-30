@@ -116,7 +116,7 @@ Here $x^\top N x=(x_1-x_2)^2$ and the step has norm one. Yet $A^2=-4I$, so $T^2=
   </a>
 </p>
 
-**Cost at the boundary of strict contraction.** The horizontal axis in (a) is logarithmic. The critical cost increases from $\sqrt{12}$ at $g=1$ toward $4$. For $g=25$ the cost is approximately $3.93191$. Panel (b) shows the squared cost along the family with unit step norm at that weight. The point marked in both panels has second column norm $b\approx0.13583$ and squared cost $15.45989$ to five decimal places. Restricting the discrepancy to its first column gives squared cost $16$.
+**Fig. 1. Cost at the boundary of strict contraction.** The horizontal axis in (a) is logarithmic. The critical cost increases from $\sqrt{12}$ at $g=1$ toward $4$. For $g=25$ the cost is approximately $3.93191$. Panel (b) shows the squared cost along the family with unit step norm at that weight. The point marked in both panels has second column norm $b\approx0.13583$ and squared cost $15.45989$ to five decimal places. Restricting the discrepancy to its first column gives squared cost $16$. $g$ weights the second column in the measurement cost.
 
 Let $m(g)=c_{\min}(g)^2$ and let $r_g$ denote its minimizing smaller singular value. For $h>g$ evaluate each cost at the other minimizer. This gives
 

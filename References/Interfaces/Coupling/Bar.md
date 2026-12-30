@@ -65,7 +65,7 @@ Consequently a persistent shift in the equilibrium force can survive an arbitrar
   </a>
 </p>
 
-**Training pairs and equilibrium errors.** The pairs are $(0.25,1)$ and $(0.6,1.2)$, each augmented by zero. Panel (a) gives $100|e(d)|/f$ and (b) gives $100(p-d)/d$. Enlarged markers mark the two positive training values. The first cubic has a positive zero and the second does not. The [force table](data/bar-fit.csv) includes 200 positive interior values for each fit.
+**Fig. 1. Training pairs and equilibrium errors.** The pairs are $(0.25,1)$ and $(0.6,1.2)$, each augmented by zero. Panel (a) gives $100|e(d)|/f$ and (b) gives $100(p-d)/d$. Enlarged markers mark the two positive training values. The first cubic has a positive zero and the second does not. The [force table](data/bar-fit.csv) includes 200 positive interior values for each fit. $w$ denotes the interior displacement. The displacement error retains its sign.
 
 ## Stopping and recovery
 
@@ -80,7 +80,7 @@ The [experiment](fitted_bar.py) uses the first pair, 40 values $w=j/20$ for $1\l
   </a>
 </p>
 
-**Solving two different balance equations.** Crosses in (a) indicate exhaustion of 80 updates. They do not give convergence times. Panel (b) counts physical evaluations, including the initial and final calls. It omits the separate work of the proxy. All loads, failures and increments are recorded in the [iteration table](data/bar-history.csv).
+**Fig. 2. Solving two different balance equations.** Crosses in (a) indicate exhaustion of 80 updates. They do not give convergence times. Panel (b) counts physical evaluations, including the initial and final calls. It omits the separate work of the proxy. All loads, failures and increments are recorded in the [iteration table](data/bar-history.csv). $w$ denotes the interior displacement.
 
 | Method | Residual used | Stops | Stops above 1% trace error | Physical evaluations | Proxy evaluations |
 |---|---|---:|---:|---:|---:|
@@ -136,7 +136,7 @@ Its two-step multiplier is $5-z^2$. For $2<z<\sqrt6$ both coordinates attract lo
   </a>
 </p>
 
-**Loss of stability.** The first training pair is used at $w=1.5$. The markers in (a) give the last two of 1,200 updates from zero. The curves are the root and cycle expressed in displacement coordinates. At $z=2$ the two-step map still attracts from the stated basin. Panel (b) compares $|u_k|$ with $1/\sqrt{2k}$. For every converging orbit that misses the root at every finite step, $k u_k^2\to1/2$. Starting from zero displacement meets the non-hit condition here by [`QuadraticRun.from_zero`](../ForceLoop.lean#L19609).
+**Fig. 3. Loss of stability.** The first training pair is used at $w=1.5$. The markers in (a) give the last two of 1,200 updates from zero. The curves are the root and cycle expressed in displacement coordinates. At $z=2$ the two-step map still attracts from the stated basin. Panel (b) compares $|u_k|$ with $1/\sqrt{2k}$. For every converging orbit that misses the root at every finite step, $k u_k^2\to1/2$. Starting from zero displacement meets the non-hit condition here by [`QuadraticRun.from_zero`](../ForceLoop.lean#L19609). $z$ is the scaled tangent and $k$ the interface iteration. The error in (b) is scaled.
 
 ### A coefficient perturbation
 
@@ -151,7 +151,7 @@ On the first pair the exact coefficients are $301/583$ and $320/5247$. Their flo
   </a>
 </p>
 
-**Three binary spacings.** The [dyadic inputs](sensitivity.py) satisfy $C-B=3/2^{57}$ at the load corresponding to $w=1.95$, rounded to binary64. Panel (a) uses the first coefficient. Panel (b) shows the absolute difference, omitting the identical first iterate on the logarithmic scale. At update 79 the unrelaxed separation lies strictly between 0.113 and 0.114. The [interval calculation](data/sensitivity.csv) evaluates real recurrences for the two fixed inputs, with integer enclosures at 448 and 640 fractional bits.
+**Fig. 4. Three binary spacings.** The [dyadic inputs](sensitivity.py) satisfy $C-B=3/2^{57}$ at the load corresponding to $w=1.95$, rounded to binary64. Panel (a) uses the first coefficient. Panel (b) shows the absolute difference, omitting the identical first iterate on the logarithmic scale. At update 79 the unrelaxed separation lies strictly between 0.113 and 0.114. The [interval calculation](data/sensitivity.csv) evaluates real recurrences for the two fixed inputs, with integer enclosures at 448 and 640 fractional bits. $k$ counts Schwarz iterations. Separation is the absolute difference in displacement.
 
 For the quarter step both maps preserve $[0,10]$. Their derivatives lie between zero and $1-(2-A)/4$. Forcing the difference by at most $100(C-B)/4$ per step gives the uniform bound
 
@@ -190,7 +190,7 @@ For a general scalar residual with root $p$, keep all states in an interval of w
   </a>
 </p>
 
-**One retained anchor.** In (a) the law is $R(x)=\max(x-a,\kappa(x-1))$. For $\kappa=3$, $a=1.5$ and anchor zero the iterate alternates between $6/7$ and $6/5$. Retaining the most recent pair changes this behavior. The third sequence uses $\kappa=2$ and $a=1.125$. In (b) the law changes with the horizon $n$, using $a=1+1/(4n)$, $\kappa=2$ and initial accelerated state $1/a$. The ordinate is $n$ times the final error. The upper bound has order $1/n$ for the whole endpoint class and a matching lower order is attained by a family of laws. See [`CurrentRow.stale_rate`](../ForceLoop.lean#L20184), [`CurrentRow.anchored_cycle`](../ForceLoop.lean#L20422) and [`CurrentRow.anchored_slow`](../ForceLoop.lean#L20467). The plot does not assert that each fixed law has an algebraic tail.
+**Fig. 5. One retained anchor.** In (a) the law is $R(x)=\max(x-a,\kappa(x-1))$. For $\kappa=3$, $a=1.5$ and anchor zero the iterate alternates between $6/7$ and $6/5$. Retaining the most recent pair changes this behavior. The third sequence uses $\kappa=2$ and $a=1.125$. In (b) the law changes with the horizon $n$, using $a=1+1/(4n)$, $\kappa=2$ and initial accelerated state $1/a$. The ordinate is $n$ times the final error. The upper bound has order $1/n$ for the whole endpoint class and a matching lower order is attained by a family of laws. See [`CurrentRow.stale_rate`](../ForceLoop.lean#L20184), [`CurrentRow.anchored_cycle`](../ForceLoop.lean#L20422) and [`CurrentRow.anchored_slow`](../ForceLoop.lean#L20467). The plot does not assert that each fixed law has an algebraic tail.
 
 ## Accurate displacement with an inaccurate derivative
 
@@ -232,7 +232,7 @@ The resulting pullback can take any prescribed value at 3 despite arbitrarily ac
   </a>
 </p>
 
-**Error between supervised samples.** The curves use $\eta=h/2$ and $\ell=1$ at trace 3. Both panels show absolute force error. A single interior Newton update followed by nodal assembly bounds the error by $18h^2$ throughout the interval by [`Hinge.repair`](../ForceLoop.lean#L15369). The [training table](data/bar-force.csv) gives the number of samples including both endpoints. This family is explicitly constructed. It does not measure how often an optimizer produces such slopes.
+**Fig. 6. Error between supervised samples.** The curves use $\eta=h/2$ and $\ell=1$ at trace 3. Both panels show absolute force error. A single interior Newton update followed by nodal assembly bounds the error by $18h^2$ throughout the interval by [`Hinge.repair`](../ForceLoop.lean#L15369). The [training table](data/bar-force.csv) gives the number of samples including both endpoints. This family is explicitly constructed. It does not measure how often an optimizer produces such slopes. $N$ counts training samples.
 
 For load 5, $\eta=0$ and $\ell=1$, the nodal equation has the correct root at 3 but its local slope is negative. Every positive relaxation expands a nonzero error while the states remain in the central affine segment. A nondegenerate scalar secant using that same segment returns 3 in one step. See [`Hinge.positive_step`](../ForceLoop.lean#L15220), [`Hinge.leave_cell`](../ForceLoop.lean#L15228), [`Hinge.multisecant`](../ForceLoop.lean#L15262) and [`Hinge.failure_and_repair`](../ForceLoop.lean#L15458). A bad tangent and an inaccurate root call for different remedies.
 

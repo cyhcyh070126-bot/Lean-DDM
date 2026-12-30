@@ -326,13 +326,16 @@ def tube_section(path):
 
 def export(fig, name, directory=None, extras=False):
     paper.finish(fig, data_colors=(BLUE, RUST))
+    from Visualization.study_plates import compose
+    number = {"trace-fields": 45, "trace-loads": 46, "tube-section": 56}[name]
+    compose(fig, number, directory/(name+"-mobile.svg") if directory else None)
     rd = fig.canvas.get_renderer()
     for ax in fig.axes:
         if hasattr(ax, "header"):
             t1, t2 = [t.get_window_extent(rd) for t in ax.header]
             assert not t1.overlaps(t2), (name, ax.header[1].get_text())
         box = ax.get_tightbbox(rd)
-        assert box.x0>=0 and box.y0>=0 and box.x1<fig.bbox.width and box.y1<fig.bbox.height
+        assert box.x0>=0 and box.y0>=0 and box.x1<fig.bbox.width and box.y1<fig.bbox.height, (name, box, fig.bbox)
         for legend in fig.legends:
             assert not legend.get_window_extent(rd).overlaps(box)
     options = {"svg": {"Date":None}, "pdf":{"CreationDate":None}, "png":{}}

@@ -1,8 +1,8 @@
 # Lean-DDM figures
 
-[Download all 145 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download the 223-plate figure book (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
-The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
+The first 145 plates cover proof maps and numerical results. The [remaining 78](#chapter-diagrams) trace the arguments in the individual chapters. [Narrow layouts](#numerical-and-proof-figures) are available separately. The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
 | Plates | Topic |
 |---|---|
@@ -197,7 +197,7 @@ Run `python Visualization/reaction_check.py --write` followed by `python Visuali
 
 In the [trace and penalty comparison](../References/Figures/increments.svg), $1/h$ denotes reciprocal element length, $k$ the curvature penalty and $s$ the residual coefficient.
 
-The [shared style](../Visualization/typography.py) sets text sizes relative to the canvas width. At a width of 12 inches the panel letters are 17 pt bold, headings 17 pt regular, axis labels 16 pt and ticks and legend entries 14.5 pt. Each title is centered on its own plotting area. The bold lowercase panel letter sits separately at the upper left. The minimum axis width is 1.2 pt. Major tick marks are 1.1 pt wide. Axis lines, tick marks, scale labels, panel letters, headings and legend text are black. A value printed next to a curve can use the color of that curve. For example, in the [reaction comparison](figures/reaction-check.svg) blue numbers denote changes in displacement and orange numbers denote force imbalances. The material table uses dark teal and brown numbers on the corresponding light cell backgrounds. Light gridlines sit behind the curves, and white lettering remains on dark backgrounds. The SVGs preserve the glyph outlines. No local font installation is needed to view them.
+The [numerical layout](../Visualization/plate_layout.py) sets bold titles and axis labels separately from the scales and legends. The [experiment sheets](../Visualization/study_plates.py) use the same type hierarchy. A lower-case letter identifies each panel independently of the centered title. Axis lines, tick marks, scale labels, panel letters, headings and legend text are black. A value printed next to a curve can use the color of that curve. For example, in the [reaction comparison](figures/reaction-check.svg) blue numbers denote changes in displacement and orange numbers denote force imbalances. The material table uses dark teal and brown numbers on the corresponding light cell backgrounds. Light gridlines sit behind the curves, and white lettering remains on dark backgrounds. The SVGs preserve the glyph outlines. No local font installation is needed to view them.
 
 To regenerate these figures, install the regular, italic, bold and bold italic faces of Times New Roman. The repository contains no font files. On machines without this family the in-memory numerical checks may use Liberation Serif or STIX General. The [checks on the published artwork](FigureAudit.md#numerical-figure-typography) inspect the actual SVG and PDF files.
 
@@ -242,9 +242,9 @@ The first command runs the numerical and layout checks. The second exports eight
 
 ## Material catalogue
 
-[![Upper bounds for the reference and conditioned corrections for each of 16 materials and seven starts.](figures/material-catalogue.svg)](figures/material-catalogue.pdf?raw=1)
+<p align="center"><a href="figures/material-catalogue.pdf?raw=1"><picture><source media="(max-width: 680px)" srcset="figures/material-catalogue-mobile.svg"><img src="figures/material-catalogue.svg" width="1080" alt="Upper bounds for the reference and conditioned corrections for each of 16 materials and seven starts."></picture></a></p>
 
-**Read one cell.** For material `0001` and start 617, the reference correction passes the independent error check, but its upper bound rounds up to 1,340 in units of one millionth. The conditioned correction has a certified upper bound of 784 in the same units. The tolerance is 1,000. The [comparison](ReactionReuse.md#finite-catalogue-check) gives the assumptions and definitions. Dark squares denote conductivity 2 and white squares denote 1/2. Read the bottom row from left to right, then the top row. The interface lies on the right.
+**Fig. 1. Read one cell.** For material `0001` and start 617, the reference correction passes the independent error check, but its upper bound rounds up to 1,340 in units of one millionth. The conditioned correction has a certified upper bound of 784 in the same units. The tolerance is 1,000. The [comparison](ReactionReuse.md#finite-catalogue-check) gives the assumptions and definitions. Dark squares denote conductivity 2 and white squares denote 1/2. Read the bottom row from left to right, then the top row. The interface lies on the right. Each cell gives an upper bound in units of $10^{-6}$.
 
 [Vector PDF](figures/material-catalogue.pdf?raw=1) · [SVG](figures/material-catalogue.svg) · [112 records](../Visualization/catalogue.csv) · [Generator](../Visualization/catalogue.py) · [Independent check](../Visualization/check_points.py)
 
@@ -304,7 +304,7 @@ Run `node Visualization/check_panels.cjs` with the same Chromium installation to
 
 ## Supplementary plots
 
-The numerical chapters include the original plotting scripts alongside each experiment. The [print script](../Visualization/supplement_style.py) extracts a copy with the same axis and legend sizes as the main figures. It calls `style_panels(fig)` before export to separate the panel letters from the centered titles and apply the shared axis style. It leaves the data, curves and annotations intact.
+The numerical chapters include the original plotting scripts alongside each experiment. The [print script](../Visualization/supplement_style.py) extracts a copy with the same axis and legend sizes as the main figures. It calls `style_panels(fig, chapter, stem)` before export to separate the panel letters from the centered titles and apply the shared axis style. It leaves the data, curves and annotations intact.
 
 For example, to reproduce the two reaction plots, run these commands from the project root in a POSIX shell with Times New Roman installed. Use an empty output directory and supply `results.json` from the [reaction study](../Supplements/Reactions/README.md).
 
@@ -323,12 +323,12 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
   <a href="figures/proof-graph.pdf" title="Open the vector PDF">
     <picture>
       <source media="(max-width: 680px)" srcset="../docs/figures/proof-graph-mobile.png">
-      <img src="figures/proof-graph.png" width="900" alt="A single Lean dependency graph with 31 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
+      <img src="figures/proof-graph.png" width="1080" alt="A single Lean dependency graph with 31 labels. The Poisson equation and Schur complement appear at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 235 modules. The 803 inter-module links aggregate a subset of the 56,686 direct references. The graph has 6,263 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Fig. 2. Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 235 modules. The 803 inter-module links aggregate a subset of the 56,686 direct references. The graph has 6,263 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|
@@ -347,15 +347,15 @@ The [vector PDF](figures/proof-graph.pdf) preserves the curves and embeds all 31
 
 ## The first exchange
 
-[![Exact signed errors for two overlapping intervals and for a rod split at one interface.](../Experiments/Figures/first_exchange.svg)](Results.md#the-model)
+<p align="center"><a href="Results.md#the-model"><picture><source media="(max-width: 680px)" srcset="figures/first-exchange-mobile.svg"><img src="../Experiments/Figures/first_exchange.svg" width="1080" alt="Exact signed errors for two overlapping intervals and for a rod split at one interface."></picture></a></p>
 
-Start with a unit trace error. In (a) evaluate the solid line at $b$, then the dashed line at $a$. In (b) the two values at $c$ are the imposed trace error and the raw return. The diamond is the value after relaxation. [Derivation](Results.md#the-model) · [Exact fractions and plotting script](../Experiments/Figures/first_exchange.py) · [Guided proofs](Foundations.md)
+**Fig. 3.** Start with a unit trace error. In (a) evaluate the solid line at $b$, then the dashed line at $a$. In (b) the two values at $c$ are the imposed trace error and the raw return. The diamond is the value after relaxation. $x$ denotes distance along the interval. [Derivation](Results.md#the-model) · [Exact fractions and plotting script](../Experiments/Figures/first_exchange.py) · [Guided proofs](Foundations.md)
 
 ## One global solution and three decompositions
 
-[![The left and right subdomain solutions and the blended field after 1, 4 and 24 sweeps.](figures/schwarz.png)](Proofs.md#overlapping-schwarz-transfers-two-dirichlet-traces)
+<p align="center"><a href="Proofs.md#overlapping-schwarz-transfers-two-dirichlet-traces"><picture><source media="(max-width: 680px)" srcset="figures/schwarz-mobile.png"><img src="figures/schwarz.png" width="1080" alt="The left and right subdomain solutions and the blended field after 1, 4 and 24 sweeps."></picture></a></p>
 
-The vertical lines in the local fields mark where a neighbor samples the trace. The two lines in the last row enclose the blending region.
+**Fig. 4.** The vertical lines in the local fields mark where a neighbor samples the trace. The two lines in the last row enclose the blending region. The colors give the field $u$ on each patch and on their union.
 
 | Topic | Figures | Derivation or data |
 |---|---|---|
@@ -367,9 +367,9 @@ The vertical lines in the local fields mark where a neighbor samples the trace. 
 
 ## Convergence and stopping
 
-[![The two local error fields and their measured maxima for two physical overlap widths.](../Visualization/media/sweeps.gif)](../Visualization/README.md#two-overlap-widths)
+<p align="center"><a href="../Visualization/README.md#two-overlap-widths"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="../Visualization/media/sweeps-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="../Visualization/media/sweeps-still.webp"><source media="(max-width: 680px)" srcset="../Visualization/media/sweeps-mobile.gif"><img src="../Visualization/media/sweeps.gif" width="1080" alt="The two local error fields and their measured maxima for two physical overlap widths."></picture></a></p>
 
-In this harmonic benchmark the two runs use the same grid and different overlaps. The wider overlap first meets the local error threshold at index 12, the narrower at index 24. The index starts at zero. The Poisson comparison above counts completed sweeps and measures the error of a blended field.
+**Fig. 5.** In this harmonic benchmark the two runs use the same grid and different overlaps. The wider overlap first meets the local error threshold at index 12, the narrower at index 24. The index starts at zero. The Poisson comparison above counts completed sweeps and measures the error of a blended field.
 
 | Topic | Figures | Derivation or data |
 |---|---|---|
@@ -393,9 +393,9 @@ In this harmonic benchmark the two runs use the same grid and different overlaps
 
 ## Learned fields and reactions
 
-[![Reference displacement, coupled field, pointwise error and convergence histories for a three-dimensional tube.](figures/tube-section.svg)](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
+<p align="center"><a href="../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test"><picture><source media="(max-width: 680px)" srcset="figures/tube-section-mobile.svg"><img src="figures/tube-section.svg" width="1080" alt="Reference displacement, coupled field, pointwise error and convergence histories for a three-dimensional tube."></picture></a></p>
 
-In this tube test the fixed-point residual falls below $10^{-7}$ while the relative trace error remains above 2%. The finite element reference supplies a separate accuracy check.
+**Fig. 6.** In this tube test the fixed-point residual falls below $10^{-7}$ while the relative trace error remains above 2%. The finite element reference supplies a separate accuracy check.
 
 | Prediction | Figures | Derivation or data |
 |---|---|---|
@@ -405,6 +405,141 @@ In this tube test the fixed-point residual falls below $10^{-7}$ while the relat
 | Three-dimensional tube | [Quadratic FE and DeepONet](../Supplements/Refinement/tube.svg) | [Published checkpoint test](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test) |
 | Tube equilibrium at matched updates | [Trace defect and force imbalance](figures/tube-balance.svg) | [Data, local FE check and plotting code](TubeBalance.md) |
 | Nonlinear correction | [Fields, errors and local solves](../Supplements/Atlas/nonlinear.svg) | [Full study](../Supplements/Atlas/NonlinearLift.md) · [Trajectories](../Supplements/Atlas/nonlinear.csv) |
+
+## Numerical and proof figures
+
+This table pairs the remaining narrow layouts with the originals in the figure book. The preceding studies link to the other pairs.
+
+| Plate | Subject | Narrow layout |
+|---:|---|---|
+| 2 | [Schwarz methods and their dependencies](../Visualization/schwarz.svg) | [Mobile](../Visualization/schwarz-mobile.svg) |
+| 3 | [Imports in the original core](../Visualization/Website/atlas.svg) | [Mobile](../Visualization/Website/atlas-mobile.svg) |
+| 15 | [Monolithic finite element reference](figures/reference.png) | [Mobile](figures/reference-mobile.png) |
+| 17 | [Two overlapping fields and their blend](figures/schwarz.png) | [Mobile](figures/schwarz-mobile.png) |
+| 18 | [Displacement and reaction across a shared cut](figures/transmission.png) | [Mobile](figures/transmission-mobile.png) |
+| 19 | [Modal predictions and measured decay](figures/rates.png) | [Mobile](figures/rates-mobile.png) |
+| 20 | [Mesh refinement, overlap and load frequency](figures/stress.png) | [Mobile](figures/stress-mobile.png) |
+| 21 | [Field error at update 27](figures/matched.png) | [Mobile](figures/matched-mobile.png) |
+| 22 | [Acceptance of predicted reactions](figures/decisions.png) | [Mobile](figures/decisions-mobile.png) |
+| 24 | [Four widths of overlap](../Experiments/Figures/overlap.svg) | [Mobile](../Experiments/Figures/overlap-mobile.svg) |
+| 25 | [Premature stopping in a thin overlap](../Experiments/Figures/stopping.svg) | [Mobile](../Experiments/Figures/stopping-mobile.svg) |
+| 26 | [Two choices of relaxation](../Experiments/Figures/relaxation.svg) | [Mobile](../Experiments/Figures/relaxation-mobile.svg) |
+| 27 | [Slow convergence of alternating projections](../Experiments/Figures/projections.svg) | [Mobile](../Experiments/Figures/projections-mobile.svg) |
+| 28 | [The first GMRES step under restriction](../Experiments/Figures/transfer.svg) | [Mobile](../Experiments/Figures/transfer-mobile.svg) |
+| 29 | [An interior change the trace cannot see](../Experiments/Figures/fields.svg) | [Mobile](../Experiments/Figures/fields-mobile.svg) |
+| 30 | [Equilibrium in layered plane strain](../Supplements/Equilibration/elasticity.svg) | [Mobile](../Supplements/Equilibration/elasticity-mobile.svg) |
+| 31 | [Displacement and stress at six iterates](../Supplements/Acceleration/checks.svg) | [Mobile](../Supplements/Acceleration/checks-mobile.svg) |
+| 32 | [Stopping local conjugate gradient solves](../Supplements/Inexact/stopping.svg) | [Mobile](../Supplements/Inexact/stopping-mobile.svg) |
+| 33 | [Choosing an outer correction](../Supplements/Inexact/comparison.svg) | [Mobile](../Supplements/Inexact/comparison-mobile.svg) |
+| 34 | [Unfinished corrections and uncertain forces](../Supplements/Defects/budgets.svg) | [Mobile](../Supplements/Defects/budgets-mobile.svg) |
+| 35 | [Search directions and output bounds](../Supplements/Defects/directions.svg) | [Mobile](../Supplements/Defects/directions-mobile.svg) |
+| 36 | [Three spring networks on different grids](../Supplements/Interfaces/grid.svg) | [Mobile](../Supplements/Interfaces/grid-mobile.svg) |
+| 37 | [A displacement in the common null space](../Supplements/Interfaces/visibility.svg) | [Mobile](../Supplements/Interfaces/visibility-mobile.svg) |
+| 38 | [Selective correction on two interfaces](../Supplements/Interfaces/traces.svg) | [Mobile](../Supplements/Interfaces/traces-mobile.svg) |
+| 39 | [Effect of a local mesh change](../Supplements/Localization/locality.svg) | [Mobile](../Supplements/Localization/locality-mobile.svg) |
+| 40 | [Four patterns of mesh changes](../Supplements/Refinement/patterns.svg) | [Mobile](../Supplements/Refinement/patterns-mobile.svg) |
+| 41 | [Quadratic traces on opposite diagonals](../Supplements/Refinement/crossed.svg) | [Mobile](../Supplements/Refinement/crossed-mobile.svg) |
+| 42 | [Scaling of the weakest transmitted mode](../Supplements/Refinement/rates.svg) | [Mobile](../Supplements/Refinement/rates-mobile.svg) |
+| 43 | [Residuals at a seven-node cut](../Experiments/traces.svg) | [Mobile](../Experiments/traces-mobile.svg) |
+| 44 | [Reaction errors and convergence histories](../Experiments/Figures/learned.svg) | [Mobile](../Experiments/Figures/learned-mobile.svg) |
+| 45 | [Recovering both interiors at update 27](figures/trace-fields.svg) | [Mobile](figures/trace-fields-mobile.svg) |
+| 46 | [Five fits under twelve loads](figures/trace-loads.svg) | [Mobile](figures/trace-loads-mobile.svg) |
+| 50 | [Stress transfer and displacement recovery](../Supplements/Reactions/fields.svg) | [Mobile](../Supplements/Reactions/fields-mobile.svg) |
+| 51 | [Error bounds for coupled elasticity](../Supplements/Reactions/stopping.svg) | [Mobile](../Supplements/Reactions/stopping-mobile.svg) |
+| 52 | [Predicted interior field on a strip](../Supplements/Refinement/strips.svg) | [Mobile](../Supplements/Refinement/strips-mobile.svg) |
+| 53 | [Accuracy and solver effort](../Supplements/Refinement/effort.svg) | [Mobile](../Supplements/Refinement/effort-mobile.svg) |
+| 54 | [Local Newton solves in nonlinear diffusion](../Supplements/Atlas/nonlinear.svg) | [Mobile](../Supplements/Atlas/nonlinear-mobile.svg) |
+| 55 | [A three-dimensional quarter tube](../Supplements/Refinement/tube.svg) | [Mobile](../Supplements/Refinement/tube-mobile.svg) |
+| 57 | [Force balance in the quarter tube](figures/tube-balance.svg) | [Mobile](figures/tube-balance-mobile.svg) |
+
+## Chapter diagrams
+
+[Regenerate both layouts](../Visualization/README.md#chapter-diagrams) · [Inspect the edge checks](../Visualization/check_diagrams.py)
+
+The following sheets reproduce the diagrams in the chapters. Green nodes start a path. White nodes have no outgoing arrow in that selection. In the narrow version a name repeated across rows denotes the same node. Each chapter includes the source for its diagrams.
+
+Most arrows run from a result to one of its proof inputs. Three diagrams use different conventions. Plate 149 relates mathematical questions, plate 187 traces citations and plate 217 follows prerequisites to the results that use them.
+
+| Plate | Subject | Edition | Chapter |
+|---:|---|---|---|
+| 146 | [Finite termination along conjugate directions](../Visualization/routes/chapter-route-01.svg) | [Mobile](../Visualization/routes/chapter-route-01-mobile.svg) | [Source](../Supplements/Acceleration/README.md#chapter-route-01) |
+| 147 | [Error in one output functional](../Visualization/routes/chapter-route-02.svg) | [Mobile](../Visualization/routes/chapter-route-02-mobile.svg) | [Source](../Supplements/Acceleration/README.md#chapter-route-02) |
+| 148 | [Additive updates on local patches](../Visualization/routes/chapter-route-03.svg) | [Mobile](../Visualization/routes/chapter-route-03-mobile.svg) | [Source](../Supplements/Acceleration/README.md#chapter-route-03) |
+| 149 | [Boundary exchange and learned local maps](../Visualization/routes/chapter-route-04.svg) | [Mobile](../Visualization/routes/chapter-route-04-mobile.svg) | [Source](../Supplements/Atlas/README.md#chapter-route-04) |
+| 150 | [A chain of local error bounds](../Visualization/routes/chapter-route-05.svg) | [Mobile](../Visualization/routes/chapter-route-05-mobile.svg) | [Source](../Supplements/Defects/README.md#chapter-route-05) |
+| 151 | [One correction along a common line](../Visualization/routes/chapter-route-06.svg) | [Mobile](../Visualization/routes/chapter-route-06-mobile.svg) | [Source](../Supplements/Defects/README.md#chapter-route-06) |
+| 152 | [Conjugate directions and error certificates](../Visualization/routes/chapter-route-07.svg) | [Mobile](../Visualization/routes/chapter-route-07-mobile.svg) | [Source](../Supplements/Defects/README.md#chapter-route-07) |
+| 153 | [Corrections with an uncertain load](../Visualization/routes/chapter-route-08.svg) | [Mobile](../Visualization/routes/chapter-route-08-mobile.svg) | [Source](../Supplements/Defects/README.md#chapter-route-08) |
+| 154 | [Equilibration and the hypercircle estimate](../Visualization/routes/chapter-route-09.svg) | [Mobile](../Visualization/routes/chapter-route-09-mobile.svg) | [Source](../Supplements/Equilibration/README.md#chapter-route-09) |
+| 155 | [Error estimates for inexact output solves](../Visualization/routes/chapter-route-10.svg) | [Mobile](../Visualization/routes/chapter-route-10-mobile.svg) | [Source](../Supplements/Inexact/README.md#chapter-route-10) |
+| 156 | [Acceptance and fallback corrections](../Visualization/routes/chapter-route-11.svg) | [Mobile](../Visualization/routes/chapter-route-11-mobile.svg) | [Source](../Supplements/Inexact/README.md#chapter-route-11) |
+| 157 | [Krylov improvement and its cost](../Visualization/routes/chapter-route-12.svg) | [Mobile](../Visualization/routes/chapter-route-12-mobile.svg) | [Source](../Supplements/Inexact/README.md#chapter-route-12) |
+| 158 | [Virtual work on a mortar interface](../Visualization/routes/chapter-route-13.svg) | [Mobile](../Visualization/routes/chapter-route-13-mobile.svg) | [Source](../Supplements/Interfaces/README.md#chapter-route-13) |
+| 159 | [Secant bounds for interface laws](../Visualization/routes/chapter-route-14.svg) | [Mobile](../Visualization/routes/chapter-route-14-mobile.svg) | [Source](../Supplements/Interfaces/README.md#chapter-route-14) |
+| 160 | [Elimination at nonlinear interfaces](../Visualization/routes/chapter-route-15.svg) | [Mobile](../Visualization/routes/chapter-route-15-mobile.svg) | [Source](../Supplements/Interfaces/README.md#chapter-route-15) |
+| 161 | [Trace assembly and contraction](../Visualization/routes/chapter-route-16.svg) | [Mobile](../Visualization/routes/chapter-route-16-mobile.svg) | [Source](../Supplements/Interfaces/README.md#chapter-route-16) |
+| 162 | [Stopping after a certified update](../Visualization/routes/chapter-route-17.svg) | [Mobile](../Visualization/routes/chapter-route-17-mobile.svg) | [Source](../Supplements/Interfaces/README.md#chapter-route-17) |
+| 163 | [Bounds from mortar measurements](../Visualization/routes/chapter-route-18.svg) | [Mobile](../Visualization/routes/chapter-route-18-mobile.svg) | [Source](../Supplements/Interfaces/README.md#chapter-route-18) |
+| 164 | [Observable modes of a free trace](../Visualization/routes/chapter-route-19.svg) | [Mobile](../Visualization/routes/chapter-route-19-mobile.svg) | [Source](../Supplements/Interfaces/README.md#chapter-route-19) |
+| 165 | [A lost patch mode](../Visualization/routes/chapter-route-20.svg) | [Mobile](../Visualization/routes/chapter-route-20-mobile.svg) | [Source](../Supplements/Interfaces/README.md#chapter-route-20) |
+| 166 | [Testing the trace ratio](../Visualization/routes/chapter-route-21.svg) | [Mobile](../Visualization/routes/chapter-route-21-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-21) |
+| 167 | [Changes of interface coordinates](../Visualization/routes/chapter-route-22.svg) | [Mobile](../Visualization/routes/chapter-route-22-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-22) |
+| 168 | [Eliminating a common block](../Visualization/routes/chapter-route-23.svg) | [Mobile](../Visualization/routes/chapter-route-23-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-23) |
+| 169 | [The local inf–sup constant](../Visualization/routes/chapter-route-24.svg) | [Mobile](../Visualization/routes/chapter-route-24-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-24) |
+| 170 | [Generalized eigenvalues on a patch](../Visualization/routes/chapter-route-25.svg) | [Mobile](../Visualization/routes/chapter-route-25-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-25) |
+| 171 | [A square factor of the mass matrix](../Visualization/routes/chapter-route-26.svg) | [Mobile](../Visualization/routes/chapter-route-26-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-26) |
+| 172 | [Restriction to a common patch](../Visualization/routes/chapter-route-27.svg) | [Mobile](../Visualization/routes/chapter-route-27-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-27) |
+| 173 | [The least trace mode](../Visualization/routes/chapter-route-28.svg) | [Mobile](../Visualization/routes/chapter-route-28-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-28) |
+| 174 | [Transfer of cell values](../Visualization/routes/chapter-route-29.svg) | [Mobile](../Visualization/routes/chapter-route-29-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-29) |
+| 175 | [Element matrices on a nine-node patch](../Visualization/routes/chapter-route-30.svg) | [Mobile](../Visualization/routes/chapter-route-30-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-30) |
+| 176 | [Separation by cell energies](../Visualization/routes/chapter-route-31.svg) | [Mobile](../Visualization/routes/chapter-route-31-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-31) |
+| 177 | [The threshold on a diagonal patch](../Visualization/routes/chapter-route-32.svg) | [Mobile](../Visualization/routes/chapter-route-32-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-32) |
+| 178 | [A weighted estimate per vertex](../Visualization/routes/chapter-route-33.svg) | [Mobile](../Visualization/routes/chapter-route-33-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-33) |
+| 179 | [Distance to a matching cell](../Visualization/routes/chapter-route-34.svg) | [Mobile](../Visualization/routes/chapter-route-34-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-34) |
+| 180 | [Stability on a run of cells](../Visualization/routes/chapter-route-35.svg) | [Mobile](../Visualization/routes/chapter-route-35-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-35) |
+| 181 | [Comparison across rectangular layouts](../Visualization/routes/chapter-route-36.svg) | [Mobile](../Visualization/routes/chapter-route-36-mobile.svg) | [Source](../Supplements/Localization/README.md#chapter-route-36) |
+| 182 | [Reaction errors and virtual work](../Visualization/routes/chapter-route-37.svg) | [Mobile](../Visualization/routes/chapter-route-37-mobile.svg) | [Source](../Supplements/Reactions/README.md#chapter-route-37) |
+| 183 | [Testing a reaction correction](../Visualization/routes/chapter-route-38.svg) | [Mobile](../Visualization/routes/chapter-route-38-mobile.svg) | [Source](../Supplements/Reactions/README.md#chapter-route-38) |
+| 184 | [Stopping with a reconstructed field](../Visualization/routes/chapter-route-39.svg) | [Mobile](../Visualization/routes/chapter-route-39-mobile.svg) | [Source](../Supplements/Reactions/README.md#chapter-route-39) |
+| 185 | [An accelerated trial and its fallback](../Visualization/routes/chapter-route-40.svg) | [Mobile](../Visualization/routes/chapter-route-40-mobile.svg) | [Source](../Supplements/Reactions/README.md#chapter-route-40) |
+| 186 | [A missing face contribution](../Visualization/routes/chapter-route-41.svg) | [Mobile](../Visualization/routes/chapter-route-41-mobile.svg) | [Source](../Supplements/Reactions/README.md#chapter-route-41) |
+| 187 | [Citation paths to alternating Schwarz](../Visualization/routes/chapter-route-42.svg) | [Mobile](../Visualization/routes/chapter-route-42-mobile.svg) | [Source](../Supplements/Recovery/CitationPaths.md#chapter-route-42) |
+| 188 | [Stress increments and secants](../Visualization/routes/chapter-route-43.svg) | [Mobile](../Visualization/routes/chapter-route-43-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-43) |
+| 189 | [Direction-dependent corrections](../Visualization/routes/chapter-route-44.svg) | [Mobile](../Visualization/routes/chapter-route-44-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-44) |
+| 190 | [Trace energy and virtual work](../Visualization/routes/chapter-route-45.svg) | [Mobile](../Visualization/routes/chapter-route-45-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-45) |
+| 191 | [An interface bound for the constitutive defect](../Visualization/routes/chapter-route-46.svg) | [Mobile](../Visualization/routes/chapter-route-46-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-46) |
+| 192 | [Equilibrium with a learned trace](../Visualization/routes/chapter-route-47.svg) | [Mobile](../Visualization/routes/chapter-route-47-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-47) |
+| 193 | [A normalized harmonic basis](../Visualization/routes/chapter-route-48.svg) | [Mobile](../Visualization/routes/chapter-route-48-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-48) |
+| 194 | [Error control across meshes](../Visualization/routes/chapter-route-49.svg) | [Mobile](../Visualization/routes/chapter-route-49-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-49) |
+| 195 | [Repeated local repair](../Visualization/routes/chapter-route-50.svg) | [Mobile](../Visualization/routes/chapter-route-50-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-50) |
+| 196 | [Termination of the local and outer solves](../Visualization/routes/chapter-route-51.svg) | [Mobile](../Visualization/routes/chapter-route-51-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-51) |
+| 197 | [Solvability from an arbitrary initializer](../Visualization/routes/chapter-route-52.svg) | [Mobile](../Visualization/routes/chapter-route-52-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-52) |
+| 198 | [From a mesh to trace coordinates](../Visualization/routes/chapter-route-53.svg) | [Mobile](../Visualization/routes/chapter-route-53-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-53) |
+| 199 | [Euclidean inversion and the distance estimate](../Visualization/routes/chapter-route-54.svg) | [Mobile](../Visualization/routes/chapter-route-54-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-54) |
+| 200 | [A residual test for a proposed correction](../Visualization/routes/chapter-route-55.svg) | [Mobile](../Visualization/routes/chapter-route-55-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-55) |
+| 201 | [Indistinguishable observations](../Visualization/routes/chapter-route-56.svg) | [Mobile](../Visualization/routes/chapter-route-56-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-56) |
+| 202 | [Quadratic traces on intersecting meshes](../Visualization/routes/chapter-route-57.svg) | [Mobile](../Visualization/routes/chapter-route-57-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-57) |
+| 203 | [An axial mode with fixed ends](../Visualization/routes/chapter-route-58.svg) | [Mobile](../Visualization/routes/chapter-route-58-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-58) |
+| 204 | [The upper bound for crossed traces](../Visualization/routes/chapter-route-59.svg) | [Mobile](../Visualization/routes/chapter-route-59-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-59) |
+| 205 | [A lower bound for blended transfer](../Visualization/routes/chapter-route-60.svg) | [Mobile](../Visualization/routes/chapter-route-60-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-60) |
+| 206 | [Checking a proposal from iteration history](../Visualization/routes/chapter-route-61.svg) | [Mobile](../Visualization/routes/chapter-route-61-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-61) |
+| 207 | [Radial clipping of stress blocks](../Visualization/routes/chapter-route-62.svg) | [Mobile](../Visualization/routes/chapter-route-62-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-62) |
+| 208 | [Cancellation by summation by parts](../Visualization/routes/chapter-route-63.svg) | [Mobile](../Visualization/routes/chapter-route-63-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-63) |
+| 209 | [A boundary probe and its dual estimate](../Visualization/routes/chapter-route-64.svg) | [Mobile](../Visualization/routes/chapter-route-64-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-64) |
+| 210 | [Bounds for the quartic envelope](../Visualization/routes/chapter-route-65.svg) | [Mobile](../Visualization/routes/chapter-route-65-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-65) |
+| 211 | [Telescoping fluxes](../Visualization/routes/chapter-route-66.svg) | [Mobile](../Visualization/routes/chapter-route-66-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-66) |
+| 212 | [An upper bound from a tapered wave](../Visualization/routes/chapter-route-67.svg) | [Mobile](../Visualization/routes/chapter-route-67-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-67) |
+| 213 | [The contribution of an anchored column](../Visualization/routes/chapter-route-68.svg) | [Mobile](../Visualization/routes/chapter-route-68-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-68) |
+| 214 | [The two terms in the transfer rate](../Visualization/routes/chapter-route-69.svg) | [Mobile](../Visualization/routes/chapter-route-69-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-69) |
+| 215 | [A mesh with alternating cells](../Visualization/routes/chapter-route-70.svg) | [Mobile](../Visualization/routes/chapter-route-70-mobile.svg) | [Source](../Supplements/Refinement/README.md#chapter-route-70) |
+| 216 | [Row constraints and the Schur estimate](../Visualization/routes/chapter-route-71.svg) | [Mobile](../Visualization/routes/chapter-route-71-mobile.svg) | [Source](../Supplements/Schur/README.md#chapter-route-71) |
+| 217 | [Reconstruction of the field from the trace](../Visualization/routes/chapter-route-72.svg) | [Mobile](../Visualization/routes/chapter-route-72-mobile.svg) | [Source](../Supplements/Stopping/README.md#chapter-route-72) |
+| 218 | [Assembled systems and local error bounds](../Visualization/routes/chapter-route-73.svg) | [Mobile](../Visualization/routes/chapter-route-73-mobile.svg) | [Source](../docs/Proofs.md#chapter-route-73) |
+| 219 | [Lifting, projection and convergence](../Visualization/routes/chapter-route-74.svg) | [Mobile](../Visualization/routes/chapter-route-74-mobile.svg) | [Source](../docs/Proofs.md#chapter-route-74) |
+| 220 | [Overlap, field recovery and Robin exchange](../Visualization/routes/chapter-route-75.svg) | [Mobile](../Visualization/routes/chapter-route-75-mobile.svg) | [Source](../docs/Proofs.md#chapter-route-75) |
+| 221 | [One-level and two-level corrections](../Visualization/routes/chapter-route-76.svg) | [Mobile](../Visualization/routes/chapter-route-76-mobile.svg) | [Source](../docs/Proofs.md#chapter-route-76) |
+| 222 | [Mesh modes and inexact corrections](../Visualization/routes/chapter-route-77.svg) | [Mobile](../Visualization/routes/chapter-route-77-mobile.svg) | [Source](../docs/Proofs.md#chapter-route-77) |
+| 223 | [Averaging, relaxation and elimination](../Visualization/routes/chapter-route-78.svg) | [Mobile](../Visualization/routes/chapter-route-78-mobile.svg) | [Source](../docs/Proofs.md#chapter-route-78) |
 
 ## Rebuild the figure book
 

@@ -121,9 +121,9 @@ u(x)&=G(x)+g_\ell-G(\ell)+(x-\ell)m.
 
 Subtract two solutions with the same source. Their difference is affine. If only the right endpoint changes by $e$, the error at $x$ is $(x-\ell)e/(r-\ell)$. This one calculation explains both panels below.
 
-[![Two exact error profiles. Overlapping Schwarz returns four ninths. A Dirichlet–Neumann step returns minus two and relaxation gives zero.](../Experiments/Figures/first_exchange.svg)](../Experiments/Figures/first_exchange.svg)
+<p align="center"><a href="../Experiments/Figures/first_exchange.svg"><picture><source media="(max-width: 680px)" srcset="figures/first-exchange-mobile.svg"><img src="../Experiments/Figures/first_exchange.svg" width="1080" alt="Two exact error profiles. Overlapping Schwarz returns four ninths. A Dirichlet–Neumann step returns minus two and relaxation gives zero."></picture></a></p>
 
-**(a) Overlapping Schwarz.** Split $[0,L]$ into $[0,a]$ and $[b,L]$, with $0<b<a<L$. Begin with a trace error $e_n$ at $a$. The left solution passes $(b/a)e_n$ at $b$. The right solution returns the fraction $(L-a)/(L-b)$ of that value at $a$. For $L=2$, $b=4/5$, $a=6/5$, the two transfers take $1$ to $2/3$ and then to $4/9$.
+**Fig. 1.** **(a) Overlapping Schwarz.** Split $[0,L]$ into $[0,a]$ and $[b,L]$, with $0<b<a<L$. Begin with a trace error $e_n$ at $a$. The left solution passes $(b/a)e_n$ at $b$. The right solution returns the fraction $(L-a)/(L-b)$ of that value at $a$. For $L=2$, $b=4/5$, $a=6/5$, the two transfers take $1$ to $2/3$ and then to $4/9$. $x$ denotes distance along the interval.
 
 ```math
 \begin{gathered}
@@ -250,9 +250,9 @@ The test $D_n\leq(1-q)\tau$ guarantees $E_n\leq\tau$. For every fixed sweep numb
 <details>
 <summary>Discrete harmonic benchmark on three meshes and four overlap widths</summary>
 
-![Local error fields, decay of the nodal error and refinement of the first-mode factor.](../Experiments/Figures/overlap.svg)
+<p align="center"><a href="../Experiments/Figures/overlap.svg"><picture><source media="(max-width: 680px)" srcset="../Experiments/Figures/overlap-mobile.svg"><img src="../Experiments/Figures/overlap.svg" width="1080" alt="Local error fields, decay of the nodal error and refinement of the first-mode factor."></picture></a></p>
 
-For boundary data $xy$ on the rectangle $[0,2]\times[0,1]$, the nodal reference values are known exactly. On all three meshes, physical overlap widths of 1/16, 1/8, 1/4 and 1/2 require **48, 25, 13 and 7** pairs of local solves to reach maximum local nodal error at most 1e−8. The CSV uses zero-based indices. This test measures both local fields before blending. The Poisson experiment below measures the blended field.
+**Fig. 2.** For boundary data $xy$ on the rectangle $[0,2]\times[0,1]$, the nodal reference values are known exactly. On all three meshes, physical overlap widths of 1/16, 1/8, 1/4 and 1/2 require **48, 25, 13 and 7** pairs of local solves to reach maximum local nodal error at most 1e−8. The CSV uses zero-based indices. This test measures both local fields before blending. The Poisson experiment below measures the blended field. $n$ counts completed sweeps and $h$ denotes the mesh spacing. The upper panels show the absolute nodal errors after one sweep.
 
 [All 279 pairs](../Experiments/Figures/overlap.csv) · [Discrete mode formula](../Experiments/Figures/README.md#1-a-discrete-solution-independent-of-the-sparse-solver)
 
@@ -286,9 +286,9 @@ We use the global discrete solution on each mesh as the reference. In the learne
 
 We solve $-\Delta u=f$ on $[0,2]\times[0,1]$ with zero boundary values and a [manufactured smooth solution](Proofs.md#one-poisson-problem-on-a-common-mesh). The global solution $U_h$ uses 4,096 linear triangles and 1,953 free nodes. The maximum nodal discretization error is $1.20\times10^{-3}$. The much smaller **iteration error** below measures agreement with $U_h$.
 
-[![The three rows compare Schwarz, Dirichlet–Neumann and Robin–Robin. Each shows the full FE field, reconstructed solution and absolute nodal error.](figures/comparison.png)](Proofs.md#three-reconstructions-against-one-global-solve)
+<p align="center"><a href="Proofs.md#three-reconstructions-against-one-global-solve"><picture><source media="(max-width: 680px)" srcset="figures/comparison-mobile.png"><img src="figures/comparison.png" width="1080" alt="The three rows compare Schwarz, Dirichlet–Neumann and Robin–Robin. Each shows the full FE field, reconstructed solution and absolute nodal error."></picture></a></p>
 
-Each row starts from zero interface data and ends at the first completed sweep with maximum nodal error at most $10^{-8}$. The right column shows absolute errors in units of $10^{-9}$ on one color scale across methods. The largest errors lie near the internal cuts.
+**Fig. 3.** Each row starts from zero interface data and ends at the first completed sweep with maximum nodal error at most $10^{-8}$. The right column shows absolute errors in units of $10^{-9}$ on one color scale across methods. The largest errors lie near the internal cuts. The common field scale is for $u$. The error scale is in units of $10^{-9}$.
 
 We use overlap width 1/8 for Schwarz, weight 1/4 for Dirichlet–Neumann (D–N) and impedance 2.5 for Robin–Robin. The error column gives the final nodal error for the original load.
 
@@ -303,17 +303,17 @@ For the last column we add $0.001\sin(\pi x/2)\sin(15\pi y)$ to the analytical s
 <details>
 <summary>See the mesh, the two local fields and the effect of refinement</summary>
 
-![Overlap, common mesh, global solution and element flux magnitude.](figures/reference.png)
+<p align="center"><a href="figures/reference.png"><picture><source media="(max-width: 680px)" srcset="figures/reference-mobile.png"><img src="figures/reference.png" width="1080" alt="Overlap, common mesh, global solution and element flux magnitude."></picture></a></p>
 
-The cuts for the overlapping method are at $15/16$ and $17/16$. The two nonoverlapping methods use $x=1$.
+**Fig. 4.** The cuts for the overlapping method are at $15/16$ and $17/16$. The two nonoverlapping methods use $x=1$. The spatial coordinates are $x$ and $y$. The scalar field is $u$.
 
-![Left and right local fields above their blended reconstruction after 1, 4 and 24 sweeps.](figures/schwarz.png)
+<p align="center"><a href="figures/schwarz.png"><picture><source media="(max-width: 680px)" srcset="figures/schwarz-mobile.png"><img src="figures/schwarz.png" width="1080" alt="Left and right local fields above their blended reconstruction after 1, 4 and 24 sweeps."></picture></a></p>
 
-At sweep 24 the maximum error over the separate local fields is still 1.30e−8. Linear blending in the overlap reduces it to 9.27e−9.
+**Fig. 5.** At sweep 24 the maximum error over the separate local fields is still 1.30e−8. Linear blending in the overlap reduces it to 9.27e−9. The colors give the field $u$ on each patch and on their union.
 
-![Mesh refinement at fixed physical width and at fixed cell count, plus the decay of three Robin modes.](figures/stress.png)
+<p align="center"><a href="figures/stress.png"><picture><source media="(max-width: 680px)" srcset="figures/stress-mobile.png"><img src="figures/stress.png" width="1080" alt="Mesh refinement at fixed physical width and at fixed cell count, plus the decay of three Robin modes."></picture></a></p>
 
-For $1/h=16,32,64,128$, a physical width of 1/8 gives **24 sweeps on every mesh**. Holding the overlap at two cells gives **24, 48, 94 and 188**. A two-cell strip gets narrower each time the mesh is refined. The fixed-width counts apply to this load and tolerance.
+**Fig. 6.** For $1/h=16,32,64,128$, a physical width of 1/8 gives **24 sweeps on every mesh**. Holding the overlap at two cells gives **24, 48, 94 and 188**. A two-cell strip gets narrower each time the mesh is refined. The fixed-width counts apply to this load and tolerance. $M$ counts cells per unit length, $m$ denotes the vertical mode and $k$ counts sweeps.
 
 [Schwarz reconstruction](Proofs.md#overlapping-schwarz-transfers-two-dirichlet-traces) · [Interface reactions](figures/transmission.png) · [Modal decay](figures/rates.png)
 
@@ -325,9 +325,9 @@ For $1/h=16,32,64,128$, a physical width of 1/8 gives **24 sweeps on every mesh*
 
 We keep the Poisson mesh, original load, right-hand FE solve and D–N weight fixed. In the finite element–neural operator (FE–NO) coupling, a fixed-grid DeepONet takes **31 interface displacements** and returns **31 nodal reactions** for the homogeneous left problem. The load contribution stays exact. Each of five fits uses 1,536 FE training pairs and 512 held-out traces. Both interiors in the figure come from FE recovery at the predicted trace.
 
-[![One global FE solution, three trace error profiles at update 27, and three reconstructions with their absolute nodal errors. The direct FE–NO error is about six orders of magnitude larger.](figures/trace-fields.svg)](Proofs.md#a-learned-reaction-on-the-same-poisson-problem)
+<p align="center"><a href="Proofs.md#a-learned-reaction-on-the-same-poisson-problem"><picture><source media="(max-width: 680px)" srcset="figures/trace-fields-mobile.svg"><img src="figures/trace-fields.svg" width="1080" alt="One global FE solution, three trace error profiles at update 27, and three reconstructions with their absolute nodal errors. The direct FE–NO error is about six orders of magnitude larger."></picture></a></p>
 
-Panel (a) shows the common reference. Panel (b) compares all 31 free interface nodes. The three columns below pair each reconstruction with its absolute nodal error. For seed 617 the maximum nodal errors are **8.05e−9** for FE–FE, **1.33e−2** for direct substitution and **1.04e−8** for the checked method. The last row uses a shared logarithmic scale with a display floor of $10^{-10}$. The profile and maxima use the original nodal values.
+**Fig. 7.** Panel (a) shows the common reference. Panel (b) compares all 31 free interface nodes. The three columns below pair each reconstruction with its absolute nodal error. For seed 617 the maximum nodal errors are **8.05e−9** for FE–FE, **1.33e−2** for direct substitution and **1.04e−8** for the checked method. The last row uses a shared logarithmic scale with a display floor of $10^{-10}$. The profile and maxima use the original nodal values. $y$ measures height along the interface. The lower error scale has a display floor of $10^{-10}$.
 
 For a positive definite receiving block $N$, nonzero relaxation and a reaction defect $\delta$, the [Lean identity](../DDM/Interface.lean#L46) is
 
@@ -349,17 +349,17 @@ The checked method evaluates the true FE reaction and falls back when the [react
 <details>
 <summary>See why a small update can conceal a force imbalance</summary>
 
-![Direct displacement updates and FE residuals, the five accepted proposals, field errors and residual bounds.](figures/decisions.png)
+<p align="center"><a href="figures/decisions.png"><picture><source media="(max-width: 680px)" srcset="figures/decisions-mobile.png"><img src="figures/decisions.png" width="1080" alt="Direct displacement updates and FE residuals, the five accepted proposals, field errors and residual bounds."></picture></a></p>
 
-For seed 617, the direct displacement update approaches machine precision while the relative FE residual remains **5.45%** at update 64. The iteration has nearly solved the learned interface equation, but the two FE reactions still fail to balance.
+**Fig. 8.** For seed 617, the direct displacement update approaches machine precision while the relative FE residual remains **5.45%** at update 64. The iteration has nearly solved the learned interface equation, but the two FE reactions still fail to balance. At update $k$, $\eta$ is the ratio of the prediction defect to the proposed residual norm. The acceptance threshold is $1/4$.
 
 </details>
 
 This homogeneous FE reaction is exactly linear. In all five full-rank designs a linear least-squares fit recovered it to numerical precision. Relative test errors were $1.18\times10^{-15}$ to $2.87\times10^{-15}$ for the linear fits and **2.63%–2.84%** for DeepONet. On [12 loads and five fits](../Experiments/TraceAudit/README.md), 50 of 60 unguarded runs had an absolute Euclidean step below $10^{-8}$ by update 64. All 50 still had maximum nodal errors above $10^{-3}$ at the first such step. All 60 guarded runs reached the residual bound, with **1,566 FE fallbacks in 1,739 updates**. This linear problem gives no evidence of an advantage over the linear fit.
 
-[![The first small step leaves large errors in 50 cases. Ten cases never cross the threshold. The bar labels give the number of FE fallbacks out of all guarded updates.](figures/trace-loads.svg)](../Experiments/TraceAudit/README.md#load-and-frequency-tests)
+<p align="center"><a href="../Experiments/TraceAudit/README.md#load-and-frequency-tests"><picture><source media="(max-width: 680px)" srcset="figures/trace-loads-mobile.svg"><img src="figures/trace-loads.svg" width="1080" alt="The first small step leaves large errors in 50 cases. Ten cases never cross the threshold. The bar labels give the number of FE fallbacks out of all guarded updates."></picture></a></p>
 
-Each row uses the same five fits. Panel (a) samples the maximum nodal error at the first small step. Panel (b) reports the true relative FE residual at update 64 as a percentage, even if a step was small earlier. Panel (c) shows the number of FE fallbacks divided by the number of guarded updates, pooled over the five fits. The two missing groups in (a) are the largest loads in modes 15 and 31.
+**Fig. 9.** Each row uses the same five fits. Panel (a) samples the maximum nodal error at the first small step. Panel (b) reports the true relative FE residual at update 64 as a percentage, even if a step was small earlier. Panel (c) shows the number of FE fallbacks divided by the number of guarded updates, pooled over the five fits. The two missing groups in (a) are the largest loads in modes 15 and 31. Update counts sum over five fits. The force imbalance is a percentage of the norm of the interface load.
 
 <details>
 <summary>Seven-node diffusion comparison</summary>
@@ -376,9 +376,9 @@ A [separate diffusion test](../Supplements/Stopping/README.md) uses seven free i
 
 Three nonlinear spring networks have four, five and six boundary levels. Two shared traces each have three displacement coordinates. If $P$ maps a shared displacement to local samples, the integrated nodal force returns through $P^\top$ by virtual work. We compare both load directions against the unreduced 21-unknown system.
 
-[![Three strips with different boundary nodes and the trace errors on both interfaces for opposite loads.](../Supplements/Interfaces/grid.svg)](../Supplements/Interfaces/README.md#three-subdomains-with-two-shared-interfaces)
+<p align="center"><a href="../Supplements/Interfaces/README.md#three-subdomains-with-two-shared-interfaces"><picture><source media="(max-width: 680px)" srcset="../Supplements/Interfaces/grid-mobile.svg"><img src="../Supplements/Interfaces/grid.svg" width="1080" alt="Three strips with different boundary nodes and the trace errors on both interfaces for opposite loads."></picture></a></p>
 
-Even with exact local solves, using the wrong force transfer changes the trace by **2.402%** under $f$ and **3.534%** under $-f$. With the correct transfer but approximate local responses, a residual of 7.43e−7 under $f$ still leaves a combined trace and strain error of 5.47e−2. Selectively recomputing local responses reduces that error to **7.57e−7** in 16 exact evaluations. Recomputing all three strips on each failure takes 18.
+**Fig. 10.** Even with exact local solves, using the wrong force transfer changes the trace by **2.402%** under $f$ and **3.534%** under $-f$. With the correct transfer but approximate local responses, a residual of 7.43e−7 under $f$ still leaves a combined trace and strain error of 5.47e−2. Selectively recomputing local responses reduces that error to **7.57e−7** in 16 exact evaluations. Recomputing all three strips on each failure takes 18. The lower panels compare the nodal errors under the two opposite loads on the same networks.
 
 [Work identity](../Supplements/Interfaces/README.md#work-and-force-transfer) · [Error and recomputation histories](../Supplements/Interfaces/traces.svg) · [Reproduce](../Supplements/Interfaces/README.md#reproduce-the-results)
 
@@ -386,9 +386,9 @@ Even with exact local solves, using the wrong force transfer changes the trace b
 
 Two clamped elastic blocks share six free interface displacement components. A supervised model maps those inputs to six interior displacement components and three stress components on each of the eight left triangles. We project the stress prediction onto the equilibrium constraints, assemble nodal forces by virtual work and solve the right block by FE. The reference uses all 16 triangles in one system.
 
-[![Deformed mesh with displacement magnitude for the global solve, face transfer, learned fields and a checked accelerated solve.](../Supplements/Reactions/fields.svg)](../Supplements/Reactions/README.md#an-elasticity-experiment-with-two-independent-assemblies)
+<p align="center"><a href="../Supplements/Reactions/README.md#an-elasticity-experiment-with-two-independent-assemblies"><picture><source media="(max-width: 680px)" srcset="../Supplements/Reactions/fields-mobile.svg"><img src="../Supplements/Reactions/fields.svg" width="1080" alt="Deformed mesh with displacement magnitude for the global solve, face transfer, learned fields and a checked accelerated solve."></picture></a></p>
 
-The figure reports displacement errors in the global energy norm for seed 17. Panel (b) uses exact element stresses but transfers constant face tractions. That transfer misses an alternating nodal mode. Panel (c) stops on a small step. Panel (d) checks the field error bound and uses IQN-ILS to fit interface corrections to recent residuals by least squares.
+**Fig. 11.** The figure reports displacement errors in the global energy norm for seed 17. Panel (b) uses exact element stresses but transfers constant face tractions. That transfer misses an alternating nodal mode. Panel (c) stops on a small step. Panel (d) checks the field error bound and uses IQN-ILS to fit interface corrections to recent residuals by least squares. Colors show the magnitude of the nodal displacement. The deformation is drawn at 65% of its computed value.
 
 | Method | Steps | Left FE calls | Energy error |
 |---|---:|---:|---:|
@@ -405,9 +405,9 @@ The third and fourth rows refresh the stored reference when a prediction fails t
 
 On two unit squares with 105 free nodal values, the left flux is $\sigma(e)=a(e+ce^3/(1+e^2))$ for each gradient component. The right flux is linear. The network maps **seven trace coordinates to 49 interior corrections**. Each fit uses 1,024 nonlinear FE solves for supervision. The constrained model omits the linear term in the readout. The hybrid applies one Picard correction to the prediction. A failed local residual test triggers a Newton solve at the current trace.
 
-[![Global and hybrid fields, their nodal difference, cumulative local Newton calls and totals for the three methods at each load amplitude.](../Supplements/Atlas/nonlinear.svg)](../Supplements/Atlas/NonlinearLift.md)
+<p align="center"><a href="../Supplements/Atlas/NonlinearLift.md"><picture><source media="(max-width: 680px)" srcset="../Supplements/Atlas/nonlinear-mobile.svg"><img src="../Supplements/Atlas/nonlinear.svg" width="1080" alt="Global and hybrid fields, their nodal difference, cumulative local Newton calls and totals for the three methods at each load amplitude."></picture></a></p>
 
-Panels (a)–(d) show one run at amplitude 0.65. The color scale in (c) gives the absolute error in units of $10^{-8}$. The maximum nodal error against an independent global Newton solve is 5.82e−8. In panel (d) the two hybrid histories coincide at all updates. The concentric circles mark both. Panel (e) and the table give **total local Newton calls** in suite C, with $c=0.45$ and 96 paired runs per amplitude.
+**Fig. 12.** Panels (a)–(d) show one run at amplitude 0.65. The color scale in (c) gives the absolute error in units of $10^{-8}$. The maximum nodal error against an independent global Newton solve is 5.82e−8. In panel (d) the two hybrid histories coincide at all updates. The concentric circles mark both. Panel (e) and the table give **total local Newton calls** in suite C, with $c=0.45$ and 96 paired runs per amplitude.
 
 | Load amplitude | Two Picard steps | Network + Picard | Constrained network + Picard |
 |---|---:|---:|---:|
@@ -428,9 +428,9 @@ We evaluated the [published DeepONet checkpoint and meshes](../Supplements/Refin
 
 [Wang et al., Algorithm 1 and equations (26)–(27)](https://arxiv.org/html/2606.08796v2#S2.SS3) relax interface stress and add the $L^2$ norms of the two subdomain displacement increments to test for convergence. Our static variant relaxes or accelerates the exterior trace map $T$. It stops on $\lVert T(x)-x\rVert_2/\lVert x_{\mathrm{FE}}\rVert_2$, using the known FE trace $x_{\mathrm{FE}}$ for retrospective comparison. The counts below belong to this implementation.
 
-[![At mid-height the tied FE and hybrid tube fields appear similar. IQN-ILS reduces the fixed-point residual faster, while both trace errors level off near two percent.](figures/tube-section.svg)](../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test)
+<p align="center"><a href="../Supplements/Refinement/README.md#a-three-dimensional-checkpoint-test"><picture><source media="(max-width: 680px)" srcset="figures/tube-section-mobile.svg"><img src="figures/tube-section.svg" width="1080" alt="At mid-height the tied FE and hybrid tube fields appear similar. IQN-ILS reduces the fixed-point residual faster, while both trace errors level off near two percent."></picture></a></p>
 
-Panels (a)–(c) show the section at $z=2$. The color bars give displacement magnitudes and the norm of the displacement difference in units of $10^{-3}$. The hybrid field combines the inner prediction and the outer FE solution recovered with the final accelerated trace imposed. We sample the two meshes independently on either side of the dashed arc. In (d) both methods reach a relative fixed-point residual below $10^{-7}$. In (e) both retain about **2.09% displacement error** on the interface.
+**Fig. 13.** Panels (a)–(c) show the section at $z=2$. The color bars give displacement magnitudes and the norm of the displacement difference in units of $10^{-3}$. The hybrid field combines the inner prediction and the outer FE solution recovered with the final accelerated trace imposed. We sample the two meshes independently on either side of the dashed arc. In (d) both methods reach a relative fixed-point residual below $10^{-7}$. In (e) both retain about **2.09% displacement error** on the interface.
 
 | P2 measurement | Relaxation 0.1 | IQN-ILS, depth 8 |
 |---|---:|---:|
@@ -445,9 +445,9 @@ For the last row we impose the final trace on **both FE subdomains** and sum the
 
 We repeated the test from zero without loading the global FE solution. We divided the trace defect by the current trace norm. At the sampled updates we imposed the same trace on both FE subdomains and divided the norm of the force sum by the sum of the two force norms.
 
-[![Between updates 6 and 24, the IQN-ILS trace defect falls nearly five orders of magnitude while the FE imbalance rises from 9.73% to 11.47%.](figures/tube-balance.svg)](TubeBalance.md)
+<p align="center"><a href="TubeBalance.md"><picture><source media="(max-width: 680px)" srcset="figures/tube-balance-mobile.svg"><img src="figures/tube-balance.svg" width="1080" alt="Between updates 6 and 24, the IQN-ILS trace defect falls nearly five orders of magnitude while the FE imbalance rises from 9.73% to 11.47%."></picture></a></p>
 
-With IQN-ILS the relative trace defect fell by a factor of about **91,300** between updates 6 and 24. Over those same updates, the force imbalance rose from **9.73% to 11.47%**. Even the unscaled force discrepancy grew. The denominator here differs from the one used for 23.16% above. Each check costs two local FE solves.
+**Fig. 14.** With IQN-ILS the relative trace defect fell by a factor of about **91,300** between updates 6 and 24. Over those same updates, the force imbalance rose from **9.73% to 11.47%**. Even the unscaled force discrepancy grew. The denominator here differs from the one used for 23.16% above. Each check costs two local FE solves. $k$ is the index of the common interface iterate.
 
 [Definitions, 12 measurements and runnable code](TubeBalance.md) · [Vector figure](figures/tube-balance.svg)
 
@@ -455,9 +455,9 @@ With IQN-ILS the relative trace defect fell by a factor of about **91,300** betw
 
 Five independently trained DeepONets predict the nominal left reaction on a seven-dimensional interface. The right subdomain has ten free trace nodes. The coupling interpolates displacements and returns reactions by the transpose. Each iteration reached an update below $10^{-11}$. We then froze each proposed trace and tested it against a heterogeneous left subdomain that had supplied no training data.
 
-![Nonmatching finite element meshes, predicted and reference traces, guaranteed energy intervals, and decay of the compliance width](figures/reaction-bounds.svg)
+<p align="center"><a href="figures/reaction-bounds.svg"><picture><source media="(max-width: 680px)" srcset="figures/reaction-bounds-mobile.svg"><img src="figures/reaction-bounds.svg" width="1080" alt="Nonmatching finite element meshes, predicted and reference traces, guaranteed energy intervals, and decay of the compliance width"></picture></a></p>
 
-All five frozen traces passed the nominal squared energy tolerance $10^{-3}$. **All five failed after the change.** One full target reaction per trial certified each failure. Using that same column and two endpoint solves gave five corrected traces with certified upper bounds below $7.2\times10^{-4}$. Even the exact nominal FE solution failed on the changed material. The experiment separates material mismatch from neural approximation error. Panel (d) uses a separate sequence of center queries.
+**Fig. 15.** All five frozen traces passed the nominal squared energy tolerance $10^{-3}$. **All five failed after the change.** One full target reaction per trial certified each failure. Using that same column and two endpoint solves gave five corrected traces with certified upper bounds below $7.2\times10^{-4}$. Even the exact nominal FE solution failed on the changed material. The experiment separates material mismatch from neural approximation error. Panel (d) uses a separate sequence of center queries. $t$ is the displacement trace at height $y$. The index $k$ counts additional reaction queries.
 
 With a larger proportional prior, [a rank-one update](ReactionReuse.md) uses one reference solve per trial after a shared load solve. All five learned starts and two controls without a network meet the tolerance after correction. For the learned starts, the competing reference correction has smaller actual losses but inconclusive bounds.
 

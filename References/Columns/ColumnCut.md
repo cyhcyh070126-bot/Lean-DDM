@@ -65,12 +65,12 @@ Moving the cut from $m$ to $m+1$ exchanges responsibility for exactly one node. 
   <a href="graded.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/graded-mobile.svg">
-      <img src="graded.svg" alt="Graded chain and gains at every legal cut">
+      <img src="graded.svg" width="1080" alt="Graded chain and gains at every legal cut">
     </picture>
   </a>
 </p>
 
-Here $N=12$, $b=3$, $a=9$ and $X=(0,1,2,3,8,10,12,14,15,16,17,18,19)$. The target $19/2$ is between $X_4$ and $X_5$. Cut 4 gives $27/256$. Applying the uniform index rule gives cuts 5 and 6, with actual gains $30/256$ and $36/256$. The lower row of panel (a) illustrates the latter. [Exact arithmetic](verify.py) checks the example.
+**Fig. 1.** Here $N=12$, $b=3$, $a=9$ and $X=(0,1,2,3,8,10,12,14,15,16,17,18,19)$. The target $19/2$ is between $X_4$ and $X_5$. Cut 4 gives $27/256$. Applying the uniform index rule gives cuts 5 and 6, with actual gains $30/256$ and $36/256$. The lower row of panel (a) illustrates the latter. [Exact arithmetic](verify.py) checks the example. $X$ measures cumulative resistance along the chain.
 
 ## A general column rule
 
@@ -189,12 +189,12 @@ Every assignment has cost at least the middle expression. Independent row minimi
   <a href="straight.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/straight-mobile.svg">
-      <img src="straight.svg" alt="Worst nodal errors with one common scale and a black boundary between the two retained fields">
+      <img src="straight.svg" width="1080" alt="Worst nodal errors with one common scale and a black boundary between the two retained fields">
     </picture>
   </a>
 </p>
 
-From bottom to top, the independently optimal columns are $(10,10,10,10,9,7,7,7,7)$. For the linear case and unit input radius the outward-rounded intervals are
+**Fig. 2.** $i$ and $j$ index columns and rows. Colors give the absolute two-step error divided by the input radius. From bottom to top, the independently optimal columns are $(10,10,10,10,9,7,7,7,7)$. For the linear case and unit input radius the outward-rounded intervals are
 
 | Choice | Worst absolute error |
 |---|---|
@@ -207,12 +207,12 @@ The reduction lies between **15.17% and 15.18%**. This is a selected heterogeneo
   <a href="limits.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/limits-mobile.svg">
-      <img src="limits.svg" alt="Left and right maxima and the straight cuts satisfying six tolerances">
+      <img src="limits.svg" width="1080" alt="Left and right maxima and the straight cuts satisfying six tolerances">
     </picture>
   </a>
 </p>
 
-At tolerance 0.050 no straight cut succeeds, although the staircase does. At 0.056 only column 9 succeeds. At 0.061 columns 9 and 10 both succeed. The ring in the left panel indicates the larger peak at the minimizing cut.
+**Fig. 3.** At tolerance 0.050 no straight cut succeeds, although the staircase does. At 0.056 only column 9 succeeds. At 0.061 columns 9 and 10 both succeed. The ring in the left panel indicates the larger peak at the minimizing cut. The cut follows column $m$. The peak gain is the largest normalized two-step error.
 
 ## A nonlinear change of optimal column
 
@@ -230,10 +230,10 @@ The positive scaling by $1/t$ leaves the minimizers unchanged at fixed $t$. With
   <a href="reacting.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/reacting-mobile.svg">
-      <img src="reacting.svg" alt="Three normalized nonlinear error fields on the same color scale">
+      <img src="reacting.svg" width="1080" alt="Three normalized nonlinear error fields on the same color scale">
     </picture>
   </a>
-</p>
+</p><p><strong>Fig. 4.</strong> The color scale divides error by input radius. The best straight cut changes with amplitude at fixed geometry.</p>
 
 | Radius | Unique straight cut | Enclosure of the minimum normalized gain |
 |---:|---:|---:|
@@ -245,12 +245,12 @@ The positive scaling by $1/t$ leaves the minimizers unchanged at fixed $t$. With
   <a href="amplitude.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/amplitude-mobile.svg">
-      <img src="amplitude.svg" alt="Normalized gains and exact decisions for eleven separate input radii">
+      <img src="amplitude.svg" width="1080" alt="Normalized gains and exact decisions for eleven separate input radii">
     </picture>
   </a>
 </p>
 
-Panel (b) classifies the sampled radii. The mesh is fixed, yet the unique minimizing cut varies with the radius. A rule based on geometry alone must therefore fail on at least one of these samples. The conclusion concerns the cubic reaction on this weighted graph. The locations of transitions between samples and the behavior of other material laws lie outside this comparison.
+**Fig. 5.** Panel (b) classifies the sampled radii. The mesh is fixed, yet the unique minimizing cut varies with the radius. A rule based on geometry alone must therefore fail on at least one of these samples. The conclusion concerns the cubic reaction on this weighted graph. The locations of transitions between samples and the behavior of other material laws lie outside this comparison. $m$ is the last column retained from the left solution and $t$ the input radius.
 
 ## Discretization and independent checks
 
@@ -292,12 +292,12 @@ With `python References/Columns/matrix.py` and NumPy, each of the ten computed n
   <a href="proof.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/proof-mobile.svg">
-      <img src="proof.svg" alt="Selected direct proof references for the interval, finite table and nonlinear graph theorems">
+      <img src="proof.svg" width="1080" alt="Selected direct proof references for the interval, finite table and nonlinear graph theorems">
     </picture>
   </a>
 </p>
 
-The three panels show 31 direct proof references within the indicated groups. The [source-linked inventory](Proofs.md) includes all 100 direct references between 71 named theorems. [The full export](column_graph.csv) also records definitions, type inputs and imported constants. In the [rotating overview](../../Visualization/proof-graph.html?raw=1), select **Nonlinear cuts** to open `ColumnCut.grounded_cut` or search `ColumnCut.` for all 71 named theorems. The module contributes 248 declarations and 928 direct references between distinct declarations.
+**Fig. 6.** The three panels show 31 direct proof references within the indicated groups. The [source-linked inventory](Proofs.md) includes all 100 direct references between 71 named theorems. [The full export](column_graph.csv) also records definitions, type inputs and imported constants. In the [rotating overview](../../Visualization/proof-graph.html?raw=1), select **Nonlinear cuts** to open `ColumnCut.grounded_cut` or search `ColumnCut.` for all 71 named theorems. The module contributes 248 declarations and 928 direct references between distinct declarations.
 
 From the repository root with the [pinned environment](../../README.md#reproduce-the-results), run
 

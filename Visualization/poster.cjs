@@ -70,7 +70,7 @@ async function render(){
           const curves=paths.filter(p=>p[0]==='stroke'&&p[4].length===8);
           check(curves.length===arcs.length+spine.length+members.size,'missing PDF curves');
           check(paths.filter(p=>p[0]==='text').length===labels.length,'missing PDF labels');
-          return {w,h,paths}
+          return {w,h,paths,elbow}
         }
         return {data:view.toDataURL().split(',')[1],stats:{modules:nodes.length,edges:arcs.length,
           theorems:members.size,roots:roots.length,labels:labels.length,margin,dimensions:[view.width,view.height]}}

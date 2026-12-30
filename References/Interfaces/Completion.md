@@ -51,7 +51,7 @@ All terms are nonnegative. Hence [equality](DualPrimal.lean#L19549) forces the s
   </a>
 </p>
 
-**A common tangent.** Panel (a) shows real second columns $(u,v)^\top$. Nonnegative work is equivalent to $4v\ge(u+3)^2$. The dashed circle has equation $u^2+v^2=2$, so each point on it has squared Frobenius norm 12. The dotted line $v=u+2$ supports the feasible set and is tangent to the circle at $(-1,1)$. Both axes have the same scale.
+**Fig. 1. A common tangent.** Panel (a) shows real second columns $(u,v)^\top$. Nonnegative work is equivalent to $4v\ge(u+3)^2$. The dashed circle has equation $u^2+v^2=2$, so each point on it has squared Frobenius norm 12. The dotted line $v=u+2$ supports the feasible set and is tangent to the circle at $(-1,1)$. Both axes have the same scale. The variable second column has upper entry $u$ and lower entry $v$.
 
 For each fixed $u$, the least feasible $v$ is nonnegative and hence minimizes $v^2$. Panel (b) plots the resulting squared cost $F=F(u)$. Subtracting its minimum gives the factorization
 

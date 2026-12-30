@@ -32,6 +32,10 @@ function check(file, source) {
   const fail = (line, message) => { throw Error(file+" at line "+line+" — "+message); };
   // Fenced code is opaque except for fenced math. Support both $...$ and
   // backtick-protected inline math, along with the two display conventions.
+  // Diagram sources use literal Markdown fences within an HTML preformatted block.
+  // Keep every line break so diagnostics still refer to the manuscript.
+  source = source.replace(/<pre>```mermaid\n[^$`]*?\n```<\/pre>/g,
+    s => s.replace(/[^\n]/g, " "));
   const token = /^(```|~~~)([^\n]*)\n([\s\S]*?)^\1[ \t]*$|^\$\n([\s\S]*?)^\$$|\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/gm;
   const rest = source.replace(token, (whole, fence, language, body, single, pair, inline, pos) => {
     const blank = "\n".repeat(whole.split("\n").length-1);

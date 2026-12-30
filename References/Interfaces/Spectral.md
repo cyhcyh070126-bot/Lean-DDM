@@ -164,7 +164,7 @@ The second comparison uses $R^2\le2t$. Consequently a [budget interval](DualPrim
   </a>
 </p>
 
-**Separation of the thresholds.** Both panels plot cost $c$ on the same logarithmic scale against relaxation $\omega$. The shaded interval includes the solid curve $c=\sqrt{m_t(g)}$ and excludes the dashed curve $c=\sqrt{s_t(g)}$. Throughout that interval every admissible fixed step has spectral radius below one, although some fail to contract in one step. At $\omega=1/4$ the two costs are $\sqrt{12}$ and $4$ for equal weights, and approximately $3.93191$ and exactly $6$ for $g=25$. The diamond marks the common value $2$ at $\omega=1/2$.
+**Fig. 1. Separation of the thresholds.** Both panels plot cost $c$ on the same logarithmic scale against relaxation $\omega$. The shaded interval includes the solid curve $c=\sqrt{m_t(g)}$ and excludes the dashed curve $c=\sqrt{s_t(g)}$. Throughout that interval every admissible fixed step has spectral radius below one, although some fail to contract in one step. At $\omega=1/4$ the two costs are $\sqrt{12}$ and $4$ for equal weights, and approximately $3.93191$ and exactly $6$ for $g=25$. The diamond marks the common value $2$ at $\omega=1/2$. $\omega$ is the relaxation factor.
 
 The [table](gainwindow.csv) contains 201 relaxation values for each weight. For positive $t$, [rational bisection](scaling.py) on $[0,4]$ encloses the stationary point in an interval of width $2^{-52}$. At $t=0$ the root is zero. The two bounds on the squared one-step cost differ by less than $10^{-12}$. The plot uses the square root of the upper bound. The [independent checks](check_scaling.py) verify derivative signs, the two spectral margins, the equal-weight identity $m_t(1)=4(1+t)$ and the exported curves and shaded polygons.
 
@@ -179,7 +179,7 @@ The [table](gainwindow.csv) contains 201 relaxation values for each weight. For 
   </a>
 </p>
 
-**Critical costs and powers of the attaining matrices.** In (a) the horizontal scale is logarithmic and the vertical axis gives the square root of the weighted squared cost. The diamond marks the tie at $g=7/2$. The two markers at $g=1$ correspond to the matrices in (b), where the vertical scale is logarithmic with base two.
+**Fig. 2. Critical costs and powers of the attaining matrices.** In (a) the horizontal scale is logarithmic and the vertical axis gives the square root of the weighted squared cost. The diamond marks the tie at $g=7/2$. The two markers at $g=1$ correspond to the matrices in (b), where the vertical scale is logarithmic with base two. $g$ weights the second column and $k$ counts steps.
 
 Write $T_0=(2I+A_0)/4$ for the [example at the norm boundary](Oblique.md#one-step-and-many-steps) and $T_1$ for the rotation at the spectral boundary. The matrices are
 
@@ -231,7 +231,7 @@ At $c=0$ omit the last term. The supremum itself is admissible exactly when $c<2
   </a>
 </p>
 
-**The active constraint changes with cost.** In (a) the filled marker starts the allowed segment at relaxation $1/2$. The open marker at $c=2$ excludes that endpoint. The two open markers at $c=4$ give the strict upper limits $1/4$ for $g=1$ and $1/3$ for $g=7/2$ and $25$.
+**Fig. 3. The active constraint changes with cost.** In (a) the filled marker starts the allowed segment at relaxation $1/2$. The open marker at $c=2$ excludes that endpoint. The two open markers at $c=4$ give the strict upper limits $1/4$ for $g=1$ and $1/3$ for $g=7/2$ and $25$.
 
 Panel (b) uses logarithmic scales on both axes. Starting at $c=2$, follow the solid real-eigenvalue curve until it meets the broken curve for the chosen weight. The crossing solves $c^2=(1+g)(c+2)$. The three positive roots are
 

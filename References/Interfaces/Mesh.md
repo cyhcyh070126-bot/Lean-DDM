@@ -20,12 +20,12 @@ Consider scalar diffusion on $[-1,1]\times[0,1]$. Prescribe zero values at the t
   <a href="assembly.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/assembly-mobile.svg">
-      <img src="assembly.svg" alt="Two matching reflected grids and the partial assembly of the five interface nodes">
+      <img src="assembly.svg" width="1080" alt="Two matching reflected grids and the partial assembly of the five interface nodes">
     </picture>
   </a>
 </p>
 
-For $n=4$ the common edge has five nodes. The partially assembled system identifies the two endpoints and keeps three independent interior values per side. There are eight partially assembled unknowns. After averaging, five values describe the continuous trace.
+**Fig. 1.** For $n=4$ the common edge has five nodes. The partially assembled system identifies the two endpoints and keeps three independent interior values per side. There are eight partially assembled unknowns. After averaging, five values describe the continuous trace. $x$ and $y$ locate the mesh vertices.
 
 For two affine functions on a right triangle, let $d_x,d_y$ and $e_x,e_y$ denote the nodal differences along its two legs. For unit diffusivity, the contribution of a triangle $T$ is
 
@@ -70,12 +70,12 @@ The inverse of the [restricted corner map](DualPrimal.lean#L561) applied to $(1,
   <a href="coarse.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/coarse-mobile.svg">
-      <img src="coarse.svg" alt="Lower and upper coarse functions on two twelve by twelve grids with a shared scale">
+      <img src="coarse.svg" width="1080" alt="Lower and upper coarse functions on two twelve by twelve grids with a shared scale">
     </picture>
   </a>
 </p>
 
-For these fields $n=12$. The square identifies the prescribed unit value. The opposite corner has value zero. White contours mark 0.10, 0.25, 0.50 and 0.75. The two halves use the same color scale. In the matrix computation, the two columns of $\Phi$ take the prescribed values at the corners and solve $S_{DD}\Phi_D=-S_{DC}$ at the remaining nodes. The assembled coarse matrix is $(a+b)\Phi^{\mathsf T}S\Phi$.
+**Fig. 2.** For these fields $n=12$. The square identifies the prescribed unit value. The opposite corner has value zero. White contours mark 0.10, 0.25, 0.50 and 0.75. The two halves use the same color scale. In the matrix computation, the two columns of $\Phi$ take the prescribed values at the corners and solve $S_{DD}\Phi_D=-S_{DC}$ at the remaining nodes. The assembled coarse matrix is $(a+b)\Phi^{\mathsf T}S\Phi$. The two plots use the same scale for the coarse basis on the mesh with coordinates $x$ and $y$.
 
 ## The constrained solve
 
@@ -115,12 +115,12 @@ For example, on a 16-interval edge take $a=1$, $b=16$, $c=\Phi(0.2,0.8)^{\mathsf
   <a href="correction.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/correction-mobile.svg">
-      <img src="correction.svg" alt="The reference trace split into two components and its two averaged corrections">
+      <img src="correction.svg" width="1080" alt="The reference trace split into two components and its two averaged corrections">
     </picture>
   </a>
 </p>
 
-The ordinate in panel (b) is the result of applying $K_t$ once. Both rules preserve the endpoint values. The blue line and green circles coincide at the 17 nodes for coefficient weighting.
+**Fig. 3.** The ordinate in panel (b) is the result of applying $K_t$ once. Both rules preserve the endpoint values. The blue line and green circles coincide at the 17 nodes for coefficient weighting. $y$ measures height along the interface.
 
 ## Spectrum and refinement
 
@@ -136,12 +136,12 @@ The [condition number](DualPrimal.lean#L769) is the ratio of the largest to the 
   <a href="refinement.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/refinement-mobile.svg">
-      <img src="refinement.svg" alt="Spectral condition number under refinement and dependence on the left weight">
+      <img src="refinement.svg" width="1080" alt="Spectral condition number under refinement and dependence on the left weight">
     </picture>
   </a>
 </p>
 
-Panel (a) uses logarithmic axes. The six resolutions have 2, 4, 8, 16, 32 and 64 intervals per side. In panel (b), $n=16$ and $b/a=16$. The line is the formula and the hollow circles are matrix calculations at 41 equally spaced weights. The filled markers identify the two rules.
+**Fig. 4.** Panel (a) uses logarithmic axes. The six resolutions have 2, 4, 8, 16, 32 and 64 intervals per side. In panel (b), $n=16$ and $b/a=16$. The line is the formula and the hollow circles are matrix calculations at 41 equally spaced weights. The filled markers identify the two rules. $n$ counts intervals per side, $t$ is the weight on the left trace and $\kappa$ is the spectral condition number.
 
 The table compares $\kappa$ for the two weight choices at each coefficient ratio.
 
@@ -169,12 +169,12 @@ The [weight sweep](refinement.csv) tests $t=j/40$ for $0\le j\le 40$. The neares
   <a href="weight_detail.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/weight-detail-mobile.svg">
-      <img src="weight_detail.svg" alt="Two samples near the minimum and signed trace errors for the equal and coefficient rules">
+      <img src="weight_detail.svg" width="1080" alt="Two samples near the minimum and signed trace errors for the equal and coefficient rules">
     </picture>
   </a>
 </p>
 
-Panel (a) shows the two sampled weights inside the plotted interval. Panel (b) returns to the equal and coefficient rules for the same load as in the [constrained solve](#the-constrained-solve). Define the signed error by $e=K_tu-u$. For equal weights the fine component gives
+**Fig. 5.** $t$ weights the left trace, $\kappa$ is the spectral condition number and $y$ is the height along the interface. Panel (a) shows the two sampled weights inside the plotted interval. Panel (b) returns to the equal and coefficient rules for the same load as in the [constrained solve](#the-constrained-solve). Define the signed error by $e=K_tu-u$. For equal weights the fine component gives
 
 ```math
 \begin{aligned}

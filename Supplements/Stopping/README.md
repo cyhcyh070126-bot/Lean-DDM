@@ -59,7 +59,7 @@ For a quantitative cross-check, recover both interior fields using the **exact F
 
 Every arrow below points from a theorem to a proof that directly uses it. The diagram displays every such edge among the twelve selected declarations. Sources are `KrylovTrace.Family.squares`, `OverlapMap` for `geometry`, `pos` and `intertwine`, and `TraceRecovery` for the remaining eight. Definitions, generated lemmas and other constants are available in the [full dependency table](../Atlas/dependencies.csv).
 
-```mermaid
+<p id="chapter-route-72" align="center"><a href="../../Visualization/routes/chapter-route-72.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-72-mobile.svg"><img src="../../Visualization/routes/chapter-route-72.svg" width="1080" alt="Reconstruction of the field from the trace"></picture></a></p><p><strong>Fig. A1.</strong> Reconstruction of the field from the trace.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     T0["squares"]
     T1["geometry"]
@@ -85,7 +85,7 @@ flowchart TD
     T3 --> T10
     T9 --> T10
     T3 --> T11
-```
+```</pre></details>
 
 The [checker](check.py) regenerates this diagram from Lean body references and checks the numerical table and source links. This diagram belongs to the one-dimensional model. The fixed-grid neural experiment above uses the separate Schur energy theorem.
 

@@ -34,7 +34,7 @@ def check_svg(path, count):
     root = ET.parse(path, parser=parser).getroot()
     width = float(root.get("viewBox").split()[2])
     assert not root.findall(".//{*}text"), path
-    # Only two mathematical symbols in these plates need other outlines.
+    # Standalone mathematical labels use the embedded STIX outlines.
     exceptions = {"nonlinear.svg": "STIXGeneral-Regular-22c6",
                   "relaxation.svg": "STIXGeneral-Regular-22a4"}
     groups = {}
@@ -47,12 +47,13 @@ def check_svg(path, count):
         assert glyphs, (path, name)
         for key in glyphs:
             face = key.rsplit("-", 1)[0]
-            math = (path.name == "deluxe.svg" and name.startswith("$") and
-                    face in {"STIXGeneral-Italic", "STIXGeneral-Regular"})
+            math = (re.search(r"\$[^$]+\$", name) and
+                    face in {"STIXGeneral-Italic", "STIXGeneral-Regular",
+                             "STIXGeneral-Bold", "STIXGeneral-BoldItalic"})
             assert face in FONTS or math or key == exceptions.get(path.name), (path, name, key)
         scale = re.search(r"scale\(([\d.]+)", label.get("transform", ""))
         assert scale, (path, name)
-        points = float(scale[1])*100*864/width
+        points = float(scale[1])*100
         if re.fullmatch(r"\([a-z]\)", name):
             assert all(k.startswith("TimesNewRomanPS-BoldMT-") for k in glyphs)
             assert "".join(chr(int(k.rsplit("-", 1)[1], 16)) for k in glyphs) == name
@@ -60,25 +61,26 @@ def check_svg(path, count):
 
     letters = sorted(k for k in groups if re.fullmatch(r"\([a-z]\)", k))
     assert letters == [f"({chr(97+i)})" for i in range(count)], (path, letters)
-    panel = 12.2*864/width if path.stem.removesuffix("-mobile") in STRIP_TITLES and path.stem.endswith("-mobile") else 17
+    stem = path.stem.removesuffix("-mobile")
+    panel = 14.7 if stem in STRIP_TITLES else 24.8
     sizes = {letter: panel for letter in letters}
-    if path.stem == "reaction-check":
-        sizes.update({"Direct prediction": 17, "Prediction with FE fallback": 17,
-                      "Displacement update": 14.5, "FE force imbalance": 14.5,
-                      "First FE correction": 14.5, "5.45%": 16})
-    if path.stem == "reaction-bounds":
-        sizes.update(dict.fromkeys(["Diffusivity on nonmatching P1 grids", "Trace correction for seed 617",
-                                    "Error bounds for five trials", "Repeated queries at updated centers"], 17))
-        sizes.update(dict.fromkeys(["Horizontal coordinate", "Trace value", "Squared energy error",
-                                    "Compliance width"], 16))
+    if stem == "reaction-check":
+        sizes.update({"Direct prediction": panel, "With FE fallback": panel,
+                      "Displacement update": 18.2, "FE force imbalance": 18.2,
+                      "First FE correction": 17.7, "5.45%": 17.7})
+    if stem == "reaction-bounds":
+        sizes.update(dict.fromkeys(["Nonmatching grids", "Trace correction",
+                                    "Five trial bounds", "Updated centers"], panel))
+        sizes.update(dict.fromkeys([r"$\mathbfit{x}$", r"$\mathbfit{t}$", "Squared energy error",
+                                    "Compliance width"], 24.8))
         sizes.update(dict.fromkeys(["617", "0.001", "Trial interval", "Corrected upper bound",
-                                    "Target FE", "90 digits"], 14.5))
-    if path.stem == "material-catalogue":
-        sizes.update({"Reference correction": 17, "Conditioned correction": 17,
-                      "Material": 13.5, "Pass, certified": 14.5})
+                                    "Target FE", "90 digits"], 18.2))
+    if stem == "material-catalogue":
+        sizes.update({"Reference correction": panel, "Conditioned correction": panel,
+                      "Material": 18.2, "Pass, certified": 18.2})
     for name, expected in sizes.items():
-        value, = groups[name]
-        assert abs(value-expected) < .002, (path, name, value)
+        copies = 2 if name == "Material" else 1
+        assert len(groups[name]) == copies and all(abs(v-expected) < .002 for v in groups[name]), (path, name, groups[name])
 
 
 # Per-figure counts make an accidental all-black export fail, too. These
@@ -122,7 +124,7 @@ def check_strip_panels(path, headings):
     mobile = path.stem.endswith("-mobile")
     width = float(xml.get("viewBox").split()[2])
     assert abs(width-(90 if mobile else 180)*72/25.4) < .01
-    size = 12.2 if mobile else 17*width/864
+    size = 14.7
     rects = sorted({tuple(float(node.get(k)) for k in ("y", "x", "width"))
                     for node in xml.findall(".//{*}clipPath/{*}rect") if float(node.get("height")) > 14})
     assert len(rects) == count, path
@@ -133,7 +135,7 @@ def check_strip_panels(path, headings):
         if len(group) != 2 or group[0].tag is not ET.Comment:
             continue
         uses = group[1].findall(".//{*}use")
-        if any("BoldMT" in u.get(HREF) for u in uses):
+        if group[0].text.strip() in headings or re.fullmatch(r"\([a-z]\)", group[0].text.strip()):
             assert all("TimesNewRomanPS-BoldMT" in u.get(HREF) for u in uses)
             scale = float(re.search(r"scale\(([\d.]+)", group[1].get("transform"))[1])
             assert abs(scale*100-size) < .001
@@ -141,7 +143,7 @@ def check_strip_panels(path, headings):
     assert heading_labels == [s for i, title in enumerate(headings)
                                for s in (f"({chr(97+i)})", title)]
     if mobile:
-        roles = {"matplotlib.axis_": 11.45, "xtick_": 10.6, "ytick_": 10.6, "legend_": 10.6}
+        roles = {"matplotlib.axis_": 14.7, "xtick_": 10.75, "ytick_": 10.75, "legend_": 10.75}
         for group in xml.iter():
             role = next((k for k in roles if group.get("id", "").startswith(k)), None)
             if role:
@@ -156,7 +158,7 @@ def check_strip_panels(path, headings):
         spans = [s for b in page.get_text("dict")["blocks"] for line in b.get("lines", [])
                  for s in line["spans"]]
         assert spans and all(s["color"] == 0 for s in spans), path
-        bold = [s for s in spans if "Bold" in s["font"]]
+        bold = [s for s in spans if "Bold" in s["font"] and s["text"] in heading_labels]
         assert [s["text"] for s in bold] == heading_labels
         for (y, x, w), label, heading in zip(rects, bold[::2], bold[1::2], strict=True):
             assert abs(label["size"]-size) < .002 and abs(heading["size"]-size) < .002
@@ -193,14 +195,13 @@ def check_theory_panels():
                 if not match:
                     continue
                 y0 = float(match[2])
-                if y0 > 40 and not (expected == 4 and 235 <= y0 <= 255):
+                if y0 > 40 and not (expected == 4 and 270 <= y0 <= 280):
                     continue
                 x, y, scale = map(float, match.groups())
                 title = group[0].text.strip()
                 letter = bool(re.fullmatch(r"\([a-z]\)", title))
-                font = ("TimesNewRomanPS-BoldMT" if letter or path in SCALING_PLATES
-                        else "TimesNewRomanPSMT")
-                assert abs(scale-.17) < 1e-5, (path, title, scale)
+                font = "TimesNewRomanPS-BoldMT"
+                assert abs(scale-.248) < 1e-5, (path, title, scale)
                 assert group[1].get("style", "") in ("", "fill: #000000"), (path, title)
                 glyphs = group[1].findall(".//{*}use")
                 assert glyphs and all(g.get(HREF).startswith("#"+font+"-") for g in glyphs), (path, title)
@@ -217,11 +218,11 @@ def check_axis_sizes():
     """Measure actual glyph outlines in every full-width Matplotlib SVG."""
     counts = Counter()
     plates = 0
-    roles = {"matplotlib.axis_": 16.0, "xtick_": 14.5, "ytick_": 14.5, "legend_": 14.5}
+    roles = {"matplotlib.axis_": 24.8, "xtick_": 18.2, "ytick_": 18.2, "legend_": 18.2}
     for directory in ("References", "Experiments", "Supplements", "docs/figures"):
         for path in sorted((ROOT / directory).rglob("*.svg")):
-            # The mobile SVGs reuse the same glyphs through clipped viewports.
-            if path.name.endswith("-mobile.svg") or b"matplotlib.axis_" not in path.read_bytes():
+            # Native exports and stacked mobile SVGs preserve the type sizes in points.
+            if b"matplotlib.axis_" not in path.read_bytes():
                 continue
             root = ET.parse(path).getroot()
             width = float(root.get("viewBox").split()[2])
@@ -235,12 +236,22 @@ def check_axis_sizes():
                         continue
                     scale = re.search(r"scale\(([\d.]+)", group[-1].get("transform", ""))
                     assert scale, (path, group.get("id"))
-                    points = float(scale[1])*100*864/width
-                    if path in SCALING_PLATES:
-                        weight = "TimesNewRomanPS-BoldMT" if role == "matplotlib.axis_" else "TimesNewRomanPSMT"
+                    points = float(scale[1])*100
+                    number = role != "matplotlib.axis_"
+                    if ROOT / "References" in path.parents and not path.stem.startswith("strip-"):
+                        expected = 18.2 if number else 24.8
                         glyphs = group[-1].findall(".//{*}use")
-                        assert glyphs and all(g.get(HREF).startswith("#"+weight+"-") for g in glyphs), path
-                    assert abs(points-roles[role]) < .002, (path, group.get("id"), points)
+                        font = ("#TimesNewRomanPSMT-",) if number else (
+                            "#TimesNewRomanPS-BoldMT-", "#STIXGeneral-BoldItalic-",
+                            "#STIXGeneral-Bold-", "#STIXGeneral-Regular-2f",
+                            "#STIXGeneral-Regular-28", "#STIXGeneral-Regular-29")
+                        assert glyphs and all(g.get(HREF).startswith(font) for g in glyphs), (path,role)
+                        assert group[-1].get("style","") in ("", "fill: #000000"), path
+                    elif path.stem.startswith("strip-"):
+                        expected = 10.75 if number else 14.7
+                    else:
+                        expected = roles[role]
+                    assert abs(points-expected) < .002, (path, group.get("id"), points)
                     counts[role] += 1
     assert plates >= 47 and counts["matplotlib.axis_"] >= 225 and all(counts[r] for r in roles)
     print(f"Checked type sizes in {plates} plates and {sum(counts.values())} labels.")
@@ -252,6 +263,9 @@ def check_ink(path):
     root = ET.parse(path, parser=parser).getroot()
     labels = spines = ticks = reverse = 0
     colored = Counter()
+    canonical = path.with_name(path.name.replace("-mobile.svg", ".svg"))
+    if canonical.stem == "first-exchange":
+        canonical = FIG / "first_exchange.svg"
     structural = {child for group in root.iter()
                   if group.get("id", "").startswith(("matplotlib.axis_", "legend_"))
                   for child in group.iter()}
@@ -260,7 +274,7 @@ def check_ink(path):
         if len(group) >= 2 and group[-2].tag is ET.Comment and group[-1].get("transform"):
             # Matplotlib emits no fill attribute for default SVG black.
             style = group[-1].get("style", "")
-            cell = path == ART / "material-catalogue.svg" and name.endswith("-value")
+            cell = canonical == ART / "material-catalogue.svg" and name.endswith("-value")
             data = name.startswith("data-label-") or cell
             if group in structural or re.fullmatch(r"\([a-z]\)", group[-2].text.strip()):
                 assert not data and style in ("", "fill: #000000"), (path, name, style)
@@ -268,7 +282,7 @@ def check_ink(path):
                 reverse += 1
             elif data:
                 color = style.removeprefix("fill: ")
-                assert color in DATA_INK[path], (path, name, color)
+                assert color in DATA_INK[canonical], (path, name, color)
                 colored[color] += 1
             else:
                 assert style in ("", "fill: #000000"), (path, group[-2].text, style)
@@ -287,13 +301,18 @@ def check_ink(path):
                     spines += 1
     assert labels, path
     assert reverse == {"learned.svg": 2, "trace-loads.svg": 12,
-                       "material-catalogue.svg": 28}.get(path.name, 0), (path, reverse)
-    assert colored == DATA_INK.get(path, {}), (path, colored)
+                       "material-catalogue.svg": 28}.get(canonical.name, 0), (path, reverse)
+    assert colored == DATA_INK.get(canonical, {}), (path, colored)
     return labels, reverse, spines, ticks, sum(colored.values())
 
 
 def check_palette():
     plots = set(PLATES) | set((ROOT / "Supplements").glob("*/*.svg"))
+    for path in PLATES:
+        mobile = ART / "first-exchange-mobile.svg" if path.stem == "first_exchange" else path.with_name(path.stem+"-mobile.svg")
+        assert mobile.exists(), mobile
+        check_svg(mobile, PLATES[path])
+        plots.add(mobile)
     counts = [check_ink(path) for path in sorted(plots)]
     labels, reverse, spines, ticks, colored = map(sum, zip(*counts))
     history = ET.parse(ROOT / "Experiments/traces.svg").getroot()
@@ -344,7 +363,9 @@ def check_books():
                 check_text_colors(name, page)
                 for c in page.chars:
                     font = c["fontname"].split("+")[-1]
-                    if font == "STIXGeneral-Regular" and c["text"] == "∇":
+                    if font.startswith("STIXGeneral-"):
+                        assert font in {"STIXGeneral-Regular", "STIXGeneral-Italic",
+                                        "STIXGeneral-Bold", "STIXGeneral-BoldItalic"}
                         continue
                     assert font in FONTS, (name, page.page_number, font, c["text"])
                 pages += 1

@@ -4,9 +4,9 @@
 
 All five neural iterations ended with a displacement increment below $10^{-11}$. After the material change, all five traces exceeded the squared energy error tolerance of $10^{-3}$. One reaction evaluation per trial established this failure and supplied a column for updating both stiffness bounds. The resulting corrections had squared energy error bounds below $7.2\times10^{-4}$ in every case.
 
-![Two nonmatching meshes, target and predicted traces, loss intervals for five independent fits, and decay of the compliance interval under center probes](../../docs/figures/reaction-bounds.svg)
+<p align="center"><a href="../../docs/figures/reaction-bounds.svg"><picture><source media="(max-width: 680px)" srcset="../../docs/figures/reaction-bounds-mobile.svg"><img src="../../docs/figures/reaction-bounds.svg" width="1080" alt="Two nonmatching meshes, target and predicted traces, loss intervals for five independent fits, and decay of the compliance interval under center probes"></picture></a></p>
 
-**Reading the panels.** In (a) the circles and squares are offset horizontally for legibility. Both sets are on the same interface. Panel (b) shows seed 617 on the seven coarse degrees of freedom with the prescribed zero endpoints. In (c) the orange intervals bound the original trials, the dots use a reference solve and the triangles give upper bounds for replacements. Panel (d) starts a separate experiment with the same material and load. It queries the weighted center at every step, including the first. It does not start with a neural prediction.
+**Fig. 1. Reading the panels.** In (a) the circles and squares are offset horizontally for legibility. Both sets are on the same interface. Panel (b) shows seed 617 on the seven coarse degrees of freedom with the prescribed zero endpoints. In (c) the orange intervals bound the original trials, the dots use a reference solve and the triangles give upper bounds for replacements. Panel (d) starts a separate experiment with the same material and load. It queries the weighted center at every step, including the first. It does not start with a neural prediction. $t$ is the displacement trace at height $y$. The index $k$ counts additional reaction queries.
 
 ## Problem and assembly
 

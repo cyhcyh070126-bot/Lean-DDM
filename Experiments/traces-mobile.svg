@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="658" viewBox="0 0 452 658" role="img" aria-labelledby="title desc">
+<title id="title">Relative residual of the original FE interface equations</title>
+<desc id="desc">The direct surrogate stalls above one percent. Hollow symbols mark fallback or refresh decisions on the next step.</desc>
+<rect width="452" height="658" fill="white"/>
+<g font-family="Times New Roman, Liberation Serif, serif" font-size="19" fill="#000000">
+<path d="M86 48.0H414" stroke="#d4dee7"/>
+<text x="78" y="54.0" text-anchor="end">10<tspan dy="-8" font-size="14">0</tspan></text>
+<path d="M86 114.16666666666667H414" stroke="#d4dee7"/>
+<text x="78" y="120.16666666666667" text-anchor="end">10<tspan dy="-8" font-size="14">−2</tspan></text>
+<path d="M86 180.33333333333334H414" stroke="#d4dee7"/>
+<text x="78" y="186.33333333333334" text-anchor="end">10<tspan dy="-8" font-size="14">−4</tspan></text>
+<path d="M86 246.5H414" stroke="#d4dee7"/>
+<text x="78" y="252.5" text-anchor="end">10<tspan dy="-8" font-size="14">−6</tspan></text>
+<path d="M86 312.6666666666667H414" stroke="#d4dee7"/>
+<text x="78" y="318.6666666666667" text-anchor="end">10<tspan dy="-8" font-size="14">−8</tspan></text>
+<path d="M86 378.8333333333333H414" stroke="#d4dee7"/>
+<text x="78" y="384.8333333333333" text-anchor="end">10<tspan dy="-8" font-size="14">−10</tspan></text>
+<path d="M86 445.0H414" stroke="#d4dee7"/>
+<text x="78" y="451.0" text-anchor="end">10<tspan dy="-8" font-size="14">−12</tspan></text>
+<path d="M86.0 445v5" stroke="#000000" stroke-width="1.5"/>
+<text x="86.0" y="470" text-anchor="middle">0</text>
+<path d="M127.0 445v5" stroke="#000000" stroke-width="1.5"/>
+<text x="127.0" y="470" text-anchor="middle">4</text>
+<path d="M168.0 445v5" stroke="#000000" stroke-width="1.5"/>
+<text x="168.0" y="470" text-anchor="middle">8</text>
+<path d="M209.0 445v5" stroke="#000000" stroke-width="1.5"/>
+<text x="209.0" y="470" text-anchor="middle">12</text>
+<path d="M250.0 445v5" stroke="#000000" stroke-width="1.5"/>
+<text x="250.0" y="470" text-anchor="middle">16</text>
+<path d="M291.0 445v5" stroke="#000000" stroke-width="1.5"/>
+<text x="291.0" y="470" text-anchor="middle">20</text>
+<path d="M332.0 445v5" stroke="#000000" stroke-width="1.5"/>
+<text x="332.0" y="470" text-anchor="middle">24</text>
+<path d="M373.0 445v5" stroke="#000000" stroke-width="1.5"/>
+<text x="373.0" y="470" text-anchor="middle">28</text>
+<path d="M414.0 445v5" stroke="#000000" stroke-width="1.5"/>
+<text x="414.0" y="470" text-anchor="middle">32</text>
+<path d="M86 41V445H414" fill="none" stroke="#000000" stroke-width="1.5"/>
+<text font-weight="bold" font-style="italic" x="250.0" y="501" text-anchor="middle" font-size="26.5">k</text>
+<text transform="translate(24 247) rotate(-90)" text-anchor="middle" font-size="26.5" font-weight="bold">Relative FE residual</text>
+<path id="FE-FE" d="M86.0 48.0 L96.25 78.63144228976087 L106.5 104.37616332666383 L116.75 127.24749004214529 L127.0 149.32785787363576 L137.25 171.2306395499972 L147.5 193.08484679801614 L157.75 214.9205402114439 L168.0 236.74795693977646 L178.25 258.5723071202607 L188.5 280.39681483934066 L198.75 302.2235625233642 L209.0 324.05386200310596 L219.25 345.8884853554426 L229.5 367.7278151298232 L239.75 389.5719998088111" fill="none" stroke="#205b96" stroke-width="2.5"/>
+<circle cx="86.0" cy="48.0" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=0 · 1.0000000e+00</title></circle>
+<circle cx="96.25" cy="78.63144228976087" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=1 · 1.1860762e-01</title></circle>
+<circle cx="106.5" cy="104.37616332666383" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=2 · 1.9766720e-02</title></circle>
+<circle cx="116.75" cy="127.24749004214529" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=3 · 4.0235544e-03</title></circle>
+<circle cx="127.0" cy="149.32785787363576" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=4 · 8.6535282e-04</title></circle>
+<circle cx="137.25" cy="171.2306395499972" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=5 · 1.8842755e-04</title></circle>
+<circle cx="147.5" cy="193.08484679801614" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=6 · 4.1168384e-05</title></circle>
+<circle cx="157.75" cy="214.9205402114439" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=7 · 9.0062265e-06</title></circle>
+<circle cx="168.0" cy="236.74795693977646" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=8 · 1.9713879e-06</title></circle>
+<circle cx="178.25" cy="258.5723071202607" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=9 · 4.3161248e-07</title></circle>
+<circle cx="188.5" cy="280.39681483934066" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=10 · 9.4495502e-08</title></circle>
+<circle cx="198.75" cy="302.2235625233642" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=11 · 2.0685241e-08</title></circle>
+<circle cx="209.0" cy="324.05386200310596" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=12 · 4.5269183e-09</title></circle>
+<circle cx="219.25" cy="345.8884853554426" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=13 · 9.9040778e-10</title></circle>
+<circle cx="229.5" cy="367.7278151298232" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=14 · 2.1661233e-10</title></circle>
+<circle cx="239.75" cy="389.5719998088111" r="4" stroke="#205b96" stroke-width="1.9" fill="#205b96"><title>FE–FE · k=15 · 4.7359330e-11</title></circle>
+<path d="M18 536h38" fill="none" stroke="#205b96" stroke-width="2.5"/>
+<text x="65" y="542">FE–FE</text>
+<path id="FE-NO" d="M86.0 48.0 L96.25 78.63380673789969 L106.5 98.88549827043224 L116.75 107.0914737909803 L127.0 108.62214785626111 L137.25 108.86634801791041 L147.5 108.9103634001878 L157.75 108.91889745006739 L168.0 108.92060296764538 L178.25 108.92094823431745 L188.5 108.92101857519145 L198.75 108.92103296653988 L209.0 108.92103590863994 L219.25 108.92103651700646 L229.5 108.92103664665834 L239.75 108.92103666660478 L250.0 108.92103667657801 L260.25 108.92103667657801 L270.5 108.92103667657801 L280.75 108.92103667657801 L291.0 108.92103667657801 L301.25 108.92103667657801 L311.5 108.92103667657801 L321.75 108.92103667657801 L332.0 108.92103667657801 L342.25 108.92103667657801 L352.5 108.92103667657801 L362.75 108.92103667657801 L373.0 108.92103667657801 L383.25 108.92103667657801 L393.5 108.92103667657801 L403.75 108.92103667657801 L414.0 108.92103667657801" fill="none" stroke="#bd450d" stroke-width="2.5" stroke-dasharray="10 4"/>
+<circle cx="86.0" cy="48.0" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=0 · 1.0000000e+00</title></circle>
+<circle cx="96.25" cy="78.63380673789969" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=1 · 1.1858810e-01</title></circle>
+<circle cx="106.5" cy="98.88549827043224" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=2 · 2.8966718e-02</title></circle>
+<circle cx="116.75" cy="107.0914737909803" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=3 · 1.6362880e-02</title></circle>
+<circle cx="127.0" cy="108.62214785626111" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=4 · 1.4709317e-02</title></circle>
+<circle cx="137.25" cy="108.86634801791041" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=5 · 1.4461427e-02</title></circle>
+<circle cx="147.5" cy="108.9103634001878" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=6 · 1.4417193e-02</title></circle>
+<circle cx="157.75" cy="108.91889745006739" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=7 · 1.4408632e-02</title></circle>
+<circle cx="168.0" cy="108.92060296764538" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=8 · 1.4406922e-02</title></circle>
+<circle cx="178.25" cy="108.92094823431745" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=9 · 1.4406575e-02</title></circle>
+<circle cx="188.5" cy="108.92101857519145" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=10 · 1.4406505e-02</title></circle>
+<circle cx="198.75" cy="108.92103296653988" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=11 · 1.4406491e-02</title></circle>
+<circle cx="209.0" cy="108.92103590863994" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=12 · 1.4406488e-02</title></circle>
+<circle cx="219.25" cy="108.92103651700646" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=13 · 1.4406487e-02</title></circle>
+<circle cx="229.5" cy="108.92103664665834" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=14 · 1.4406487e-02</title></circle>
+<circle cx="239.75" cy="108.92103666660478" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=15 · 1.4406487e-02</title></circle>
+<circle cx="250.0" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=16 · 1.4406487e-02</title></circle>
+<circle cx="260.25" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=17 · 1.4406487e-02</title></circle>
+<circle cx="270.5" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=18 · 1.4406487e-02</title></circle>
+<circle cx="280.75" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=19 · 1.4406487e-02</title></circle>
+<circle cx="291.0" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=20 · 1.4406487e-02</title></circle>
+<circle cx="301.25" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=21 · 1.4406487e-02</title></circle>
+<circle cx="311.5" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=22 · 1.4406487e-02</title></circle>
+<circle cx="321.75" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=23 · 1.4406487e-02</title></circle>
+<circle cx="332.0" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=24 · 1.4406487e-02</title></circle>
+<circle cx="342.25" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=25 · 1.4406487e-02</title></circle>
+<circle cx="352.5" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=26 · 1.4406487e-02</title></circle>
+<circle cx="362.75" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=27 · 1.4406487e-02</title></circle>
+<circle cx="373.0" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=28 · 1.4406487e-02</title></circle>
+<circle cx="383.25" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=29 · 1.4406487e-02</title></circle>
+<circle cx="393.5" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=30 · 1.4406487e-02</title></circle>
+<circle cx="403.75" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=31 · 1.4406487e-02</title></circle>
+<circle cx="414.0" cy="108.92103667657801" r="4" stroke="#bd450d" stroke-width="1.9" fill="#bd450d"><title>Direct surrogate · k=32 · 1.4406487e-02</title></circle>
+<path d="M207 536h38" fill="none" stroke="#bd450d" stroke-width="2.5" stroke-dasharray="10 4"/>
+<text x="254" y="542">Direct surrogate</text>
+<path id="guarded" d="M86.0 48.0 L96.25 78.63380673789969 L106.5 98.88549827043224 L116.75 124.01519678844838 L127.0 146.72585512564427 L137.25 168.7952084990922 L147.5 190.7100731492263 L157.75 212.57574702103128 L168.0 234.4194901760785 L178.25 256.2520539037715 L188.5 278.07945949561156 L198.75 299.90558500376846 L209.0 321.73298644700543 L219.25 343.5633066849858 L229.5 365.3975482058165 L239.75 387.23625810936454" fill="none" stroke="#006c64" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="86.0" cy="48.0" r="4" stroke="#006c64" stroke-width="1.9" fill="#006c64"><title>Guarded · k=0 · 1.0000000e+00</title></circle>
+<circle cx="96.25" cy="78.63380673789969" r="4" stroke="#006c64" stroke-width="1.9" fill="#006c64"><title>Guarded · k=1 · 1.1858810e-01</title></circle>
+<circle cx="106.5" cy="98.88549827043224" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=2 · 2.8966718e-02</title></circle>
+<circle cx="116.75" cy="124.01519678844838" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=3 · 5.0386180e-03</title></circle>
+<circle cx="127.0" cy="146.72585512564427" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=4 · 1.0371538e-03</title></circle>
+<circle cx="137.25" cy="168.7952084990922" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=5 · 2.2323354e-04</title></circle>
+<circle cx="147.5" cy="190.7100731492263" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=6 · 4.8567461e-05</title></circle>
+<circle cx="157.75" cy="212.57574702103128" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=7 · 1.0602743e-05</title></circle>
+<circle cx="168.0" cy="234.4194901760785" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=8 · 2.3182163e-06</title></circle>
+<circle cx="178.25" cy="256.2520539037715" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=9 · 5.0725646e-07</title></circle>
+<circle cx="188.5" cy="278.07945949561156" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=10 · 1.1103430e-07</title></circle>
+<circle cx="198.75" cy="299.90558500376846" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=11 · 2.4306666e-08</title></circle>
+<circle cx="209.0" cy="321.73298644700543" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=12 · 5.3205321e-09</title></circle>
+<circle cx="219.25" cy="343.5633066849858" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=13 · 1.1643848e-09</title></circle>
+<circle cx="229.5" cy="365.3975482058165" r="4" stroke="#006c64" stroke-width="1.9" fill="white"><title>Guarded · k=14 · 2.5475308e-10</title></circle>
+<circle cx="239.75" cy="387.23625810936454" r="4" stroke="#006c64" stroke-width="1.9" fill="#006c64"><title>Guarded · k=15 · 5.5719513e-11</title></circle>
+<path d="M18 572h38" fill="none" stroke="#006c64" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="65" y="578">Guarded</text>
+<path id="cached" d="M86.0 48.0 L96.25 78.63144228976087 L106.5 104.37616332666383 L116.75 125.24657155920185 L127.0 147.60548793008917 L137.25 167.62141672408745 L147.5 189.56881752167294 L157.75 209.342780489123 L168.0 231.24785681150652 L178.25 250.95321433998242 L188.5 272.8356520462229 L198.75 292.51449354492274 L209.0 314.3828245469894 L219.25 334.04896528240755 L229.5 355.911652390696 L239.75 375.57090837587344 L250.0 397.43410458807307" fill="none" stroke="#714497" stroke-width="2.5" stroke-dasharray="2 4"/>
+<circle cx="86.0" cy="48.0" r="4" stroke="#714497" stroke-width="1.9" fill="#714497"><title>Cached increments · k=0 · 1.0000000e+00</title></circle>
+<circle cx="96.25" cy="78.63144228976087" r="4" stroke="#714497" stroke-width="1.9" fill="white"><title>Cached increments · k=1 · 1.1860762e-01</title></circle>
+<circle cx="106.5" cy="104.37616332666383" r="4" stroke="#714497" stroke-width="1.9" fill="#714497"><title>Cached increments · k=2 · 1.9766720e-02</title></circle>
+<circle cx="116.75" cy="125.24657155920185" r="4" stroke="#714497" stroke-width="1.9" fill="white"><title>Cached increments · k=3 · 4.6247796e-03</title></circle>
+<circle cx="127.0" cy="147.60548793008917" r="4" stroke="#714497" stroke-width="1.9" fill="#714497"><title>Cached increments · k=4 · 9.7556177e-04</title></circle>
+<circle cx="137.25" cy="167.62141672408745" r="4" stroke="#714497" stroke-width="1.9" fill="white"><title>Cached increments · k=5 · 2.4223634e-04</title></circle>
+<circle cx="147.5" cy="189.56881752167294" r="4" stroke="#714497" stroke-width="1.9" fill="#714497"><title>Cached increments · k=6 · 5.2582567e-05</title></circle>
+<circle cx="157.75" cy="209.342780489123" r="4" stroke="#714497" stroke-width="1.9" fill="white"><title>Cached increments · k=7 · 1.3278228e-05</title></circle>
+<circle cx="168.0" cy="231.24785681150652" r="4" stroke="#714497" stroke-width="1.9" fill="#714497"><title>Cached increments · k=8 · 2.8908261e-06</title></circle>
+<circle cx="178.25" cy="250.95321433998242" r="4" stroke="#714497" stroke-width="1.9" fill="white"><title>Cached increments · k=9 · 7.3348971e-07</title></circle>
+<circle cx="188.5" cy="272.8356520462229" r="4" stroke="#714497" stroke-width="1.9" fill="#714497"><title>Cached increments · k=10 · 1.5994112e-07</title></circle>
+<circle cx="198.75" cy="292.51449354492274" r="4" stroke="#714497" stroke-width="1.9" fill="white"><title>Cached increments · k=11 · 4.0656847e-08</title></circle>
+<circle cx="209.0" cy="314.3828245469894" r="4" stroke="#714497" stroke-width="1.9" fill="#714497"><title>Cached increments · k=12 · 8.8741387e-09</title></circle>
+<circle cx="219.25" cy="334.04896528240755" r="4" stroke="#714497" stroke-width="1.9" fill="white"><title>Cached increments · k=13 · 2.2577906e-09</title></circle>
+<circle cx="229.5" cy="355.911652390696" r="4" stroke="#714497" stroke-width="1.9" fill="#714497"><title>Cached increments · k=14 · 4.9299984e-10</title></circle>
+<circle cx="239.75" cy="375.57090837587344" r="4" stroke="#714497" stroke-width="1.9" fill="white"><title>Cached increments · k=15 · 1.2549093e-10</title></circle>
+<circle cx="250.0" cy="397.43410458807307" r="4" stroke="#714497" stroke-width="1.9" fill="#714497"><title>Cached increments · k=16 · 2.7400599e-11</title></circle>
+<path d="M207 572h38" fill="none" stroke="#714497" stroke-width="2.5" stroke-dasharray="2 4"/>
+<text x="254" y="578">Cached increments</text>
+<text x="226.0" y="613" text-anchor="middle">Hollow markers denote a fallback or refresh</text>
+<text x="226.0" y="637" text-anchor="middle">for the next update.</text>
+</g></svg>

@@ -6,7 +6,7 @@ from hashlib import sha256
 
 import numpy as np
 from matplotlib.patches import Patch, Rectangle
-from draw import configure, pair, plt, PdfPages, BLUE, TEAL, RED, Line2D
+from draw import arrange, metadata, configure, pair, plt, PdfPages, BLUE, TEAL, RED, Line2D
 from scaling import HERE, data_name, gain, tables, wire, patch, ROBUST, STIFFNESSES, FAN_RATIOS, sharp_maximum
 from matplotlib.ticker import NullLocator
 
@@ -399,7 +399,7 @@ def bounded(data):
     b.plot([1/8,1/8,4/17],[1,.5,0],"o",mfc=TEAL,mec=TEAL,ms=6.5,zorder=4)
     b.set(ylim=(-.05,1.06), ylabel="Component ratio",
           yticks=[0,.25,.5,.75,1], yticklabels=["0","0.25","0.50","0.75","1"])
-    b.annotate("All ratios from 1/2 to 1",(.125,.725),xytext=(.265,.835),
+    b.annotate("All ratios from 1/2 to 1",(.125,.725),xytext=(.245,.847),
                fontsize=14.5,ha="left",va="center",
                arrowprops=dict(arrowstyle="-",color=TEAL,lw=1.05,shrinkB=3))
     key(fig,[Line2D([],[],color=INK,lw=2.4,label="Shared value"),
@@ -555,7 +555,7 @@ def phase(data):
     a.plot([x[original]]*2,[low[original],high[original]],"o",
            ms=7.8,mfc="black",mec="white",mew=1,zorder=5)
     a.text(.122,.214,"Saturated gap",ha="center",va="center")
-    a.text(.247,.181,"Growing gap",ha="center",va="center")
+    a.text(.255,.181,"Growing\ngap",linespacing=.96,ha="center",va="center")
     a.text(.376,.051,"Equal values",ha="center",va="center")
     label(a,x[original],high[original],"4/17",-28,34)
     label(a,x[original],low[original],"1/8",40,-25)
@@ -666,7 +666,7 @@ def mixed(data):
     b.plot(p,cost,color=PURPLE,lw=2.35)
     b.plot(p,single,color=INK,ls="--",lw=1.9)
     b.plot([.65],[7/4],"o",ms=8,mfc=PURPLE,mec="white",mew=1,zorder=4)
-    label(a,.5,7/4,"Minimum mean 7/4",-65,78)
+    label(a,.5,7/4,"Minimum mean 7/4",-47,88)
     label(a,.5,1.25,"1/2",42,0)
     label(b,.65,7/4,"Peak 7/4",-75,23)
     label(b,.65,1.1,"13/20",46,0)
@@ -702,7 +702,7 @@ def sharp(data):
     b.plot(d,high,color=RED,ls="--",lw=2.0)
     b.plot([0],[7/23],"o",ms=7,mfc="white",mec=TEAL,mew=1.5,zorder=4)
     label(a,peak,value,f"Peak {value:.6f}",-76,23)
-    label(a,4/17,7/23,"Slope 7/23",47,-44)
+    label(a,4/17,7/23,"Slope 7/23",42,-71)
     label(a,4/17,.063,"4/17",46,0)
     label(b,0,7/23,"Limit 7/23",53,88)
     key(fig,[Line2D([],[],color=BLUE,lw=2.3,label="Sharp slope"),
@@ -1150,8 +1150,8 @@ def allowance(data):
         sub.plot([v,v],sub.get_ylim(),ls=":",color="#8A98A4",lw=1)
     sub.plot(z[keep],loss[keep],color=TEAL,lw=2.15)
     sub.plot(z[at],loss[at],**knot_mark)
-    for point,level in [((1,loss[-1]),.718),((z[at][0],0),.415)]:
-        b.annotate("",point,xytext=(.888,level),textcoords="figure fraction",
+    for point,level in [((1,loss[-1]),.85),((z[at][0],0),0)]:
+        b.annotate("",point,xytext=(1,level),textcoords=sub.transAxes,
                    arrowprops=dict(arrowstyle="-",lw=.95,color="#637985",ls=(0,(3,2)),
                                    shrinkA=2.5,shrinkB=3))
     key(fig,[Line2D([],[],label="Left limit",**open_mark),
@@ -1195,9 +1195,9 @@ def nested(data):
         keys.append(Line2D([],[],lw=2.1,ls=style,label=f"Outer error {outer[j]:g}",**marker))
     a.plot(0,1,ls="",marker="o",color=INK,ms=8.4,mec="white",mew=.95)
     b.plot(.5,bound[20],ls="",marker="o",ms=7.3,mfc="white",mec="#5F6E7C",mew=1.6)
-    b.annotate("4/3",(.5,bound[20]),xytext=(10,-12),textcoords="offset points",
+    b.annotate("4/3",(.5,bound[20]),xytext=(15,-12),textcoords="offset points",
                ha="left",va="center",fontsize=14.5,bbox=face)
-    label(b,.325,bound[13],"Absolute error bound",-10,51)
+    label(b,.325,bound[13],"Absolute error bound",-19,65)
     label(b,.825,limit[33],"Signed limit",1,41)
     label(b,.5,0,"Cancellation",0,-31)
     key(fig,keys)
@@ -1399,7 +1399,7 @@ def completion(data):
         ax.plot(-3,y0,**square)
         ax.plot(-1,y1,**point)
     label(a,-3,0,"(−3, 0)",-7,44)
-    label(a,-1,1,"(−1, 1)",-72,36)
+    label(a,-1,1,"(−1, 1)",-43,59)
     label(b,-3,19,"19",46,37)
     label(b,-1,12,"12",0,55)
     keys = [Line2D([],[],label="Cost 12",**level),Line2D([],[],label="Tangent",**support),
@@ -1808,9 +1808,10 @@ def main():
             for t in fig.texts:
                 if abs(t.get_position()[1]-.938) < .00001:
                     t.set_fontweight("bold")
+            arrange(fig, 72 + [k for k, _ in PLATES].index(stem))
             book.savefig(fig)
             dest = HERE/(stem+".svg")
-            fig.savefig(dest,metadata={"Date":None})
+            fig.savefig(dest,metadata=metadata(fig))
             # Keep the exported SVG independent of line endings and trailing spaces.
             dest.write_bytes(b"\n".join(row.rstrip() for row in dest.read_bytes().splitlines())+b"\n")
             files.append(dest.name)

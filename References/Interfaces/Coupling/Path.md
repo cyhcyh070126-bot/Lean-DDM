@@ -84,7 +84,7 @@ This includes equality at either endpoint. When $r>E(1)$ the entire path qualifi
   </a>
 </p>
 
-**Limits of the order theorem.** The light region in (a) works for both classes. The additional blue region uses affinity of the physical map. The circular and vertical boundaries belong to their respective admissible sets when both factors are below one. The dot marks the bounds used on the shear meshes. The diamond gives the piecewise affine example in (b).
+**Fig. 1. Limits of the order theorem.** The light region in (a) works for both classes. The additional blue region uses affinity of the physical map. The circular and vertical boundaries belong to their respective admissible sets when both factors are below one. The dot marks the bounds used on the shear meshes. The diamond gives the piecewise affine example in (b). The two factors in (a) bound the FE and learned maps on the same interval.
 
 For sharpness when $k^2+g^2>1$, take orthogonal unit vectors $e,f$ and put
 
@@ -134,7 +134,7 @@ In each case this is strictly less than $(1-g)r$. Both endpoints preserve the ba
   </a>
 </p>
 
-**Equilibrium shift with increasing reaction error.** Panel (a) plots 41 samples of each branch. The shaded envelope extends to the largest trace error among the 54 branches that stay inside the target. Order and the endpoint tests cover the spaces between samples. Each point in (b) gives $100c\lVert M(z)\rVert/\lVert f\rVert$ at the exact 1% crossing. The ordinates in both panels are percentages. Each crossing refers to one fixed discrepancy function.
+**Fig. 2. Equilibrium shift with increasing reaction error.** Panel (a) plots 41 samples of each branch. The shaded envelope extends to the largest trace error among the 54 branches that stay inside the target. Order and the endpoint tests cover the spaces between samples. Each point in (b) gives $100c\lVert M(z)\rVert/\lVert f\rVert$ at the exact 1% crossing. The ordinates in both panels are percentages. Each crossing refers to one fixed discrepancy function. The critical fraction is the first crossing of the target as the learned contribution increases.
 
 | Model | Load | Interval for the critical fraction | Relative force error at the crossing (%) |
 |---:|---:|---|---|

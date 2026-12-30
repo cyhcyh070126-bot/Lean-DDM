@@ -68,7 +68,7 @@ Under strict inequality one gets a uniform $Q<1$. When $h+2g>1$, a single fixed 
   </a>
 </p>
 
-**Two different uses of an error bound.** Panel (a) fixes $k=15/64$ and $\delta=1/80$ and changes $g$. At $g=0.4$ even the second update has factor 0.75 and the sequence eventually exceeds one. Panel (b) concerns a solver that retains the uncorrected force. The [growth bounds](Bounds.md) use a unit displacement target, residual tolerance 0.1 and lower and upper growth factors 0.8 and 2. The solid line bounds the displacement error above and the dash-dotted line bounds it below. Equality at 0.7 certifies the target. Exclusion requires a force error **strictly greater** than 2.1.
+**Fig. 1. Two different uses of an error bound.** Panel (a) fixes $k=15/64$ and $\delta=1/80$ and changes $g$. At $g=0.4$ even the second update has factor 0.75 and the sequence eventually exceeds one. Panel (b) concerns a solver that retains the uncorrected force. The [growth bounds](Bounds.md) use a unit displacement target, residual tolerance 0.1 and lower and upper growth factors 0.8 and 2. The solid line bounds the displacement error above and the dash-dotted line bounds it below. Equality at 0.7 certifies the target. Exclusion requires a force error **strictly greater** than 2.1. The force error in (b) is evaluated at the FE equilibrium.
 
 ## Constructing the measurements
 
@@ -135,7 +135,7 @@ The interval checks certify the local constants, initial returns and first measu
   </a>
 </p>
 
-**Refreshing a nonmatching patch.** Model 9, load 4 starts from a learned IQN-ILS return. The initial observation precedes the first restart. The first panel shows relative trace error. The second shows the full physical residual, including free coordinates, divided by $\lVert f\rVert$. The stopping line is $10^{-8}$. One and four steps use the same inexact observation test. The third run instead solves the interior at fixed trace before each single step.
+**Fig. 2. Refreshing a nonmatching patch.** Model 9, load 4 starts from a learned IQN-ILS return. The initial observation precedes the first restart. The first panel shows relative trace error. The second shows the full physical residual, including free coordinates, divided by $\lVert f\rVert$. The stopping line is $10^{-8}$. One and four steps use the same inexact observation test. The third run instead solves the interior at fixed trace before each single step.
 
 ## Work and reuse of the interior
 
@@ -162,7 +162,7 @@ The cost includes the initial proxy path, five proxy Newton updates, one more ta
   </a>
 </p>
 
-**Assemblies and interior updates.** The hatched length counts one assembly per interior update. All additional evaluations, including line searches and tangent evaluations that assemble a residual, contribute to the remaining length. Panel (b) compares alternatives for the free field after each trace step. Reset uses the entire new prediction. Copy retains the corrected interior in free coordinates. Increment adds the change in the prediction, subject to bounds on its size and on the resulting state.
+**Fig. 3. Assemblies and interior updates.** The hatched length counts one assembly per interior update. All additional evaluations, including line searches and tangent evaluations that assemble a residual, contribute to the remaining length. Panel (b) compares alternatives for the free field after each trace step. Reset uses the entire new prediction. Copy retains the corrected interior in free coordinates. Increment adds the change in the prediction, subject to bounds on its size and on the resulting state.
 
 ### Accepting a trace proposal
 
@@ -211,6 +211,6 @@ Only the two adjacent lengths need to be tested. The extremal sequences establis
   </a>
 </p>
 
-**Observed wall time.** Markers are medians for a batch of 60 cases. The bars give the range of eleven runs in seconds. The comparison holds the load set, mesh family, solver budgets and thread count fixed. Using learned increments with the safeguarded fit reduces the assembly count from 1,468 to 1,408 relative to copying. Its median time here rises from 0.240 to 0.268 seconds. These small dense problems do not establish a speedup for a production FE code. See [the measurement protocol](Data.md) and [batch timings](data/timing.csv).
+**Fig. 4. Observed wall time.** Markers are medians for a batch of 60 cases. The bars give the range of eleven runs in seconds. The comparison holds the load set, mesh family, solver budgets and thread count fixed. Using learned increments with the safeguarded fit reduces the assembly count from 1,468 to 1,408 relative to copying. Its median time here rises from 0.240 to 0.268 seconds. These small dense problems do not establish a speedup for a production FE code. See [the measurement protocol](Data.md) and [batch timings](data/timing.csv).
 
 [Study overview](README.md) · [Sources](Reading.md) · [Lean proof index](../ForceProofs.md) · [All plates](figures/coupling.pdf)

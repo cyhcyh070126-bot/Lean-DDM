@@ -35,7 +35,9 @@ def render(scene):
         if mode == "text":
             x, y, label, side = xy
             width = pdfmetrics.stringWidth(label, "TimesNewRoman", size)
-            if width > 180 or not size < y < h - size:
+            # Measure to the actual leader endpoint, including the outer inset.
+            pad = x if side == "left" else w - x
+            if pad < 9 or pad + width + 6 >= scene["elbow"] or not size < y < h - size:
                 raise ValueError(f"Label crosses the drawing margin: {label}")
             c.setFillColor(HexColor(color), alpha=opacity)
             c.setFont("TimesNewRoman", size)

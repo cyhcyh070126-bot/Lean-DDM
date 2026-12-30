@@ -30,7 +30,7 @@ def lines_of(path):
 
 def prose(path):
     # The proof companion contains entire Lean and Python modules in fences.
-    return re.sub(r"^(```|~~~)[^\n]*\n.*?^\1[ \t]*$", "", read(path), flags=re.M | re.S)
+    return re.sub(r"^(```|~~~)(?!</pre>)[^\n]*\n.*?^\1[ \t]*$", "", read(path), flags=re.M | re.S)
 
 
 @lru_cache(None)
@@ -117,7 +117,7 @@ def check_rotation(path, counts, mobile):
         anim = node.find(ns + "animate")
         assert anim is not None and anim.attrib["repeatCount"] == "indefinite"
         key = "y" if node.tag == ns + "text" else "d"
-        assert anim.attrib["attributeName"] == key and anim.attrib["dur"] == "16s"
+        assert anim.attrib["attributeName"] == key and anim.attrib["dur"] == "20s"
         values = anim.attrib["values"].split(";")
         assert len(values) == 29 and values[0] == values[-1] == node.attrib[key]
         assert len(set(values)) > 1
@@ -190,6 +190,8 @@ def check_vertex_data():
 
 def check():
     check_vertex_data()
+    from check_diagrams import verify
+    verify()
     if not __debug__:
         raise RuntimeError("Enable Python assertions.")
     files = markdown_files()
@@ -197,7 +199,7 @@ def check():
         check_collapsed_math(page.relative_to(ROOT), read(page))
     targets = [ref for page in files for ref in links(page)]
     gallery = set(links(ROOT / "docs/FIGURES.md"))
-    for folder in ["References/Interfaces/Coupling/figures", "References/Figures", "References/Columns", "docs/figures", "Experiments", "Supplements", "Visualization/Website"]:
+    for folder in ["References/Interfaces/Coupling/figures", "References/Figures", "References/Columns", "docs/figures", "Experiments", "Supplements", "Visualization/Website", "Visualization/routes"]:
         for path in (ROOT / folder).rglob("*"):
             if path.suffix in {".svg", ".png"}:
                 assert path in gallery, path
@@ -211,6 +213,9 @@ def check():
     counts = manifest["counts"]
     assert read(MOTION / "proof-graph.html") == bundle(graph)
     template = read(MOTION / "viewer.html.in")
+    from scene_math import validate
+    validate()
+    template = template.replace("/*EQUATIONS*/", read(MOTION / "scene_math.json"))
     template = template.replace("/*ENGINE*/", read(MOTION / "tree.js"))
     template = template.replace("/*VOLUME*/", read(MOTION / "volume.js"))
     payload = json.dumps(graph, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
@@ -256,11 +261,16 @@ def check():
     assert sources == [
         ("(prefers-reduced-motion: reduce) and (max-width: 680px)", "docs/figures/proof-graph-mobile.png"),
         ("(prefers-reduced-motion: reduce)", "docs/figures/proof-graph.png"),
+        ("(max-width: 680px)", "docs/figures/proof-graph-mobile.avif"),
+        ("all", "docs/figures/proof-graph.avif"),
         ("(max-width: 680px)", "docs/figures/proof-graph-mobile.svg"),
     ]
     assert re.findall(r'<img src="([^"]+)"', hero) == ["docs/figures/proof-graph.svg"]
     check_rotation(ROOT / "docs/figures/proof-graph.svg", counts, False)
     check_rotation(ROOT / sources[-1][1], counts, True)
+    from image_sequence import check_loop
+    check_loop(ROOT / sources[2][1], (720, 1320))
+    check_loop(ROOT / sources[3][1], (1200, 960))
     for _, image in sources[:2]:
         data = (ROOT / image).read_bytes()
         assert data.startswith(b"\x89PNG\r\n\x1a\n") and b"acTL" not in data.split(b"IDAT", 1)[0]

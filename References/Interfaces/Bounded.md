@@ -76,7 +76,7 @@ The Lean proofs establish attainment for the [fixed optimum](DualPrimal.lean#L48
   </a>
 </p>
 
-**Spectral bound and worst fitted direction.** Panel (a) compares $C$ and $V$. In (b), the vertical segment at $h=1/8$ represents a continuum of maximizing component ratios. At $h=4/17$ the fitted maximum moves to the coordinate axes. The [table](bounded.csv) records the smallest and largest maximizing ratios at 1,089 half-widths.
+**Fig. 1. Spectral bound and worst fitted direction.** Panel (a) compares $C$ and $V$. In (b), the vertical segment at $h=1/8$ represents a continuum of maximizing component ratios. At $h=4/17$ the fitted maximum moves to the coordinate axes. The [table](bounded.csv) records the smallest and largest maximizing ratios at 1,089 half-widths. $h$ is the half-width of the weight interval and $r$ is the component ratio.
 
 Set $a=4h$ and $r=\min(|x|,|y|)/\max(|x|,|y|)$. Introduce
 
@@ -241,7 +241,7 @@ The correspondence concerns the scalar residuals. The trace forms determine the 
   </a>
 </p>
 
-**Pointwise and worst-direction costs.** In (a), width means $h$. The open point marks the right limit as the ratio tends to zero, and the filled point gives the value on the axis. In (b), horizontal positions are proportional to $\sqrt h$ with ticks labeled by $h$. The colored markers indicate the first zero for each plotted ratio. The diamond and black dot mark changes of formula for $S$. The [table](excess.csv) includes a separate attainment flag.
+**Fig. 2. Pointwise and worst-direction costs.** In (a), width means $h$. The open point marks the right limit as the ratio tends to zero, and the filled point gives the value on the axis. In (b), horizontal positions are proportional to $\sqrt h$ with ticks labeled by $h$. The colored markers indicate the first zero for each plotted ratio. The diamond and black dot mark changes of formula for $S$. The [table](excess.csv) includes a separate attainment flag. $r$ is the component ratio and $h$ the weight half-width. Panel (b) uses square-root spacing.
 
 Let $b=(17-\sqrt{273})/4$. The [least upper bound](DualPrimal.lean#L5560) and [maximizing directions](DualPrimal.lean#L5588) are given by the following table. The first change occurs at half-width $b/4$ and the second at $1/17$.
 
@@ -337,7 +337,7 @@ The sign of $8-17r$ shows that $G_h\ge g$ on the whole interval [exactly when](D
   </a>
 </p>
 
-**Rescaled error.** Panel (a) compares $G_h$ with $g$ and enlarges $0.18\le t\le0.20$. The point at zero retains the exact axis value. Panel (b) compares $H_h$ with its limiting correction $c$. The dotted curve reaches its maximum at $t=1/3$. [Values at 601 rescaled ratios](layer.csv)
+**Fig. 3. Rescaled error.** Panel (a) compares $G_h$ with $g$ and enlarges $0.18\le t\le0.20$. The point at zero retains the exact axis value. Panel (b) compares $H_h$ with its limiting correction $c$. The dotted curve reaches its maximum at $t=1/3$. The abscissa $t$ is the component ratio multiplied by four times the weight half-width. [Values at 601 rescaled ratios](layer.csv)
 
 **Uniform remainder.** Define $c(t)=14t(1-t)^2/289$. The [difference](DualPrimal.lean#L5770) $c(t)-H_h(t)$ is
 
@@ -390,7 +390,7 @@ The maximum of $c$ occurs at one third. The maximum of $H_h$ occurs strictly to 
   </a>
 </p>
 
-**Moving peak.** The dots indicate successive doublings of $h$. Panel (a) gives the maximizing coordinate $t_h$ of $H_h$ on $[0,1]$. Panel (b) plots $s_h=h(1/3-t_h)$. Both axes for the half-width are logarithmic. The curves use the first 321 of the [513 computed widths](finite.csv). The table extends to 256.
+**Fig. 4. Moving peak.** The dots indicate successive doublings of $h$. Panel (a) gives the maximizing coordinate $t_h$ of $H_h$ on $[0,1]$. Panel (b) plots $s_h=h(1/3-t_h)$. Both axes for the half-width are logarithmic. The curves use the first 321 of the [513 computed widths](finite.csv). The table extends to 256. $h$ is the half-width of the weight interval.
 
 **Global comparison.** Set $k=1/(4h)$, $r=kt$ and retain the earlier denominator $D$. For a fixed $h$ define
 

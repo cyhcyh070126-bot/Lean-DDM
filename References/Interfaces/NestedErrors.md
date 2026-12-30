@@ -59,7 +59,7 @@ The observation about Birken refers to the specified preprint revision and to ac
   </a>
 </p>
 
-**The same inner perturbation in three runs.** The exact fixed point is zero. Panel (a) starts at $x_0=1$ with inner error one and outer error $\delta$. The labels on the right give the limits. In (b) the solid line is the signed limit $4(\delta-1/2)/5$. The dashed line is the bound $4(\delta+1/2)/3$ on its magnitude from (17). When $\delta=1/2$ the signed defect vanishes at every step, although the bound is $4/3$.
+**Fig. 1. The same inner perturbation in three runs.** The exact fixed point is zero. Panel (a) starts at $x_0=1$ with inner error one and outer error $\delta$. The labels on the right give the limits. In (b) the solid line is the signed limit $4(\delta-1/2)/5$. The dashed line is the bound $4(\delta+1/2)/3$ on its magnitude from (17). When $\delta=1/2$ the signed defect vanishes at every step, although the bound is $4/3$. The abscissa $k$ counts iterations in (a).
 
 The [table](nested.csv) stores eight transitions per outer error $\delta=j/40$ for $0\le j\le40$. Each row records the unperturbed inner value, its shifted value, the outer response before adding $\delta$ and the next iterate. The [generator](scaling.py) evaluates both maps with rational arithmetic. The [checker](check_scaling.py) reconstructs each row from the fixed point and powers of $-1/4$ and verifies the plotted coordinates.
 

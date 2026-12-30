@@ -84,10 +84,15 @@ const single=(()=>{
       return {module,text,i,theorem:names[0][0]}
     });
     const index=[...pairView.entries.flat(),...additional];
-    const left=new Set(['Ref.ForceLoop','Ref.OptimalCut','Ref.HSchwarz','Ref.ProbeCaps','GameOptimal','ReactionData','HybridSolve','DDM.Stopping','DDM.Robin','VariableSweep','NonlinearLift',
-      'DDM.Maximum','DDM.Stable','DDM.Projection','DDM.Poisson']);
+    // Keep each callout on the same side throughout the orbit. Both columns
+    // are ordered by the projected height of their anchors in the front view.
+    const left=new Set([
+      'HybridSolve', 'Ref.ForceLoop', 'GameOptimal', 'Ref.HSchwarz', 'DDM.Robin',
+      'Ref.ProbeCaps', 'Ref.OptimalCut', 'ReactionData', 'DDM.Stable', 'DDM.Maximum',
+      'DDM.Poisson', 'DDM.Thin', 'Ref.UnpairedRobin', 'DDM.XZ', 'DDM.SharpDN'
+    ]);
     // At a 324 px image width, two 12.9 px lines fit in each 34.8 px row.
-    const fs=small?43:18.4,pad=small?16:23,elbow=small?280:211;
+    const fs=small?43:21.3,pad=small?16:10,elbow=small?280:211;
     const lines=text=>!small?[text]:text==='Dirichlet–Neumann'?['Dirichlet–','Neumann']:text.split(' ');
     const labels=[];
     for(const isLeft of [true,false]){
@@ -116,8 +121,8 @@ const single=(()=>{
         check(y0>fs&&y0<h-fs,'clipped label');
         check(isLeft?e.x>x0:e.x<x0,'branch '+e.text);
         if(draw){
-          line(c,x0,y0,e.x,e.y,fs*.18,'#fff',.86);
-          line(c,x0,y0,e.x,e.y,fs*.054,color,.77);
+          line(c,x0,y0,e.x,e.y,fs*.11,'#fff',.68);
+          line(c,x0,y0,e.x,e.y,fs*.043,color,.73);
           dot(c,[x0,y0],fs*.089,color);
           text.forEach((l,j)=>label(c,l,tx,y0+(.34+1.10*(j-(text.length-1)/2))*fs,fs,color,
               isLeft?'left':'right','Times New Roman'));
@@ -127,7 +132,7 @@ const single=(()=>{
     }
     if(draw)for(const n of labels){
       const r=fs*(n.module==='DDM.Schur'||n.module==='WindowDN' ? .30 : .196);
-      dot(c,[n.x,n.y],r+fs*.072,'#fff');dot(c,[n.x,n.y],r,n.color)
+      dot(c,[n.x,n.y],r+fs*.052,'#fff');dot(c,[n.x,n.y],r,n.color)
     }
     return {nodes,labels,elbow,project}
   }

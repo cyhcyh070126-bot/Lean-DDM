@@ -6,7 +6,7 @@
 <title>Lean-DDM · Rotating proof graph</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--ink:#231931;--plum:#55246c;--muted:#655f70;--rule:#e9e6ed;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:white}
+:root{color-scheme:light;--ink:#231931;--plum:#55246c;--muted:#655f70;--rule:#e9e6ed;font:16px/1.45 "Times New Roman",serif;color:var(--ink);background:white}
 body{margin:auto;max-width:1450px;padding:0 clamp(12px,3vw,58px)}
 button,input{font:inherit;color:inherit}
 button,a{touch-action:manipulation;cursor:pointer}

@@ -1,5 +1,6 @@
 """Render the nine pairs of analytic examples with embedded Times New Roman."""
 import argparse
+import sys
 import csv
 from hashlib import sha256
 from pathlib import Path
@@ -12,6 +13,9 @@ from matplotlib.ticker import NullFormatter, NullLocator
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "Visualization"))
+from plate_layout import arrange, metadata
+
 BLUE, RED, TEAL, VIOLET = "#164972", "#b5440d", "#006e6a", "#714185"
 GRAY = "#596875"
 NAMES = ("increments", "transmission", "sampling", "parallel", "weighted", "newton", "unpaired", "retained", "cuts")
@@ -23,7 +27,7 @@ def configure():
         font_manager.findfont(font_manager.FontProperties(family="Times New Roman", weight=wt),
                               fallback_to_default=False)
     mpl.rcParams.update({
-        "font.family": "Times New Roman", "font.size": 14.5, "legend.fontsize": 14.5,
+        "mathtext.fontset": "stix", "font.family": "Times New Roman", "font.size": 14.5, "legend.fontsize": 14.5,
         "axes.labelsize": PT, "axes.labelpad": 6, "axes.linewidth": 1.2,
         "axes.edgecolor": "black", "axes.labelcolor": "black", "text.color": "black",
         "xtick.color": "black", "ytick.color": "black", "xtick.major.width": 1.1,
@@ -118,12 +122,12 @@ def transmission():
         ax.vlines(star, 0, height, color=TEAL, ls="--", lw=1)
         ax.scatter([star],[height], marker="o", s=67, edgecolors="white", zorder=5,
                    facecolors=TEAL, label="Best common parameter")
-        ax.annotate(["p = 4", "p = 2"][i], (star,height), xytext=(9,-33 if i else -22), color=TEAL,
+        ax.annotate(["$\\mathbfit{p}$ = 4", "$\\mathbfit{p}$ = 2"][i], (star,height), xytext=(10,-39 if i else -36), color=TEAL,
                     weight="bold", textcoords="offset points")
         if i:
             val = y[140]
             ax.scatter([4],[val], marker="s", s=39, edgecolors=RED, zorder=5, facecolors="white")
-            ax.annotate("1.091 at p = 4", (4,val), xytext=(-9,18), ha="right",
+            ax.annotate("1.091 at $\\mathbfit{p}$ = 4", (4,val), xytext=(-9,18), ha="right",
                         color=RED, weight="bold", textcoords="offset points",
                         arrowprops=dict(arrowstyle="-", color=RED, lw=.85))
         ax.set(xlabel="Robin parameter", ylabel="Worst return factor", xlim=(.38,8.12),
@@ -253,7 +257,8 @@ def newton():
     a.annotate("Start", (0,1),xytext=(23,-20),color=TEAL,weight="bold",
                textcoords="offset points",arrowprops=dict(arrowstyle="-",color=TEAL,lw=.85))
     a.set(xlabel="State",ylabel="Residual",xlim=(-1.25,.5),ylim=(-1.62,2.15),
-          xticks=[-1.25,-1,-.75,-.5,-.25,0,.25,.5],yticks=np.arange(-1.5,2.01,.5))
+          xticks=[-1.25,-1,-.75,-.5,-.25,0,.25,.5],
+          xticklabels=["−1.25","−1","−0.75","−0.5","−0.25","0","0.25","0.5"],yticks=np.arange(-1.5,2.01,.5))
     key(a,2)
     e = np.arange(101)/200
     wrong = 1+e - (1-e)/2
@@ -282,14 +287,14 @@ def unpaired():
                 label=["Pair (16, 16)", "Pair (1, 16)"][i])
         px,py = [(4,.6),(8.5,15/19)][i]
         ax.scatter([px],[py],s=69,c=TEAL,edgecolor="white",zorder=5)
-        ax.annotate(["p = 4","p = 8.5"][i],(px,py),xytext=[(19,-38),(-6,42)][i],
+        ax.annotate(["$\\mathbfit{p}$ = 4","$\\mathbfit{p}$ = 8.5"][i],(px,py),xytext=[(8,-65),(-6,42)][i],
                     color=TEAL,weight="bold",textcoords="offset points",
                     arrowprops=dict(arrowstyle="-",color=TEAL,lw=.9))
         ax.set(xlabel="Robin parameter",ylabel="Factor per update",xlim=(2.82,16.18),
                ylim=[(-.027,1.09),(-.093,3.51)][i],xticks=[3,4,6,8,10,12,14,16])
         key(ax,3)
     b.scatter([4],[2.4],s=44,marker="s",facecolor="white",edgecolor=RED,zorder=5)
-    b.annotate("2.4 at p = 4",(4,2.4),xytext=(29,13),color=RED,weight="bold",
+    b.annotate("2.4 at $\\mathbfit{p}$ = 4",(4,2.4),xytext=(29,13),color=RED,weight="bold",
                textcoords="offset points",arrowprops=dict(arrowstyle="-",color=RED,lw=.9))
     data("pairing","p low aligned mismatched",(p,low,aligned,other))
     return fig
@@ -314,6 +319,7 @@ def retained():
                xticks=range(0,13,2),yticks=np.arange(0,2.6,.5))
     axes[0].annotate("2.5 at site 5",(5,2.5),xytext=(-12,0),ha="right",va="center",
                      textcoords="offset points",fontsize=12.5,
+                     bbox=dict(facecolor="white",edgecolor="none",pad=2),
                      arrowprops=dict(arrowstyle="-",color="black",lw=.8))
     axes[1].text(5,1.43,"Both profiles coincide",ha="center",va="center",
                  bbox=dict(facecolor="white",edgecolor="none",pad=1.5))
@@ -373,7 +379,8 @@ def main():
                                                  "Title":"Domain decomposition: exact and approximate interface solves"}) as pdf:
         for name, render in zip(NAMES, (increments,transmission,sampling,parallel,weighted,newton,unpaired,retained,cuts), strict=True):
             fig=render()
-            fig.savefig(HERE / (name+".svg"),metadata={"Date":None})
+            arrange(fig, NAMES.index(name)+5)
+            fig.savefig(HERE / (name+".svg"),metadata=metadata(fig))
             svg=HERE / (name+".svg")
             svg.write_bytes(svg.read_bytes().replace(b"\r\n",b"\n"))
             pdf.savefig(fig)

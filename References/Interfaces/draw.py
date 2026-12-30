@@ -9,7 +9,7 @@ import sys
 
 from check import HERE, distances, samples
 sys.path.insert(0, str(HERE.parent / "Figures"))
-from plots import configure, plt, PdfPages, BLUE, TEAL, RED
+from plots import arrange, metadata, configure, plt, PdfPages, BLUE, TEAL, RED
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Rectangle
 
@@ -106,9 +106,10 @@ def main():
     with PdfPages(HERE/"interfaces.pdf",metadata={"CreationDate":None,"ModDate":None,
                   "Title":"Grounded patches and complementary projections"}) as book:
         for name,figure in (("grounding",grounding()),("spectra",spectra())):
+            arrange(figure, 65 if name=="grounding" else 66)
             book.savefig(figure)
             target = HERE/(name+".svg")
-            figure.savefig(target,metadata={"Date":None})
+            figure.savefig(target,metadata=metadata(figure))
             target.write_bytes(target.read_bytes().replace(b"\r\n",b"\n"))
             if args.preview:
                 args.preview.mkdir(exist_ok=True,parents=True)

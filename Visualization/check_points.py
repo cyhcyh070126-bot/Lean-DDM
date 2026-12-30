@@ -70,7 +70,7 @@ def fixed_trace(K, x):
     return np.r_[x, np.linalg.solve(K[7:,7:], -K[7:,:7] @ x)]
 
 
-def audit_catalogue():
+def audit_catalogue(narrow=False):
     records = json.loads((ROOT / "Experiments/ReactionBounds/results.json").read_bytes())
     xs = {str(v["seed"]): np.array(v["trace"], float) for v in records["fits"]}
     assert list(xs) == [str(i) for i in range(617, 622)]
@@ -86,7 +86,7 @@ def audit_catalogue():
         rows = list(csv.DictReader(stream))
     data = {(r["material"],r["start"]): r for r in rows}
     assert len(data) == len(rows) == 112
-    svg = ET.parse(ART / "material-catalogue.svg")
+    svg = ET.parse(ART / ("material-catalogue-mobile.svg" if narrow else "material-catalogue.svg"))
     groups = {el.get("id"):el for el in svg.iter() if el.get("id")}
     assert len([k for k in groups if re.fullmatch(r"m[01]{4}-s[0-6]-p[01]", k)]) == 224
     assert len(groups) == sum(bool(el.get("id")) for el in svg.iter())
@@ -125,9 +125,10 @@ def audit_catalogue():
                 tag = f"m{m}-s{j}-p{h}"
                 rect = groups[tag][0]
                 assert PALETTE[status] in rect.get("style")
-                x0,y0 = 160+545*h+73*j+6*(j>=5),111+34*i
+                x0 = 108+48*j+5*(j>=5)+(0 if narrow else 432*h)
+                y0 = 115+30*i+(612*h if narrow else 0)
                 a,b = map(float,rect.get("d").split()[1:3])
-                np.testing.assert_allclose([a,b], [.72*(x0-35),.72*(y0-15.5)], atol=1e-6)
+                np.testing.assert_allclose([a,b], [x0-23, y0-14], atol=1e-6)
                 mark = groups[tag+"-value"]
                 value = "".join(chr(int(g.get(X).split("-")[-1],16)) for g in mark.iter() if g.get(X))
                 assert value == row[key+"_ceiling_1e6"]
@@ -135,11 +136,11 @@ def audit_catalogue():
     print("112 trials and 224 SVG cells. Maximum absolute discrepancy", worst)
 
 
-def audit_reactions():
+def audit_reactions(narrow=False):
     """Decode panel coordinates from the shipped SVG in print points."""
     data = json.loads((ROOT / "Experiments/ReactionBounds/results.json").read_bytes())
     parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
-    chart = ET.parse(ART / "reaction-bounds.svg", parser=parser)
+    chart = ET.parse(ART / ("reaction-bounds-mobile.svg" if narrow else "reaction-bounds.svg"), parser=parser)
     meshes, traces, errors, widths = [chart.find(f".//*[@id='axes_{j}']") for j in range(1, 5)]
 
     def groups(ax, prefix):
@@ -171,8 +172,12 @@ def audit_reactions():
         assert all(color in m.get("style", "") for m in marks)
         match([[float(m.get("x")), float(m.get("y"))] for m in marks], expected)
 
+    def key_for(ax):
+        j = (meshes, traces, errors, widths).index(ax) + 1
+        return chart.find(f".//*[@id='legend_{j}']")
+
     def legend(ax, names, colors):
-        key, = groups(ax, "legend")
+        key = key_for(ax)
         assert [t.text.strip() for t in key.iter(ET.Comment)] == names
         marks = [m for m in key.findall(".//{*}use") if m.get("style")]
         for mark, color in zip(marks, colors, strict=True):
@@ -197,7 +202,7 @@ def audit_reactions():
             match(path(cell), project(meshes, (0, 2), (0, 1), x, y))
         x = np.full(m-1, 1 + (2*side-1)*.017)
         markers(dots, project(meshes, (0, 2), (0, 1), x, np.arange(1, m)/m), (ink, rust)[side])
-    key, = groups(meshes, "legend")
+    key = key_for(meshes)
     assert [float(t.text) for t in key.iter(ET.Comment)] == list(palette)
     for patch, color in zip(groups(key, "patch"), palette.values(), strict=True):
         assert color in patch[0].get("style")
@@ -239,11 +244,11 @@ def audit_reactions():
     print("Reaction SVG checked for 185 cells, 17 nodes, 27 trace values, five intervals and seven widths.")
 
 
-def audit_signals():
+def audit_signals(narrow=False):
     """Match each line vertex to a recorded iteration, including the initial residual."""
     with (ART / "matched.csv").open(encoding="utf8", newline="") as f:
         data = [r for r in csv.DictReader(f) if r["seed"] == "617"]
-    chart = ET.parse(ART / "reaction-check.svg")
+    chart = ET.parse(ART / ("reaction-check-mobile.svg" if narrow else "reaction-check.svg"))
     count = 0
     for j, method in enumerate(("direct", "guarded")):
         rows = [r for r in data if r["method"] == method and int(r["update"]) <= 27]
@@ -256,19 +261,22 @@ def audit_signals():
             points = np.array(re.findall(r"[ML]\s*([.\d-]+)\s+([.\d-]+)", line.get("d")), dtype=float)
             k = np.arange(first, 28)
             values = np.array([float(row[field]) for row in rows[first:]])
-            # SVG coordinates start at the upper left of the 864 x 360 pt page.
-            x = 864*(.092 + .5*j + .38*(k+.45)/28.1)
-            y = 360*(1 - .268 - .602*(np.log10(values)+9)/(math.log10(2.5)+9))
+            # Coordinates are in print points measured from the upper left.
+            # Both layouts use the same 312 by 247 pt plot box.
+            left = 98 + (0 if narrow else 432*j)
+            top = 55 + (391*j if narrow else 0)
+            x = left + 312*(k+.45)/28.1
+            y = top + 247*(1-(np.log10(values)+9)/(math.log10(2.5)+9))
             np.testing.assert_allclose(points, np.column_stack((x, y)), rtol=0, atol=2e-6)
             count += len(points)
     assert count == 110
     print(f"{count} displacement and force coordinates checked against matched.csv.")
 
 
-def audit_history():
+def audit_history(narrow=False):
     src = ROOT / "Experiments"
     payload = json.loads((src/"trace_results.json").read_bytes())["traces"]
-    chart = ET.parse(src/"traces.svg")
+    chart = ET.parse(src/("traces-mobile.svg" if narrow else "traces.svg"))
     dots = list(chart.iter("{http://www.w3.org/2000/svg}circle"))
     index = 0
     for key,name in [("FE-FE","FE–FE"),("FE-NO","Direct surrogate"),
@@ -287,7 +295,7 @@ def audit_history():
             title = p[0].text.split(" · ")
             assert title[:2] == [name,"k="+str(step)]
             assert math.isclose(float(title[2]),residual,rel_tol=5.01e-5)
-            assert abs(float(p.get("cx")) - (86+790*step/32)) < 1e-9
+            assert abs(float(p.get("cx")) - (86+(328 if narrow else 790)*step/32)) < 1e-9
             assert abs(float(p.get("cy")) - (48-397*math.log10(residual)/12)) < 1e-9
     assert index == len(dots) == 82
     print("82 reaction history coordinates and tooltips checked.")
@@ -297,7 +305,11 @@ if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("Enable Python assertions")
     audit_catalogue()
+    audit_catalogue(True)
     audit_reactions()
+    audit_reactions(True)
     audit_signals()
+    audit_signals(True)
     audit_history()
+    audit_history(True)
     subprocess.run([sys.executable, str(ROOT / "References/Columns/matrix.py")], check=True)

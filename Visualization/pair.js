@@ -31,6 +31,10 @@ const pairView = (() => {
     if(i<0||ids.length!==1)throw Error('Unresolved callout '+module+'.'+lemma);
     return {i,module,text,theorem:ids[0][0]}
   }));
+  // Reserve the longest title and a gap before the start of its leader.
+  const metrics=document.createElement('canvas').getContext('2d');
+  metrics.font='100px Times New Roman';
+  const longest=Math.max(...entries.flat().map(e=>metrics.measureText(e.text).width/100));
   // Keep the type still. Only the projected vertices and their leaders move.
   function layout(w,h){
     const tall=h>w;
@@ -40,9 +44,9 @@ const pairView = (() => {
       const cy=h*(tall?(left?.263:.763):.5);
       const span=tall?(left?.555:.554):(left?.248:.374);
       const s=volume.scaleFor(g,span*w,h*(tall?.475:1),false);
-      const size=w*(tall?.0305:.0157);
-      const pad=w*(tall?.027:.016);
+      const pad=w*(tall?.017:.010);
       const elbow=w*(tall?.354:.184);
+      const size=Math.min(w*(tall?.035:.0188),(elbow-pad)/(longest+.50));
       const start=left?elbow:w-elbow,tx=left?pad:w-pad;
       const rows=entries[i].map((item,j)=>({
         ...item,ink:g.ink[item.i],y:cy+(j-4)*h*(tall?.0485:(left?.102:.091))

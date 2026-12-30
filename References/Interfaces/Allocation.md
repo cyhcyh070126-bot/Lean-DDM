@@ -210,7 +210,7 @@ These finite-dimensional statements use one partial loss at a time and exactly a
   </a>
 </p>
 
-**[Six probes](Allocation.md#optimal-allocation).** A single test loses energy at each trial. Its squared response is divided by the corresponding entry of $(25,26,27,28,29,30)$. Relative to equal retained energies, the optimum raises the contraction margin by **0.014895%** and lowers the spectral margin by **0.103895%**. Panel (b) uses a logarithmic vertical scale and the lists $4n+1,\ldots,5n$ for [ten dimensions](balance_examples.csv). Both changes are percentages.
+**Fig. 1. [Six probes](Allocation.md#optimal-allocation).** A single test loses energy at each trial. Its squared response is divided by the corresponding entry of $(25,26,27,28,29,30)$. Relative to equal retained energies, the optimum raises the contraction margin by **0.014895%** and lowers the spectral margin by **0.103895%**. Panel (b) uses a logarithmic vertical scale and the lists $4n+1,\ldots,5n$ for [ten dimensions](balance_examples.csv). Both changes are percentages. $n$ is the dimension. Changes in the margin are relative to the baseline design.
 
 The [exact arithmetic](balance.py) brackets the positive root at each trial with rational endpoints. For the crossing it compares both branches and bounds the optimum with [explicit multipliers](balance_exact.json). The decimal tables give plotting values. The spectral coordinate ranges from the upper bracket of the maximizing ratio to equal retention, with 101 points equally spaced in $S$. This choice keeps the samples on the active branch. Both endpoints have zero chord error by definition.
 
@@ -223,4 +223,4 @@ The [exact arithmetic](balance.py) brackets the positive root at each trial with
   </a>
 </p>
 
-**[Trade-off between the margins](Allocation.md#the-spectral-endpoint-and-the-shape-of-the-frontier).** The optimal contraction margin is strictly concave in the required spectral margin. In (a) the curve nearly coincides with its chord. Panel (b) multiplies their difference by $10^9$. At the midpoint the gap is about $9.062\times10^{-10}$. [Rational bounds](probe-chord.csv) give a positive gap at all 99 interior samples.
+**Fig. 2. [Trade-off between the margins](Allocation.md#the-spectral-endpoint-and-the-shape-of-the-frontier).** The optimal contraction margin is strictly concave in the required spectral margin. In (a) the curve nearly coincides with its chord. Panel (b) multiplies their difference by $10^9$. At the midpoint the gap is about $9.062\times10^{-10}$. [Rational bounds](probe-chord.csv) give a positive gap at all 99 interior samples.

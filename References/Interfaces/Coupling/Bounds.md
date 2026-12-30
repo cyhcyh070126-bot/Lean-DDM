@@ -86,7 +86,7 @@ For unit directions, every direction permits a return up to $\tau+\varepsilon\si
   </a>
 </p>
 
-**Direction and feedback.** Panel (a) uses stiffnesses 1 and 4, unit displacement tolerance and zero residual tolerance. The angle is in degrees from the soft direction. Equal force norms can yield trace errors differing by a factor of four. Panel (b) fixes the smallest stiffness at one and the force tolerance at 0.1. The three lines concern different quantifiers over admissible nonlinear models and returns.
+**Fig. 1. Direction and feedback.** Panel (a) uses stiffnesses 1 and 4, unit displacement tolerance and zero residual tolerance. The angle is in degrees from the soft direction. Equal force norms can yield trace errors differing by a factor of four. Panel (b) fixes the smallest stiffness at one and the force tolerance at 0.1. The three lines concern different quantifiers over admissible nonlinear models and returns. The angle of the force error is measured in degrees from the soft direction.
 
 ## Nonlinear feedback and field measurements
 
@@ -206,7 +206,7 @@ The tests cover the whole interval and no fixed grid of the same size gives a la
   </a>
 </p>
 
-**Cost of testing finitely many shares.** At each $w$ the ordinate in (a) is the percent excess of the tightest of the four limits over $a+c$. Panel (b) gives the maximum excess $100(1/\cos\theta-1)$ for each grid size. The bands are $[0,1]$, $[0.2,0.8]$ and $[0.5,0.8]$. For the full interval $\theta=\pi/(2n+2)$ by [`ScalarTest.unrestricted_angle`](../ForceLoop.lean#L9805).
+**Fig. 2. Cost of testing finitely many shares.** At each $w$ the ordinate in (a) is the percent excess of the tightest of the four limits over $a+c$. Panel (b) gives the maximum excess $100(1/\cos\theta-1)$ for each grid size. The bands are $[0,1]$, $[0.2,0.8]$ and $[0.5,0.8]$. For the full interval $\theta=\pi/(2n+2)$ by [`ScalarTest.unrestricted_angle`](../ForceLoop.lean#L9805). $n$ counts tests. Panel (b) gives the largest excess allowance in percent.
 
 ## Exact local reads at one state
 
@@ -241,6 +241,6 @@ Two prescribed reads have optimal squared tolerance $\min(e_0,e_1)$. Choosing th
   </a>
 </p>
 
-**Value of the second read.** The load margin is $h$. The shared radii are 0.1, 0.25 and 1. Panel (a) plots the optimal fixed relative error bound. Panel (b) plots the reduction in that relative error bound in percent. For small shared uncertainties the best pair can already be the two terminals, leaving no gain from adaptation. The result assumes exact reads on this one state. The [restart analysis](Restart.md) treats errors in a measurement used at subsequent states.
+**Fig. 3. Value of the second read.** The load margin is $h$. The shared radii are 0.1, 0.25 and 1. Panel (a) plots the optimal fixed relative error bound. Panel (b) plots the reduction in that relative error bound in percent. For small shared uncertainties the best pair can already be the two terminals, leaving no gain from adaptation. The result assumes exact reads on this one state. The [restart analysis](Restart.md) treats errors in a measurement used at subsequent states.
 
 [Study overview](README.md) · [Sources](Reading.md) · [Lean proof index](../ForceProofs.md) · [All plates](figures/coupling.pdf)

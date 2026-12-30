@@ -21,10 +21,10 @@ FILMS = (
     "dark-cinema export 1920 40", "dark-portrait export 1120 18", "dark-cinema gif 832",
 )
 RENDERERS = """build.py single.py foundations.py tree.js pair.js single.js volume.js
-viewer.html.in single.html.in hero.cjs rotation.cjs vector.cjs poster.cjs
-poster_pdf.py render.cjs sweeps.py""".split()
+viewer.html.in single.html.in scene_math.py scene_math.json hero.cjs rotation.cjs vector.cjs poster.cjs
+poster_pdf.py network_sheet.py render.cjs sweeps.py""".split()
 STILLS = ["proof-graph" + suffix for suffix in
-          (".pdf", ".svg", ".png", "-mobile.svg", "-mobile.png")]
+          (".pdf", ".svg", ".png", ".avif", "-mobile.avif", "-mobile.svg", "-mobile.png")]
 
 
 def run(*args, cwd=HERE):
@@ -35,8 +35,8 @@ def run(*args, cwd=HERE):
 def outputs():
     files = [p.relative_to(HERE).as_posix() for p in (HERE / "media").iterdir()
              if p.suffix in (".mp4", ".gif", ".webp")]
-    assert len(files) == 19, "Review the list of films and loops"
-    return sorted(files + ["explorer.html", "proof-graph.html", "schwarz.svg"])
+    assert len(files) == 22, "Review the list of films and loops"
+    return sorted(files + ["explorer.html", "proof-graph.html", "schwarz.svg", "schwarz-mobile.svg"])
 
 
 def source_key():
@@ -79,6 +79,7 @@ def verify_book():
 def render():
     py = sys.executable
     pin_head(sources({r["module"]: r for r in table("locations.csv")}))
+    run(py, "scene_math.py", "--write")
     run(py, "build.py")
     run(py, "single.py")
     run(py, "../Verification/Scripts/foundations.py", "--write")

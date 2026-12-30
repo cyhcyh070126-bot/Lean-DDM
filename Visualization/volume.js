@@ -120,8 +120,8 @@ const volume = (() => {
   function legends(c,model,projected,phase,w,h,scale,cx,cy,fs){
     const {ink}=model,box=[];
     const gap=fs*1.84;
-    const len=w*.186;
-    const base=w*.022;
+    const len=w*.195;
+    const base=w*.014;
     for(let k=0;k<2;k++){
       const nodes=labels.filter(l=>l.k===k).map(l=>{
         let [x,y]=projected[l.i];
@@ -196,7 +196,7 @@ const volume = (() => {
     const scale=scaleFor(g,w,h,true);
     bg(c,w,h);
     return draw(c,key,phase,t,tilt,w/2,h/2,scale,
-      {labels:true,w,h,fs:w*(w>=h?.0125:.0150)})
+      {labels:true,w,h,fs:w*(w>=h?.0178:.0193)})
   }
   return {geometry,camera,draw,orbit,scaleFor,modes,labels}
 })();

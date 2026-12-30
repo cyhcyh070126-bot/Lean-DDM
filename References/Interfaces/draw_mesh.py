@@ -5,7 +5,7 @@ import argparse
 import csv
 import numpy as np
 from mesh import HERE, square, corner_basis, table, correction
-from draw import configure, pair, plt, PdfPages, BLUE, TEAL, RED, Line2D
+from draw import arrange, metadata, configure, pair, plt, PdfPages, BLUE, TEAL, RED, Line2D
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.cm import ScalarMappable
 
@@ -201,9 +201,10 @@ def main():
                   "Title":"Vertex BDDC on two reflected P1 meshes"}) as book:
         for name,fig in [("assembly",grid()),("coarse",functions()),("refinement",ratios()),("correction",trace()),
                          ("weight_detail",weight_detail())]:
+            arrange(fig, 67 + ("assembly", "coarse", "refinement", "correction", "weight_detail").index(name))
             book.savefig(fig)
             dest = HERE/(name+".svg")
-            fig.savefig(dest,metadata={"Date":None})
+            fig.savefig(dest,metadata=metadata(fig))
             art = dest.read_bytes().replace(b"\r\n",b"\n")
             art = art.replace(b'<g id="QuadMesh_1">', b'<g id="QuadMesh_1" shape-rendering="crispEdges">')
             dest.write_bytes(art)

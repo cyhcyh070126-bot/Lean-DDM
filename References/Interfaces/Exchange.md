@@ -61,7 +61,7 @@ The interval is nonempty for [every positive shift](DualPrimal.lean#L19784). At 
   </a>
 </p>
 
-**Fixed and alternating reactions.** In (a), $t=2$, $b=\sqrt5-1$ and $x_0=(2+b,b)^\top/\sqrt{12}$. The vertical scale is logarithmic. Here $A^2=-4I$, so $T(A)^4=-I/4$. This identity reproduces the [fixed trajectory](cycle.csv) from its first four states. In (b), the shaded region includes the lower [return threshold](cycle_thresholds.csv) and excludes the upper spectral threshold. Both curves show squared cost.
+**Fig. 1. Fixed and alternating reactions.** In (a), $t=2$, $b=\sqrt5-1$ and $x_0=(2+b,b)^\top/\sqrt{12}$. The vertical scale is logarithmic. Here $A^2=-4I$, so $T(A)^4=-I/4$. This identity reproduces the [fixed trajectory](cycle.csv) from its first four states. In (b), the shaded region includes the lower [return threshold](cycle_thresholds.csv) and excludes the upper spectral threshold. Both curves show squared cost. $k$ counts exchanges, $\omega$ is the relaxation factor and $B$ the squared cost.
 
 ## The sharp gain at every horizon
 
@@ -97,7 +97,7 @@ for every $k$ and every admissible sequence exactly when $B<4(t+1)$, or equivale
   </a>
 </p>
 
-**Attained gains at quarter relaxation.** In (a), the maximizing discrepancy first reaches the work constraint at $B=1$. The gain reaches one at $B=12$. In (b), the logarithmic scale separates decay, exact preservation and growth. After twelve steps the three norm ratios are $0.34086$, $1$ and $2.55022$. The [data](exchange-envelope.csv) give 401 one-step examples and three trajectories, including their initial states. The [independent check](check_scaling.py) computes the largest singular value from the trace and determinant of $T^\top T$ and checks each matrix update.
+**Fig. 2. Attained gains at quarter relaxation.** In (a), the maximizing discrepancy first reaches the work constraint at $B=1$. The gain reaches one at $B=12$. In (b), the logarithmic scale separates decay, exact preservation and growth. After twelve steps the three norm ratios are $0.34086$, $1$ and $2.55022$. The [data](exchange-envelope.csv) give 401 one-step examples and three trajectories, including their initial states. The [independent check](check_scaling.py) computes the largest singular value from the trace and determinant of $T^\top T$ and checks each matrix update. $B$ is the measurement budget per exchange and $k$ the number of exchanges.
 
 ## Why two coordinates suffice
 
@@ -198,7 +198,7 @@ At $v=1/2$, $d=\sqrt B/2$. The bracket is nonnegative precisely when $B+2\sqrt B
   </a>
 </p>
 
-**Relaxation and gain.** Panel (a) shows the change from the endpoint to the interior optimum. Panel (b) compares this choice with quarter relaxation. At the return threshold $B=12$ for the quarter step,
+**Fig. 3. Relaxation and gain.** $B$ is the measurement budget and $\omega$ the relaxation factor. Panel (a) shows the change from the endpoint to the interior optimum. Panel (b) compares this choice with quarter relaxation. At the return threshold $B=12$ for the quarter step,
 
 ```math
 \begin{aligned}

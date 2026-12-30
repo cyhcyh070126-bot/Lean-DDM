@@ -78,7 +78,7 @@ t_{\mathrm{rob}}=\frac{\sqrt{lu}}{1+\sqrt{lu}}.
   </a>
 </p>
 
-**The same contrast interval at seven resolutions.** For $l=1/4$ and $u=16$ the robust weight is $2/3$ and the ceiling is $85/36$. The right panel compares that choice with equal averaging and with the optimum for each material pair. The [21 tests](contrast.csv) use $n=2,3,4,8,16,32,64$. At $n=64$ the mixed case gives condition numbers 4.49578, 2.35241 and 1.34500 for equal, robust and individually optimized weights.
+**Fig. 1. The same contrast interval at seven resolutions.** For $l=1/4$ and $u=16$ the robust weight is $2/3$ and the ceiling is $85/36$. The right panel compares that choice with equal averaging and with the optimum for each material pair. The [21 tests](contrast.csv) use $n=2,3,4,8,16,32,64$. At $n=64$ the mixed case gives condition numbers 4.49578, 2.35241 and 1.34500 for equal, robust and individually optimized weights. $t$ is the left weight, $\kappa$ the condition number and $n$ the number of intervals along the edge.
 
 The mixed pattern uses zero-based cell indices $i,j$ measured from the interface and the bottom edge. Let $k=0,1$ distinguish the two triangles in each cell. Set $b=2^{((5i+3j+7k)\bmod 9)-4}$. The ratio is $1/4$ when $(i+2j+5k)\bmod 7<2$ and $16$ otherwise. Refinement changes the material pattern. The plot compares separate problems. The uniform bound follows from pointwise material comparison for all $n$.
 
@@ -93,7 +93,7 @@ The mixed pattern uses zero-based cell indices $i,j$ measured from the interface
   </a>
 </p>
 
-**A single interface cell.** Each square has nine cells. On the right the diffusivity is one. On the left the middle cell adjacent to the interface has diffusivity $1/4$ in a background of $16$ in panel (a). Panel (b) interchanges these values. The white nodes allow independent jumps. The black squares share a common value on both sides.
+**Fig. 2. A single interface cell.** Each square has nine cells. On the right the diffusivity is one. On the left the middle cell adjacent to the interface has diffusivity $1/4$ in a background of $16$ in panel (a). Panel (b) interchanges these values. The white nodes allow independent jumps. The black squares share a common value on both sides. $x$ and $y$ denote the mesh coordinates.
 
 The two reflection modes are $e=(0,1,1,0)$ and $o=(0,1,-1,0)$. In these coordinates the restrictions of $A$, $B$ and the full parallel sum are diagonal. The [rational entries](parity.csv) come from integer leg incidence vectors and exact Schur elimination. For $j=e,o$ let $u_j=A[j]/J_j$ and $v_j=B[j]/J_j$. The crossing solves
 
@@ -113,7 +113,7 @@ The [symbolic calculation](scaling.py) checks that the signs of the two slopes d
   </a>
 </p>
 
-**Stationarity at a crossing.** The labels give the minimizing weights. Neither parity mode alone is stationary at the optimum. The dotted curve represents their stationary combination. The vertical scales differ between the two inclusions.
+**Fig. 3. Stationarity at a crossing.** The labels give the minimizing weights. Neither parity mode alone is stationary at the optimum. The dotted curve represents their stationary combination. The vertical scales differ between the two inclusions. The parameter $t$ weights the left trace.
 
 | Inclusion | Optimal weight | Minimum | At the robust weight | From restricted blocks |
 |---|---:|---:|---:|---:|
@@ -150,7 +150,7 @@ At $w=0$ the optimum is $2/3$ with condition number $10/9$. At $w=4$ it is $1/2$
   </a>
 </p>
 
-**A common weight for 81 conductances.** The right panel shows the ratio to the minimum at each conductance. For every $w$ in the continuous interval, the [sharp worst factor](DualPrimal.lean#L2562) of a common choice $s$ is
+**Fig. 4. A common weight for 81 conductances.** $w$ is the conductance of the variable link and $t$ the left weight. The right panel shows the ratio to the minimum at each conductance. For every $w$ in the continuous interval, the [sharp worst factor](DualPrimal.lean#L2562) of a common choice $s$ is
 
 ```math
 \begin{aligned}
@@ -184,7 +184,7 @@ Set $A_i=H_i\oplus L$ and $B_i=L\oplus H_{1-i}$ for $i=0,1$. Both primal variabl
   </a>
 </p>
 
-**Four visible diagonal blocks at $p=4$.** Blank cells are zero. Only the orange entries change. A scalar chosen from the four diagonal blocks must be the same in both panels. This [identity of observations](DualPrimal.lean#L2737) holds for every $p\ge1$.
+**Fig. 5. Four visible diagonal blocks at $p=4$.** Blank cells are zero. Only the orange entries change. A scalar chosen from the four diagonal blocks must be the same in both panels. This [identity of observations](DualPrimal.lean#L2737) holds for every $p\ge1$.
 
 ## The price of a common weight
 
@@ -215,7 +215,7 @@ The second network gives $\kappa_0(t)=\kappa_1(1-t)$. Both [informed optima](Dua
   </a>
 </p>
 
-**Identical observations and different optima.** Panel (a) divides each condition number by five at $p=4$. The marked minima occur at $0.2$ and $0.8$. The best common weight costs a factor of $1.5625$. Panel (b) superposes the exact factor and [nine independently assembled pairs](penalty.csv). At $p=64$ equal averaging gives $1072.75390625$ against $65$ with the coupling known.
+**Fig. 6. Identical observations and different optima.** Panel (a) divides each condition number by five at $p=4$. The marked minima occur at $0.2$ and $0.8$. The best common weight costs a factor of $1.5625$. Panel (b) superposes the exact factor and [nine independently assembled pairs](penalty.csv). At $p=64$ equal averaging gives $1072.75390625$ against $65$ with the coupling known. $p$ is the conductance contrast and $t$ the left weight.
 
 The [obstruction](DualPrimal.lean#L2934) quantifies over every deterministic rule from these four blocks to one real weight, including nonlinear rules. No finite relative factor works for all conductance ratios in this family. This statement concerns the spectral condition number. It makes no iteration-count claim and places no restriction on algorithms that read the coupling blocks, use matrix-valued weights or change the primal space. The network examples are algebraic. The separate inclusion tests use actual reflected finite element meshes.
 
@@ -273,7 +273,7 @@ Indeed, equal weights give the upper bound in every finite dimension with nonzer
   </a>
 </p>
 
-**Changing the hidden couplings.** Use $p=4$. Between the two endpoints, multiply the left cross term by $\theta$ and the right one by $1-\theta$, keeping the diagonal blocks fixed. These convex combinations remain positive definite. The correction is constant, $W_0=\mathrm{diag}(1/5,4/5)$, in the two jump coordinates. Panels (a) and (b) give the update and its alternatives. Panel (c) recomputes the best scalar at each of [81 shares](corrections.csv). Panel (d) divides every condition number by the deluxe value for the same pair. At either endpoint the best scalar attains the matrix value 5. At the midpoint the values are $425/256$ and $17/16$, respectively. Their ratio is $25/16$.
+**Fig. 7. Changing the hidden couplings.** Use $p=4$. Between the two endpoints, multiply the left cross term by $\theta$ and the right one by $1-\theta$, keeping the diagonal blocks fixed. These convex combinations remain positive definite. The correction is constant, $W_0=\mathrm{diag}(1/5,4/5)$, in the two jump coordinates. Panels (a) and (b) give the update and its alternatives. Panel (c) recomputes the best scalar at each of [81 shares](corrections.csv). Panel (d) divides every condition number by the deluxe value for the same pair. At either endpoint the best scalar attains the matrix value 5. At the midpoint the values are $425/256$ and $17/16$, respectively. Their ratio is $25/16$. $\theta$ is the left share of the coupling and $t$ the left weight. The cost ratio compares the two condition numbers.
 
 The [experiment](scaling.py) independently eliminates the common primal coordinate of each branch and tests the result against the assembled spectrum. A separate check uses 64 dense noncommuting SPD pairs in dimensions 3, 5, 8 and 13 and compares the face identity with 192 trial matrix corrections. These tests check the implementation. The proof ranges over real forms.
 
@@ -330,7 +330,7 @@ Read the tests in order. For $p=1$ the two separate minimizers coincide. The [cr
   </a>
 </p>
 
-**Weight and relative cost at $p=4$.** Each square represents one of [1,681 pairs](links.csv), spaced by 0.1 along either axis. The horizontal coordinate is $q$ and the vertical coordinate is $r$. The dashed line $q+r=4$ reproduces the preceding sweep. The circle marks $q=r=2$. In panel (a), interchanging the two strengths replaces the weight by its complement. In (b), the ratio is unchanged by that exchange. At the circle the [exact values](DualPrimal.lean#L3730) are $425/256$ for the scalar and $17/16$ for the matrix. The ratio is a quotient of condition numbers.
+**Fig. 8. Weight and relative cost at $p=4$.** Each square represents one of [1,681 pairs](links.csv), spaced by 0.1 along either axis. The horizontal coordinate is $q$ and the vertical coordinate is $r$. The dashed line $q+r=4$ reproduces the preceding sweep. The circle marks $q=r=2$. In panel (a), interchanging the two strengths replaces the weight by its complement. In (b), the ratio is unchanged by that exchange. At the circle the [exact values](DualPrimal.lean#L3730) are $425/256$ for the scalar and $17/16$ for the matrix. The ratio is a quotient of condition numbers. $q$ and $r$ give the strengths of the left and right links.
 
 **What remains constant.** For $q=r$ the [best informed scalar](DualPrimal.lean#L3721) is equal weighting, with ratio $K(p)$ to the matrix optimum. All other choices on that system are worse. For $q\ne r$, the optimum can move away from one half. Equal weighting itself still has the same ratio for *every* SPD completion of the crossed dual blocks, including completions that couple the two branches.
 
@@ -432,7 +432,7 @@ The [gap](DualPrimal.lean#L4005) is $7/68$. The smaller value allows the correct
   </a>
 </p>
 
-**The coordinate axes.** Panel (a) restricts the two weights to the line $s=t$. The larger curve gives the maximum quotient there. In (b) let $d=(\cos\theta,\sin\theta,0)$. Off the axes the optimized quotient is $21/(17-4\sin(2\theta))$. Its limit at each axis is $21/17$, marked by an open circle. The filled points are the actual values $28/17$. The plot uses degrees and repeats the horizontal direction at 180 degrees. The [table](gap.csv) samples the two panels separately at 181 weights and 181 angles. The [independent assembly](scaling.py) compares 1,681 fixed pairs on the unit square with their jump spectra. See the [operator approximation precedents](ScalingSources.md#more-than-one-test-direction) for the role of multiple directions.
+**Fig. 9. The coordinate axes.** Panel (a) restricts the two weights to the line $s=t$. The larger curve gives the maximum quotient there. In (b) let $d=(\cos\theta,\sin\theta,0)$. Off the axes the optimized quotient is $21/(17-4\sin(2\theta))$. Its limit at each axis is $21/17$, marked by an open circle. The filled points are the actual values $28/17$. The plot uses degrees and repeats the horizontal direction at 180 degrees. The [table](gap.csv) samples the two panels separately at 181 weights and 181 angles. The [independent assembly](scaling.py) compares 1,681 fixed pairs on the unit square with their jump spectra. See the [operator approximation precedents](ScalingSources.md#more-than-one-test-direction) for the role of multiple directions. $\theta$ measures the jump angle in degrees.
 
 For the same trace matrices with both entries restricted to a closed interval, the [bounded-weight calculation](Bounded.md) determines exactly when these two values separate. Plates 10–13 compare the optimizer, fitting cost and near-axis profile. Plates 14–19 vary the [primal stiffness](Phases.md), compare single jumps with mixtures and measure growth away from the optimal fixed pair. Plate 20 resolves the [sharp curvature at positive tilt](Phases.md#sharp-curvature-at-the-reference-stiffness). Plate 21 compares [real matrix tests](BlockTests.md) as the number of inputs varies. Plates 22–25 compare [probe designs](ProbeDesign.md), plates 26–27 resolve [changes in the active constraints](Corners.md), and plate 28 tests a [linear interface update](LinearStep.md). Plates 29–31 address [positive semidefinite reactions](LinearStep.md#positive-semidefinite-reactions), the trace score at the minimum gain and [nested solves](NestedErrors.md).
 

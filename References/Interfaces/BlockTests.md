@@ -119,7 +119,7 @@ Taking $R=I_n$ gives equality, so [the fitted value](DualPrimal.lean#L9505) is $
   </a>
 </p>
 
-**Direction and number of tests.** Panel (a) plots $s=\cos(2\theta)$ and $t=\sin(2\theta)$ against $\theta/\pi$ for a unit direction $(\cos\theta,\sin\theta)$. Panel (b) gives $G_{n,r}$ for $1\le r\le n\le8$. The columns $e_j/\sqrt r$ attain each displayed value. The outlined row shows [the three-dimensional case](DualPrimal.lean#L9524). The [data](blocktest.csv) contain 401 angular samples and 36 coordinate tests. The two loss columns compare $X=0$ with a matrix fitted to the entire test.
+**Fig. 1. Direction and number of tests.** Panel (a) plots $s=\cos(2\theta)$ and $t=\sin(2\theta)$ against $\theta/\pi$ for a unit direction $(\cos\theta,\sin\theta)$. Panel (b) gives $G_{n,r}$ for $1\le r\le n\le8$. The columns $e_j/\sqrt r$ attain each displayed value. The outlined row shows [the three-dimensional case](DualPrimal.lean#L9524). The [data](blocktest.csv) contain 401 angular samples and 36 coordinate tests. The two loss columns compare $X=0$ with a matrix fitted to the entire test. The direction angle $\theta$ is in units of $\pi$. The frame has $r$ test vectors in dimension $n$.
 
 ## The doubled problem in dimension three
 

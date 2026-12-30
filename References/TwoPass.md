@@ -76,10 +76,10 @@ The [twelve-interval example](Figures/README.md#from-the-exchanged-traces-to-the
   <a href="Figures/retained.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../docs/figures/retained-mobile.svg">
-      <img src="Figures/retained.svg" alt="The interface factor describes the field after one reconstruction.">
+      <img src="Figures/retained.svg" width="1080" alt="The interface factor describes the field after one reconstruction.">
     </picture>
   </a>
-</p>
+</p><p><strong>Fig. 1.</strong> After two updates the error is 0.1 at sites 2 and 8 and 0.25 at site 5. The plot multiplies the later profile in each pair by ten.</p>
 
 ## Where to join the reconstructed fields
 

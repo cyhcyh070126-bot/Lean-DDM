@@ -13,9 +13,9 @@ A solver designer can ask which Robin parameter works under a specified error bu
 
 ## From a local equation to a full sweep
 
-![Selected dependencies for exact Schwarz convergence and failure at the endpoint of the tolerable residual range.](Figures/weighted_proof.svg)
+<p align="center"><a href="Figures/weighted_proof.svg"><picture><source media="(max-width: 680px)" srcset="../docs/figures/weighted-proof-mobile.svg"><img src="Figures/weighted_proof.svg" width="1080" alt="Selected dependencies for exact Schwarz convergence and failure at the endpoint of the tolerable residual range."></picture></a></p>
 
-The blue arrows follow the linear systems, the green arrows follow the two updates and the orange arrows lead to a stationary error. Each of the 21 arrows points from a theorem to a proof that uses it directly. The diagram selects 19 of the 25 [weighted Schwarz](WeightedSchwarz.md) theorems. The [index](ProofIndex.md#weightedrows) includes the other proofs and omitted references.
+**Fig. 1.** The blue arrows follow the linear systems, the green arrows follow the two updates and the orange arrows lead to a stationary error. Each of the 21 arrows points from a theorem to a proof that uses it directly. The diagram selects 19 of the 25 [weighted Schwarz](WeightedSchwarz.md) theorems. The [index](ProofIndex.md#weightedrows) includes the other proofs and omitted references.
 
 ## What the proof terms use
 

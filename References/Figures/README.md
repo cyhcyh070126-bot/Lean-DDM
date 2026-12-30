@@ -10,12 +10,12 @@ The panels use prescribed mathematical examples. They contain no fitted network,
   <a href="increments.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/increments-mobile.svg">
-      <img src="increments.svg" alt="The trace error stays at one as field increments shrink. The residual coefficient approaches a ceiling as the curvature penalty grows.">
+      <img src="increments.svg" width="1080" alt="The trace error stays at one as field increments shrink. The residual coefficient approaches a ceiling as the curvature penalty grows.">
     </picture>
   </a>
 </p>
 
-**(a)** The horizontal axis gives the reciprocal element length $1/h$. The interface moves from 2 to 1 with target zero. On each side the increment decays linearly to zero over a length $h$. The sum of the two volume norms is $2\sqrt{h/3}$, while the new trace error is one. [Trace data](trace.csv) · [Mass polynomial and proof](../FieldStop.md)
+**Fig. 1.** **(a)** The horizontal axis gives the reciprocal element length $1/h$. The interface moves from 2 to 1 with target zero. On each side the increment decays linearly to zero over a length $h$. The sum of the two volume norms is $2\sqrt{h/3}$, while the new trace error is one. [Trace data](trace.csv) · [Mass polynomial and proof](../FieldStop.md)
 
 **(b)** The horizontal axis gives the curvature penalty $k$. The seven free displacements of the fixed-end chain give a stiffness matrix $K_k=2A^\top A+kvv^\top$ with the incidence matrix $A$ and $v=(0,1,0,-2,0,1,0)^\top$. The lowest eigenvalue is the largest $s$ for which $s u^\top K_k u\le\lVert K_k u\rVert^2$ for all displacements. At $k=1$ it rounds to 0.3337. It remains strictly below $4-\sqrt{40/3}$ for any finite nonnegative $k$. The difference becomes smaller than a line width. [Eigenvalues](penalty.csv) · [Proof and normalization](../SchurAudit.md)
 
@@ -25,12 +25,12 @@ The panels use prescribed mathematical examples. They contain no fitted network,
   <a href="transmission.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/transmission-mobile.svg">
-      <img src="transmission.svg" alt="With exact reflections the two curves meet at the minimum at four. With a defect budget on the first mode the minimum moves to two, and four can amplify an error.">
+      <img src="transmission.svg" width="1080" alt="With exact reflections the two curves meet at the minimum at four. With a defect budget on the first mode the minimum moves to two, and four can amplify an error.">
     </picture>
   </a>
 </p>
 
-The blue and orange curves give the individual worst return factors. The **larger** ordinate is the guarantee at a given $p$. The green marker minimizes that larger value.
+**Fig. 2.** The blue and orange curves give the individual worst return factors. The **larger** ordinate is the guarantee at a given $p$. The green marker minimizes that larger value.
 
 ```math
 Q_i(p)=\left(\left|\frac{p-t_i}{p+t_i}\right|+\varepsilon_i\right)^2,\qquad (t_1,t_2)=(1,16).
@@ -44,12 +44,12 @@ Q_i(p)=\left(\left|\frac{p-t_i}{p+t_i}\right|+\varepsilon_i\right)^2,\qquad (t_1
   <a href="sampling.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/sampling-mobile.svg">
-      <img src="sampling.svg" alt="Power estimates approach 0.6 despite transient growth. Two coordinate probes can report less than one for a rank-one operator whose true norm is 1.2.">
+      <img src="sampling.svg" width="1080" alt="Power estimates approach 0.6 despite transient growth. Two coordinate probes can report less than one for a rank-one operator whose true norm is 1.2.">
     </picture>
   </a>
 </p>
 
-**(a)** For the fixed upper triangular matrix below, the first power root exceeds one. Both sequences tend to 0.6. We use the exact matrix norms numerically, before any random sampling.
+**Fig. 3.** **(a)** For the fixed upper triangular matrix below, the first power root exceeds one. Both sequences tend to 0.6. We use the exact matrix norms numerically, before any random sampling. $K$ is the largest power tested and $\theta$ is the projection angle in degrees.
 
 ```math
 T=0.6\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
@@ -67,12 +67,12 @@ The series labeled *Weighted mean* uses weights proportional to $\exp(a_k)$ for 
   <a href="parallel.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/parallel-mobile.svg">
-      <img src="parallel.svg" alt="Starting from a symmetric mode, each parallel update halves the error twice. Counting a pair as a single update would predict four halvings.">
+      <img src="parallel.svg" width="1080" alt="Starting from a symmetric mode, each parallel update halves the error twice. Counting a pair as a single update would predict four halvings.">
     </picture>
   </a>
 </p>
 
-**(a)** The endpoints at sites 0 and 5 are fixed. The four interior unknowns solve a unit tridiagonal Poisson stencil with diagonal 2 and adjacent entries $-1$. Two three-site solves use the same old residual. They retain sites 1–2 and 3–4 respectively. The initial error is the eigenvector $(1,2,2,1)$ divided by two. After each update the peak is a quarter of its previous value. Lines connect the nodes for readability. [Site errors](sites.csv)
+**Fig. 4.** **(a)** The endpoints at sites 0 and 5 are fixed. The four interior unknowns solve a unit tridiagonal Poisson stencil with diagonal 2 and adjacent entries $-1$. Two three-site solves use the same old residual. They retain sites 1–2 and 3–4 respectively. The initial error is the eigenvector $(1,2,2,1)$ divided by two. After each update the peak is a quarter of its previous value. Lines connect the nodes for readability. The indices $i$ and $k$ count grid sites and parallel updates, respectively. [Site errors](sites.csv)
 
 **(b)** The blue points plot the base-two logarithm of the ratio of initial to current peak. Five parallel steps reduce the error by a factor of 1,024. Applying the two-step rate five times would predict a factor of 1,048,576. The orange line displays this counting error. [Halvings](halvings.csv) · [Spectral argument](../TwoPass.md)
 
@@ -82,12 +82,12 @@ The series labeled *Weighted mean* uses weights proportional to $\exp(a_k)$ for 
   <a href="weighted.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/weighted-mobile.svg">
-      <img src="weighted.svg" alt="Both computed norms reach one at a residual allowance of 0.4. The row estimates bound the computed curves below that endpoint.">
+      <img src="weighted.svg" width="1080" alt="Both computed norms reach one at a residual allowance of 0.4. The row estimates bound the computed curves below that endpoint.">
     </picture>
   </a>
 </p>
 
-This numerical example uses **three sites**, to allow two distinct proper overlapping patches. The separate two-site Lean witness establishes the limiting case analytically. In this example the diagonal of $A$ is one, all other entries are $-0.3$, the weights are one and the ratio $\mu$ is 0.6. The two row selectors pick sites 1–2 and 2–3. The patch update with selector $J$ is
+**Fig. 5.** This numerical example uses **three sites**, to allow two distinct proper overlapping patches. The separate two-site Lean witness establishes the limiting case analytically. In this example the diagonal of $A$ is one, all other entries are $-0.3$, the weights are one and the ratio $\mu$ is 0.6. The two row selectors pick sites 1–2 and 2–3. The patch update with selector $J$ is
 
 ```math
 L_J(\epsilon)=I-J^\top(JAJ^\top)^{-1}J(A-\epsilon I).
@@ -103,12 +103,12 @@ The updated rows satisfy $(Ay)_i=\epsilon x_i$ for $y=L_J x$. Each computed fact
   <a href="newton.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/newton-mobile.svg">
-      <img src="newton.svg" alt="Two linear residuals cross at zero state and have different roots. Oppositely signed linear residuals separate the next states even with equal derivatives.">
+      <img src="newton.svg" width="1080" alt="Two linear residuals cross at zero state and have different roots. Oppositely signed linear residuals separate the next states even with equal derivatives.">
     </picture>
   </a>
 </p>
 
-**(a)** At the starting state zero, $F(x)=1+x$ and $G(x)=1+2x$ both have value one. Their exact corrections are 1 and 1/2. The intersection of the residual curves marks the starting value. The two roots mark the new states. [Residuals](slopes.csv)
+**Fig. 6.** **(a)** At the starting state zero, $F(x)=1+x$ and $G(x)=1+2x$ both have value one. Their exact corrections are 1 and 1/2. The intersection of the residual curves marks the starting value. The two roots mark the new states. $x$ denotes the current state and $\eta$ the relative tolerance of the linear solve. [Residuals](slopes.csv)
 
 **(b)** Start both solves at zero with $F(x)=1+x$ and $G(x)=1+bx$. Use corrections $s=1+\eta$ and $t=(1-\eta)/b$. The signed solve residuals are $+\eta$ and $-\eta$. The gap is $2\eta$ when $b=1$ and $(1+3\eta)/2$ when $b=2$. The teal control uses $b=1$ with identical signed solve residuals, so the gap is zero. The sharp factor of two pertains to the blue case. [Update gaps](gaps.csv) · [Restriction and the derivative discrepancy](../RestrictedNewton.md)
 
@@ -118,12 +118,12 @@ The updated rows satisfy $(Ay)_i=\epsilon x_i$ for $y=L_J x$. Each computed fact
   <a href="unpaired.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/unpaired-mobile.svg">
-      <img src="unpaired.svg" alt="The best common impedance for the two aligned modes is four. Substituting the pair one and sixteen moves the optimum to 8.5 and gives a factor of 2.4 at four.">
+      <img src="unpaired.svg" width="1080" alt="The best common impedance for the two aligned modes is four. Substituting the pair one and sixteen moves the optimum to 8.5 and gives a factor of 2.4 at four.">
     </picture>
   </a>
 </p>
 
-The pair $(f,g)$ denotes the two eigenvalues **on the same mode**. Each curve shows $`|p-g|/(p+f)`$ for one unrelaxed Robin–Neumann update. The upper of the two curves gives the worst rate. The vertical scales differ so that the increase above one remains visible.
+**Fig. 7.** The pair $(f,g)$ denotes the two eigenvalues **on the same mode**. Each curve shows $`|p-g|/(p+f)`$ for one unrelaxed Robin–Neumann update. The upper of the two curves gives the worst rate. The vertical scales differ so that the increase above one remains visible.
 
 **(a)** Modes $(1,1)$ and $(16,16)$ balance at $p=4$ with rate $3/5$. Squaring this gives the two-reflection value in the earlier panel. **(b)** With modes $(1,1)$ and $(1,16)$, the best common parameter is $17/2$ and the worst factor there is $15/19$. At $p=4$ the second factor reaches $12/5$. The plotted interval is $3\le p\le16$. The minimax proof covers all positive parameters. [Parameter sweep](pairing.csv) · [Unpaired range proof](../UnpairedRobin.md)
 
@@ -133,12 +133,12 @@ The pair $(f,g)$ denotes the two eigenvalues **on the same mode**. Each curve sh
   <a href="retained.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/retained-mobile.svg">
-      <img src="retained.svg" alt="The first pair of updates agrees with the trace factor only at selected sites. After one reconstruction the scaled and unscaled profiles coincide.">
+      <img src="retained.svg" width="1080" alt="The first pair of updates agrees with the trace factor only at selected sites. After one reconstruction the scaled and unscaled profiles coincide.">
     </picture>
   </a>
 </p>
 
-Take the unit-spaced grid from 0 to 12 with zero endpoint error. The left patch ends at 8, the right starts at 2, and the left patch keeps sites through 5. Start with error one on all interior sites. The [transfer calculation](../TwoPass.md#a-check-using-the-discrete-residual) gives
+**Fig. 8.** Take the unit-spaced grid from 0 to 12 with zero endpoint error. The left patch ends at 8, the right starts at 2, and the left patch keeps sites through 5. Start with error one on all interior sites. The [transfer calculation](../TwoPass.md#a-check-using-the-discrete-residual) gives
 
 ```math
 \alpha=\frac{12-8}{12-2}=\frac25,\qquad
@@ -156,12 +156,12 @@ The vertical guides mark the exchanged sites. **(a)** compares the initial error
   <a href="cuts.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/cuts-mobile.svg">
-      <img src="cuts.svg" alt="Left peaks rise and right peaks fall. Rings mark cuts 3 and 4 in the first example and 1 and 2 in the second.">
+      <img src="cuts.svg" width="1080" alt="Left peaks rise and right peaks fall. Rings mark cuts 3 and 4 in the first example and 1 and 2 in the second.">
     </picture>
   </a>
 </p>
 
-The grid has 12 intervals in each panel. The horizontal coordinate is the last site retained from the left solve. For each integer cut, take the **higher** of the two colored markers. The vertical dashed line marks the crossing $x$. The rings mark the minimum over integer cuts, and the horizontal dotted line gives the trace factor. Lines between integer sites guide the eye.
+**Fig. 9.** The grid has 12 intervals in each panel. The horizontal coordinate is the last site retained from the left solve. For each integer cut, take the **higher** of the two colored markers. The vertical dashed line marks the crossing $x$. The rings mark the minimum over integer cuts, and the horizontal dotted line gives the trace factor. Lines between integer sites guide the eye.
 
 **(a)** With exchange sites 2 and 8, cuts 3 and 4 give a peak gain of $1/5$. The previous figure used cut 5 and reached $1/4$. All three cuts have trace factor $1/10$.
 

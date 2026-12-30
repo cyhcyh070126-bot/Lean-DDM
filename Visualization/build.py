@@ -344,6 +344,7 @@ if __name__=='__main__':
     print(manifest['spine'])
     (HERE/'manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode())
     html=(HERE/'viewer.html.in').read_text(encoding='utf8').replace('/*ENGINE*/',(HERE/'tree.js').read_text(encoding='utf8'))
+    html=html.replace('/*EQUATIONS*/',(HERE/'scene_math.json').read_text(encoding='utf8'))
     html=html.replace('/*VOLUME*/',(HERE/'volume.js').read_text(encoding='utf8'))
     html=html.replace('/*DATA*/',json.dumps(obj,separators=(',',':'),ensure_ascii=False).replace('</','<\\/'))
     (HERE/'explorer.html').write_bytes(html.encode('utf8'))

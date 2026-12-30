@@ -38,7 +38,7 @@ python Experiments/Figures/fields.py
 * `python Experiments/Figures/render.py` regenerates the CSV and the five pairs of PNG and SVG files.
 * `python Experiments/Figures/render.py --check` additionally requires byte-identical PNG and SVG output. The reference environment uses Windows, Python 3.13.9 and the [pinned packages](requirements.txt). Fonts, rendering libraries and linear algebra backends can change the output bytes across platforms. CI uses the portable numerical tests.
 
-The [shared style](../../Visualization/typography.py) scales text to the width of each figure. At a common width of 12 inches the lowercase panel letters are 17 pt bold, titles 17 pt regular, axis labels 16 pt and ticks and legend entries 14.5 pt. The minimum axis width is 1.2 pt. Major tick marks are 1.1 pt wide. Exports require Times New Roman. A small number of mathematical symbols use STIX. In-memory tests can use Liberation Serif or STIX General on systems without Times New Roman. The PNG files use 600 dpi on white. The SVGs preserve glyph outlines.
+The [page layout](../../Visualization/study_plates.py) places the panel letter at the left and centers each title above its plotting area. Bold labels distinguish the axes from the regular scale values. Exports require Times New Roman. A small number of mathematical symbols use STIX. In-memory tests can use Liberation Serif or STIX General on systems without Times New Roman. The PNG files use 600 dpi on white. The SVGs preserve glyph outlines.
 
 The [Lean-PF plotting conventions](https://github.com/dazhizhao/Lean-PF/blob/main/experiments/release_atlas/plots.py) informed the typography. We reserve separate columns for quantitative scales. Figure 1 uses one color scale for both local errors. The two lower panels of Figures 1 and 4 share one centered key per figure. The code checks matching colors and symbols and a clear gap to the axis labels. The reference field uses the original 2:1 geometry and all 256 triangular cells.
 
@@ -113,7 +113,7 @@ The renderer reuses the [experiment code](../trace_operator.py) to assemble the 
 
 ## 6. First step of restricted Schwarz GMRES
 
-[![Ratio of the full first step to the interface step under two overlap schedules](transfer.svg)](transfer.png)
+<p align="center"><a href="transfer.png"><picture><source media="(max-width: 680px)" srcset="transfer-mobile.svg"><img src="transfer.svg" width="1080" alt="Ratio of the full first step to the interface step under two overlap schedules"></picture></a></p><p><strong>Fig. 1.</strong> The horizontal axis counts interior nodes. The vertical axis gives the full step divided by the restricted step over 155 geometries.</p>
 
 [Derivation](../../Supplements/Atlas/Transfer.md#3-an-arbitrary-overlap-on-a-one-dimensional-grid) · [Vector figure](transfer.svg) · [600 dpi](transfer.png) · [Renderer](transfer.py) · [Exact arithmetic](../../Supplements/Atlas/overlap.py)
 
@@ -125,7 +125,7 @@ Run `python Experiments/Figures/transfer.py --write` to regenerate this pair of 
 
 ## 7. Reconstructing the global field
 
-[![Global nodal solution and two local reconstructions for the ramp load](fields.svg)](fields.png)
+<p align="center"><a href="fields.png"><picture><source media="(max-width: 680px)" srcset="fields-mobile.svg"><img src="fields.svg" width="1080" alt="Global nodal solution and two local reconstructions for the ramp load"></picture></a></p><p><strong>Fig. 2.</strong> Compare the local reconstruction with its perturbation within each panel. At the interface both give the same value.</p>
 
 [Derivation](../../Supplements/Atlas/Reconstruction.md) · [SVG](fields.svg) · [600 dpi PNG](fields.png) · [Renderer](fields.py) · [Comparison](../../Supplements/Atlas/reconstruction.py)
 

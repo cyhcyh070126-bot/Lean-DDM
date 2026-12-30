@@ -173,7 +173,7 @@ The [third loss](DualPrimal.lean#L14583) always gives the worst score $9/(1/a+1/
   </a>
 </p>
 
-**Three changes of active constraints.** In order, the second scale reaches its floor, the second loss ceases to be worst, and the third scale reaches its floor. The vertical lines mark $d=72/1751$, $180/4223$ and $36/829$. The [data](switches.csv) give all three scores at 193 designs over $1/25\le d\le36/781$.
+**Fig. 1. Three changes of active constraints.** In order, the second scale reaches its floor, the second loss ceases to be worst, and the third scale reaches its floor. The vertical lines mark $d=72/1751$, $180/4223$ and $36/829$. The [data](switches.csv) give all three scores at 193 designs over $1/25\le d\le36/781$.
 
 ## Five corners in six dimensions
 
@@ -210,7 +210,7 @@ On the first branch $L=CH$ including $d=0$. At a corner adjacent branches give i
   </a>
 </p>
 
-**Relative loss and its one-sided slopes.** Let $\xi=43725(d-8/1325)$ and $R=100(1-F(d)/F(8/1325))$. The first corner lies at $\xi=0$ and the ceiling at $\xi=1$. Panel (b) plots the derivative of $R$ with respect to $\xi$ on a square-root scale. Labeled values give the actual derivative. The relative loss reaches approximately 0.25004% at the ceiling.
+**Fig. 2. Relative loss and its one-sided slopes.** Let $\xi=43725(d-8/1325)$ and $R=100(1-F(d)/F(8/1325))$. The first corner lies at $\xi=0$ and the ceiling at $\xi=1$. Panel (b) plots the derivative of $R$ with respect to $\xi$ on a square-root scale. Labeled values give the actual derivative. The relative loss reaches approximately 0.25004% at the ceiling. The right panel plots the slope of the relative loss.
 
 | Exact floor | Normalized floor | Left slope | Right slope |
 |---|---:|---:|---:|

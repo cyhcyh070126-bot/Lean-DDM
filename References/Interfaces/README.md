@@ -118,12 +118,12 @@ Then $LT=1$, $MS=I_2$, and $TL+SM=I_3$. The constraints are independent. The pri
   <a href="spectra.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/spectra-mobile.svg">
-      <img src="spectra.svg" alt="Eigenvalues as the stiffness ratio varies and as the dual lift departs from complementarity">
+      <img src="spectra.svg" width="1080" alt="Eigenvalues as the stiffness ratio varies and as the dual lift departs from complementarity">
     </picture>
   </a>
 </p>
 
-The two local matrices act on two private copies of trace unknowns and one shared primal unknown. They are fixed test matrices, independent of the grid experiment below. Assemble the first block on coordinates $(1,2,5)$ and the second on $(3,4,5)$.
+**Fig. 1.** The two local matrices act on two private copies of trace unknowns and one shared primal unknown. They are fixed test matrices, independent of the grid experiment below. Assemble the first block on coordinates $(1,2,5)$ and the second on $(3,4,5)$. The parameter $t$ weights the dual lift.
 
 ```math
 \begin{aligned}
@@ -142,12 +142,12 @@ In (a), at each integer stiffness ratio from 1 through 32 the primal characteris
   <a href="grounding.svg">
     <picture>
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../../docs/figures/grounding-mobile.svg">
-      <img src="grounding.svg" alt="Graph distance to pinned vertices on a grounded patch and with a disconnected twelve-site block">
+      <img src="grounding.svg" width="1080" alt="Graph distance to pinned vertices on a grounded patch and with a disconnected twelve-site block">
     </picture>
   </a>
 </p>
 
-In the [linear comparison criterion](../Columns/ColumnCut.lean#L1325), a positive off-diagonal weight defines a directed edge. A positive diagonal leak identifies a pin. Both original patches contain 108 active sites. In (a), the marked path from column 6, row 5 reaches a pin in four steps. The counts at distances zero through four are 38, 30, 22, 14 and 4. In (b), remove the edges across the perimeter of columns 5–8 and rows 4–6 in both directions without adding leakage. The indicator of the 12 isolated sites has zero residual. The [stencil test](check.py) checks the null vector using exact arithmetic. See the [full reachability argument](../../docs/Coverage.md#grounding-a-discrete-patch).
+**Fig. 2.** In the [linear comparison criterion](../Columns/ColumnCut.lean#L1325), a positive off-diagonal weight defines a directed edge. A positive diagonal leak identifies a pin. Both original patches contain 108 active sites. In (a), the marked path from column 6, row 5 reaches a pin in four steps. The counts at distances zero through four are 38, 30, 22, 14 and 4. In (b), remove the edges across the perimeter of columns 5–8 and rows 4–6 in both directions without adding leakage. The indicator of the 12 isolated sites has zero residual. The [stencil test](check.py) checks the null vector using exact arithmetic. See the [full reachability argument](../../docs/Coverage.md#grounding-a-discrete-patch). $i$ and $j$ index columns and rows of the grid.
 
 ## Source comparison
 

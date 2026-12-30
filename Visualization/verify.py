@@ -16,6 +16,9 @@ def verify():
     payload = json.dumps(graph, separators=(',', ':'), ensure_ascii=False).replace('</','<\\/')
     template = (HERE/'viewer.html.in').read_text(encoding='utf8')
     engine = (HERE/'tree.js').read_text(encoding='utf8')
+    from scene_math import validate
+    validate()
+    template = template.replace('/*EQUATIONS*/', (HERE/'scene_math.json').read_text(encoding='utf8'))
     template = template.replace('/*VOLUME*/', (HERE/'volume.js').read_text(encoding='utf8'))
     assert template.replace('/*ENGINE*/', engine).replace('/*DATA*/', payload) == html
     assert (HERE/'proof-graph.html').read_text(encoding='utf8') == bundle(graph)
@@ -28,7 +31,8 @@ def verify():
                                   ('orbit-mobile.webp', (800,1120), 250, 10000),
                                   ('schwarz.gif', (980,855), 192, 24000),
                                   ('proof.gif', (832,468), 192, 24000),
-                                  ('sweeps.gif', (1536,1080), 25, 14310)]:
+                                  ('sweeps.gif', (1728,1532), 25, 14310),
+                                  ('sweeps-mobile.gif', (864,2156), 25, 14310)]:
         with Image.open(HERE/'media'/name) as gif:
             assert gif.size == size and gif.n_frames == count and gif.info['loop'] == 0
             total = 0
@@ -62,6 +66,13 @@ def verify():
                 total += frame.info['duration']
             if name.startswith(('orbit', 'proof-graph')):
                 assert len(distinct) == count
+            if name.startswith("sweeps"):
+                from PIL import ImageChops, ImageStat
+                with Image.open(HERE/'media'/name.replace(".gif","-still.webp")) as still:
+                    assert still.size == size and still.n_frames == 1
+                    gif.seek(24)
+                    diff = ImageChops.difference(gif.convert("RGB"), still.convert("RGB"))
+                    assert max(ImageStat.Stat(diff).mean) < 3.0
             assert abs(total-ms) <= 20
             print(name, size, count, 'frames', total, 'ms')
     for name, size, count in [('proof-graph.mp4','2160x1728',1200), ('orbit.mp4','2560x1280',1080), ('dendrite-3d.mp4','1440x1800',2160), ('fibers-3d.mp4','2560x1440',2160),
@@ -80,7 +91,7 @@ def verify():
         assert abs(int(progress['out_time_us'])-count*1000000/fps) < 1000000/fps
         print(name, size, count, 'frames decoded')
     checks = (HERE/'SHA256SUMS').read_text().splitlines()
-    assert len(checks) == len({r.split()[1] for r in checks}) == 22
+    assert len(checks) == len({r.split()[1] for r in checks}) == 26
     for row in checks:
         digest, name = row.split()
         assert sha(HERE/name) == digest, name

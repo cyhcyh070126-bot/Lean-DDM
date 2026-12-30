@@ -39,13 +39,14 @@ def series(path):
         gid = group.get('id','')
         if gid.startswith(('panel-', 'heading-')):
             assert group[0].tag is ET.Comment
-            assert 'scale(0.17 -0.17)' in group[-1].get('transform')
+            assert 'scale(0.248 -0.248)' in group[-1].get('transform')
             items.append((gid,group[0].text.strip()))
         if gid.startswith(('panel-', 'heading-', 'text_')):
             assert group[-1].get('style','') in ('','fill: #000000')
             used = group[-1].findall('.//{*}use')
             assert used and all(g.get('{http://www.w3.org/1999/xlink}href').startswith(
-                ('#TimesNewRomanPS-BoldMT-', '#TimesNewRomanPSMT-')) for g in used), (path,gid)
+                ('#TimesNewRomanPS-BoldMT-', '#TimesNewRomanPSMT-', '#STIXGeneral-BoldItalic-',
+                 '#STIXGeneral-Bold-', '#STIXGeneral-Regular-28', '#STIXGeneral-Regular-29')) for g in used), (path,gid)
         if gid.startswith(('xtick_','ytick_')):
             for g in group.findall('.//{*}use'):
                 if 'stroke:' in g.get('style',''):
@@ -75,9 +76,10 @@ def vector(paths):
                      for line in block['lines'] for s in line['spans']]
             for s in spans:
                 assert s['color']==0
-                assert (s['font'],s['size']) in {
-                    ('TimesNewRomanPSMT',14.5), ('TimesNewRomanPS-BoldMT',16.),
-                    ('TimesNewRomanPS-BoldMT',17.)}
+                assert (s['font'],round(s['size'],2)) in {
+                    ('TimesNewRomanPSMT',18.2), ('TimesNewRomanPSMT',17.7),
+                    ('TimesNewRomanPS-BoldMT',24.8), ('STIXGeneral-BoldItalic',24.8),
+                    ('STIXGeneral-Regular',24.8), ('STIXGeneral-Bold',17.36)}, (path,s)
                 assert page.rect.contains(pymupdf.Rect(s['bbox'])), (path,s['text'])
             text=page.get_text()
             for _,t in series(path)[0]:

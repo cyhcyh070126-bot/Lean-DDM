@@ -32,16 +32,14 @@ def data(kind):
 
 def paper(small, height):
     configure(export=True)
-    # The printed plate is 180 mm wide. Match the axis and heading sizes of
-    # the other plates when the site displays them on an 864 pt frame.
-    ratio = 180 / 25.4 * 72 / 864
-    ticks = 10.6 if small else 14.5 * ratio
+    # Source and book use the same print sizes, including the narrow edition.
+    ticks = 10.75
     mpl.rcParams.update({
         "svg.hashsalt": "eight-triangle-strips", "axes.linewidth": .65,
         "xtick.major.width": .65, "ytick.major.width": .65,
         "xtick.major.size": 2.8, "ytick.major.size": 2.8,
         "xtick.labelsize": ticks, "ytick.labelsize": ticks,
-        "axes.labelsize": 11.45 if small else 16 * ratio, "axes.labelpad": 2.6,
+        "axes.labelsize": 14.7, "axes.labelweight": "bold", "axes.labelpad": 3.4,
         "mathtext.fontset": "stix", "axes.unicode_minus": True,
         "legend.fontsize": ticks})
     return plt.figure(figsize=((90 if small else 180)/25.4, height/25.4), facecolor="white")
@@ -51,10 +49,10 @@ def panel(fig, small, pos, letter, name):
     left, y, w, h = pos
     ax = fig.add_axes([left, 1-(y+h)/size(fig), w, h/size(fig)])
     title = 1-(y-4.4)/size(fig)
-    for x, label, align in ((left-(.142 if small else .068), "("+letter+")", "left"),
+    for x, label, align in (((.019 if small else .01+(.5 if left>.5 else 0)), "("+letter+")", "left"),
                             (left+w/2, name, "center")):
         fig.text(x, title, label, ha=align, va="baseline", color="#000000",
-                 size=12.2 if small else 17 * fig.get_figwidth() * 72 / 864, weight="bold")
+                 size=14.7, weight="bold")
     return ax
 
 
@@ -73,9 +71,9 @@ def scale(fig, y, x, w, norm, cmap, name, ticks):
 
 
 def fields(small):
-    fig = paper(small, 235 if small else 117)
-    positions = ([(.172, top, .776, 17.46) for top in (12, 70, 135, 177)]
-                 if small else [(left, top, .39, 17.55) for top in (11, 67) for left in (.09, .577)])
+    fig = paper(small, 257 if small else 137)
+    positions = ([(.172, top, .776, 17.46) for top in (13, 75, 143, 192)]
+                 if small else [(left, top, .39, 17.55) for top in (13, 81) for left in (.09, .577)])
     mesh = Triangulation(*np.array(test.POINTS, dtype=float).T, triangles=test.CELLS)
     ref = [r["displacement"] for r in data("field")]
     it, = (r for r in data("trace") if r["omega"] == test.STEPS[0] and r["step"] == 4)
@@ -93,7 +91,7 @@ def fields(small):
                 color = "#84bec0" if mu == 5 else "#f8dfb2"
                 ax.add_patch(Rectangle((k, 0), 1, 1, color=color, lw=0))
                 ax.text(k+.5, .5, str(mu), ha="center", va="center",
-                        size=11.6 if small else 10, zorder=5, bbox=dict(fc=color, ec="none", pad=.8))
+                        size=11, zorder=5, bbox=dict(fc=color, ec="none", pad=.8))
         else:
             values = [None, difference, ref, candidate][i]
             cap = .032 if i == 1 else .64
@@ -104,7 +102,7 @@ def fields(small):
         ax.triplot(mesh, color="#121e29", lw=.5, alpha=.72 if i == 0 else .48)
         ax.axvline(2, color="white", lw=1.9)
         ax.axvline(2, color="#151127", lw=1, ls=(0, (3, 2)))
-        ax.set(xlabel="Length", ylabel="Height", xlim=(0, 4), ylim=(0, 1),
+        ax.set(xlabel=r"$\mathbfit{x}$", ylabel=r"$\mathbfit{y}$", xlim=(0, 4), ylim=(0, 1),
                xticks=range(5), yticks=[0, .5, 1])
         ax.tick_params(pad=1.9)
     for t in (0, 4):
@@ -113,17 +111,17 @@ def fields(small):
                Line2D([], [], color="#151127", lw=1.2, ls=(0,(3, 2)), label="Loaded interface")]
     axes[0].legend(handles=handles, loc="upper center", ncol=2, handlelength=1.25, handletextpad=.42,
                    columnspacing=1.08, frameon=False, borderaxespad=0, borderpad=0,
-                   bbox_to_anchor=(.48, -.83 if small else -.81))
-    scale(fig, 109 if small else 48, .16 if small else .577, .743 if small else .39,
-          Normalize(0, .032), DIFF, "Absolute displacement error", np.linspace(0, .032, 5))
-    scale(fig, 215 if small else 104, .16 if small else .29, .743 if small else .49,
-          Normalize(0, .64), DISP, "Displacement", np.linspace(0, .64, 5))
+                   bbox_to_anchor=(.48, -1.03))
+    scale(fig, 119 if small else 57, .16 if small else .577, .743 if small else .39,
+          Normalize(0, .032), DIFF, r"$\mathbfit{e}$", np.linspace(0, .032, 5))
+    scale(fig, 236 if small else 120, .16 if small else .29, .743 if small else .49,
+          Normalize(0, .64), DISP, r"$\mathbfit{u}$", np.linspace(0, .64, 5))
     return fig
 
 
 def double(small, titles):
-    fig = paper(small, (176 if titles[0].startswith('Trace') else 169) if small else 81)
-    pos = [(.212, y, .733, 52) for y in (11, 89)] if small else [(.102, 11, .371, 47), (.596, 11, .371, 47)]
+    fig = paper(small, (191 if titles[0].startswith('Trace') else 185) if small else 94)
+    pos = [(.246, y, .69, 52) for y in (13, 97)] if small else [(.117, 13, .358, 49), (.61, 13, .358, 49)]
     axes = []
     for j, title in enumerate(titles):
         ax = panel(fig, small, pos[j], "ab"[j], title)
@@ -140,14 +138,14 @@ def histories(small):
     curves = [(side, t) for side, t in dict.fromkeys((r["receiver"], r["omega"]) for r in rows)]
     assert curves == [("left", t) for t in test.STEPS] + [("right", Q(1, 2))]
     for ax, y, title in zip(axes, ("relative_energy_squared", "relative_residual_squared"),
-                             ("Relative energy error", "Relative force residual"), strict=True):
+                             ("Energy error", "Force residual"), strict=True):
         for (side, t), color, marker, style in zip(curves, (BLUE, VIOLET, AMBER, TEAL),
                                                     "os^D", ("-", "--", "-.", (0, (5, 1, 1, 1))), strict=True):
             row = [r for r in rows if r["omega"] == t and r["receiver"] == side]
             assert all(r[y] > 0 for r in row) and len(row) == 13
             ax.semilogy(range(13), np.sqrt([float(r[y]) for r in row]), label=side.title()+"   "+str(t),
                         color=color, lw=1.15, marker=marker, ms=3.35, mfc="white", mew=.85, ls=style)
-        ax.set(xlim=(-.25, 12.3), xticks=range(0, 13, 2), xlabel="Iteration", ylabel=title,
+        ax.set(xlim=(-.25, 12.3), xticks=range(0, 13, 2), xlabel=r"$\mathbfit{k}$", ylabel=title,
                ylim=(2e-7, 1100), yticks=10.**np.arange(-6, 3, 2))
         ax.minorticks_off()
     fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=2 if small else 4,
@@ -167,13 +165,13 @@ def order(small):
             y = [float(r[("left_factor", "right_factor")[i]]) for r in data1]
             ax.plot(x, y, color=color, label="Ratio "+str(aspect), marker=marker, markevery=10,
                     ms=3.7, lw=1.18, mfc="white", mew=.85, ls=style)
-        ax.set(xlabel="Modulus contrast", ylabel="Convergence factor", xlim=(.78, 10.18),
+        ax.set(xlabel=r"$\mathbfit{\kappa}$", ylabel=r"$\mathbfit{\rho}$", xlim=(.78, 10.18),
                xticks=[1, 2, 4, 6, 8, 10])
         ax.set_ylim((-.08, 4.8) if i == 0 else (-.011, .53))
         bound = 1 if i == 0 else .5
         ax.axhline(bound, color="#222222", lw=.79, ls=(0, (2.75, 3)), zorder=1.9)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3,
-               frameon=False, handletextpad=.39, handlelength=1.94 if small else 2.6,
+               frameon=False, handletextpad=.39, handlelength=1.36 if small else 2.6,
                columnspacing=.86 if small else 2)
     return fig
 

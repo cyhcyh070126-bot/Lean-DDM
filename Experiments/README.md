@@ -48,9 +48,9 @@ We record the true relative residual $`\|(N+D)x_k-f\|_2/\|f\|_2`$, normalized in
 | Guarded | 15 | 5.57e−11 | 4.79e−11 | 2 predictions, 13 fallbacks |
 | Cached increments | 16 | 2.74e−11 | 2.38e−11 | 8 predicted increments, 8 refreshes |
 
-![True relative residual versus iteration on a logarithmic scale](traces.svg)
+<p align="center"><a href="traces.svg"><picture><source media="(max-width: 680px)" srcset="traces-mobile.svg"><img src="traces.svg" width="1080" alt="True relative residual versus iteration on a logarithmic scale"></picture></a></p>
 
-Each point shows $\lVert Ax_k-f\rVert_2/\lVert f\rVert_2$ for the FE matrix $A=D+N$ and the applied load $f$. A hollow marker records the decision for the step starting at that point. The FE–FE, guarded and cached histories partially coincide. The [vector plot](traces.svg) includes all 82 samples, including update zero in each series. Run `python Visualization/trace_history.py` from the root to redraw it from [the records](trace_results.json). The [coordinate check](../Visualization/check_points.py) compares the line segments, markers, tooltips and decisions with those records.
+**Fig. 1.** Each point shows $\lVert Ax_k-f\rVert_2/\lVert f\rVert_2$ for the FE matrix $A=D+N$ and the applied load $f$. A hollow marker records the decision for the step starting at that point. The FE–FE, guarded and cached histories partially coincide. The [vector plot](traces.svg) includes all 82 samples, including update zero in each series. Run `python Visualization/trace_history.py` from the root to redraw it from [the records](trace_results.json). The [coordinate check](../Visualization/check_points.py) compares the line segments, markers, tooltips and decisions with those records. $k$ counts interface updates.
 
 The held-out relative Frobenius error is 1.656%. At the reference solution the relative reaction error is 2.450% and the relative spectral-norm Jacobian error is 2.545%. The direct update has a Jacobian spectral radius around 0.208 there, yet the reference solution is no longer a fixed point. One spectral radius cannot certify global contraction.
 

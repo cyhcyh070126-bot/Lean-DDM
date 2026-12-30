@@ -74,7 +74,7 @@ def draw(write):
                         arrowprops=dict(arrowstyle="-", lw=1, color=paper.INK, shrinkB=5))
         residual = float(series[END]["relative_FE_residual"])
         ax.annotate(scientific(residual) if j else f"{residual:.2%}",
-                    (END, residual), xytext=(-6 if j else -12, 64 if j else 14), textcoords="offset points",
+                    (END, residual), xytext=(-6 if j else -12, 82 if j else 14), textcoords="offset points",
                     ha="right", color=RUST, fontsize=paper.LABEL,
                     arrowprops=dict(arrowstyle="-", color=RUST, lw=1, shrinkB=5))
         if not j:
@@ -85,6 +85,8 @@ def draw(write):
     fig.legend(*ax.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .012),
                ncol=2, frameon=False, handlelength=2.8, columnspacing=2.4)
     paper.finish(fig, data_colors=(BLUE, RUST))
+    from study_plates import compose
+    compose(fig, 47, ART/"reaction-check-mobile.svg" if write else None)
     rd = fig.canvas.get_renderer()
     key = fig.legends[0].get_window_extent(rd)
     for j, ax in enumerate(fig.axes):

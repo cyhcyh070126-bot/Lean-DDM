@@ -76,6 +76,9 @@ def draw():
     legend = fig.legend(handles=handles, ncol=3, loc="lower center", bbox_to_anchor=(.51, .012),
                         columnspacing=2.2, handlelength=2.2, handletextpad=.65, frameon=False)
     paper.finish(fig)
+    from Visualization.study_plates import compose
+    compose(fig, 29, Path(__file__).with_name("fields-mobile.svg") if "--write" in sys.argv else None)
+    legend, = fig.legends
     rend = fig.canvas.get_renderer()
     bounds = [ax.get_tightbbox(rend) for ax in fig.axes]
     assert bounds[0].x1+10 < bounds[1].x0

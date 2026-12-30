@@ -110,9 +110,9 @@ The upper bound is useful asymptotically. For small grids use the sharp endpoint
 
 ### Two overlap schedules
 
-[![Patch geometry and the first GMRES coefficient ratio under two choices of overlap](../../Experiments/Figures/transfer.svg)](../../Experiments/Figures/README.md#6-first-step-of-restricted-schwarz-gmres)
+<p align="center"><a href="../../Experiments/Figures/README.md#6-first-step-of-restricted-schwarz-gmres"><picture><source media="(max-width: 680px)" srcset="../../Experiments/Figures/transfer-mobile.svg"><img src="../../Experiments/Figures/transfer.svg" width="1080" alt="Patch geometry and the first GMRES coefficient ratio under two choices of overlap"></picture></a></p>
 
-**Figure.** Gray bands show the shared interiors on a 16-node grid. The diamond pairs mark the two transfer locations. Panel (a) keeps two nodes shared. Panel (b) keeps half of all interior nodes shared. The vertical axes have different logarithmic ranges. The markers come from independent patch solves. The curves use the formula above.
+**Fig. 1.** Gray bands show the shared interiors on a 16-node grid. The diamond pairs mark the two transfer locations. Panel (a) keeps two nodes shared. Panel (b) keeps half of all interior nodes shared. The vertical axes have different logarithmic ranges. The markers come from independent patch solves. The curves use the formula above.
 
 At 1,024 interior nodes in (a), the symmetric pair gives $9/44609288$ and the antisymmetric pair gives $1050625/45659904$. Changing the sign of a single trace entry multiplies the step ratio by more than 100,000. The ratio compares two **coefficients** at the first iteration. It does not measure the error in the reconstructed field.
 

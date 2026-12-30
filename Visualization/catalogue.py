@@ -99,7 +99,7 @@ def decision(error, bound):
     return "certified" if bound <= tol else "inconclusive" if error <= tol else "failed"
 
 
-def plate():
+def plate(narrow=False):
     starts = [617, 618, 619, 620, 621, "Nominal FE", "Reference"]
     assert list(trials) == starts
     grid = {(m, name): vals for name, m, *vals in samples}
@@ -112,26 +112,37 @@ def plate():
     paper.configure(export="--write" in sys.argv)
     plt.rcParams.update({ "svg.hashsalt":"DDM.Materials",
                          "svg.fonttype":"path", "pdf.fonttype":42, "text.color":"#152d42"})
-    fig = plt.figure(figsize=(12, 7.6), facecolor="white")
+    # The same four material bits identify a row on either sheet.
+    width, height = (432, 1376) if narrow else (864, 682)
+    fig = plt.figure(figsize=(width/72, height/72), facecolor="white")
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set(xlim=(0, 1200), ylim=(760, 0))
+    ax.set(xlim=(0, width), ylim=(height, 0))
     ax.axis("off")
+
+    def origin(h):
+        return (0, 612*h) if narrow else (432*h, 0)
+
+    def column(j):
+        return 108 + 48*j + (5 if j >= 5 else 0)
+
     colors = {"certified":("#d3ede8", "#084f50"),
               "inconclusive":("#ffe8b7", "#623a0c"),
               "failed":("#754565", "#ffffff")}
 
-    def label(x, y, text, size=13.0, ink="#152d42", bold=False, align="center", gid=None):
+    def label(x, y, text, size=18.2, ink="#000000", bold=False, align="center", gid=None):
         ax.text(x, y, text, ha=align, va="center", fontsize=size, color=ink,
                 fontweight="bold" if bold else "normal", gid=gid)
 
     stats = [Counter(), Counter()]
     for i, m in enumerate(labels):
-        y = 111+34*i
-        # Bit zero is in the bottom left. High coefficient is dark.
-        for b, bit in enumerate(m):
-            ax.add_patch(Rectangle((23+11*(b%2), y-11*(b//2)), 11, 11,
-                                   fc="#324a62" if bit=="1" else "#fff", ec="#8091a2", lw=.55))
-        label(81, y, m, 13)
+        y = 115+30*i
+        for h in range(2):
+            dx, dy = origin(h)
+            # Bit zero is in the bottom left. High coefficient is dark.
+            for b, bit in enumerate(m):
+                ax.add_patch(Rectangle((dx+7+10*(b%2), dy+y-10*(b//2)), 10, 10,
+                                       fc="#324a62" if bit=="1" else "#fff", ec="#8091a2", lw=.55))
+            label(dx+54, dy+y, m)
         for j, start in enumerate(starts):
             vals = grid[m, start]
             codes = []
@@ -141,40 +152,44 @@ def plate():
                 ceiling = int(s.ceiling(10**6*bound))
                 assert (ceiling <= 1000) == bool(bound <= tol)
                 codes.extend([state, ceiling])
-                x = 160 + h*545 + j*73 + (6 if j >= 5 else 0)
+                dx, dy = origin(h)
+                x = dx + column(j)
                 fc, fg = colors[state]
                 slug = f"m{m}-s{j}-p{h}"
-                ax.add_patch(Rectangle((x-35, y-15.5), 70, 31, fc=fc, ec="none", gid=slug))
-                label(x, y, str(ceiling), ink=fg, gid=slug+"-value")
+                ax.add_patch(Rectangle((x-23, dy+y-14), 46, 28, fc=fc, ec="none", gid=slug))
+                label(x, dy+y, str(ceiling), ink=fg, gid=slug+"-value")
             writer.writerow([m, start, *[str(a.evalf(18)) for a in vals], *codes])
 
     assert stats == [Counter(certified=3, inconclusive=81, failed=28), Counter(certified=112)]
     for h, title in enumerate(["(a)  Reference correction", "(b)  Conditioned correction"]):
-        x0 = 125+545*h
-        center = x0 + (6*73+6+70)/2
+        dx, dy = origin(h)
         tag, heading = title.split("  ", 1)
-        label(x0, 26, tag, paper.HEADING, bold=True, align="left")
-        label(center, 26, heading, paper.HEADING)
+        label(dx+7, dy+21, tag, 24.8, bold=True, align="left")
+        label(dx+216, dy+21, heading, 24.8, bold=True)
         c = stats[h]["certified"]
         p = c+stats[h]["inconclusive"]
-        label(center, 54, f"{p} of 112 within tolerance    ·    {c} certified", paper.KEY, "#41576c")
+        label(dx+216, dy+53, f"{p} of 112 within tolerance    ·    {c} certified")
         for j, name in enumerate(["617", "618", "619", "620", "621", "FE", "Ref."]):
-            label(x0+35+j*73+(6 if j>=5 else 0), 80, name, 13.5, bold=True)
-    label(68, 80, "Material", 13.5, bold=True)
-    label(600, 671, "Upper bounds on squared energy error in units of 10⁻⁶, rounded up     ·     Tolerance  1,000", paper.LABEL)
+            label(dx+column(j), dy+84, name, bold=True)
+        label(dx+41, dy+84, "Material", bold=True)
+    label(width/2, 1225 if narrow else 609,
+          r"Error bounds in $10^{-6}$    ·    Tolerance 1,000")
     legend = ["Pass, certified", "Pass, bound inconclusive", "Actual error above tolerance"]
-    fig.legend(handles=[Patch(facecolor=c[0],label=t) for c,t in zip(colors.values(),legend)],
-               loc="lower center", bbox_to_anchor=(.5,.031), ncol=3, frameon=False,
-               handlelength=1.55, handleheight=1, columnspacing=2.4, fontsize=paper.KEY)
-    paper.finish(fig, data_colors=[fg for _, fg in colors.values()])
+    key = fig.legend(handles=[Patch(facecolor=c[0],label=t) for c,t in zip(colors.values(),legend)],
+                     loc="lower center", bbox_to_anchor=(.5,.009), ncol=1 if narrow else 3, frameon=False,
+                     handlelength=1.3, handleheight=1, columnspacing=1.5, fontsize=18.2)
+    for item in key.get_texts():
+        item.set_color("black")
+    fig.canvas.draw()
     rd = fig.canvas.get_renderer()
     boxes = []
     for tag in ax.texts:
         bounds = tag.get_window_extent(rd)
         assert not any(bounds.overlaps(b) for b in boxes), tag.get_text()
         assert not bounds.overlaps(fig.legends[0].get_window_extent(rd))
+        assert fig.bbox.contains(bounds.x0, bounds.y0) and fig.bbox.contains(bounds.x1, bounds.y1)
         if tag.get_gid():
-            assert bounds.width < 70*fig.dpi/100 and bounds.height < 31*fig.dpi/100
+            assert bounds.width < 46*fig.dpi/72 and bounds.height < 28*fig.dpi/72
         boxes.append(bounds)
     return fig, stream.getvalue()
 
@@ -192,11 +207,14 @@ if __name__ == "__main__":
         print("Checked catalogue data only. Install Times New Roman for a byte comparison.")
         plt.close(fig)
         sys.exit(0)
-    for fmt in ["svg","pdf"]:
+    mini, same_data = plate(narrow=True)
+    assert data == same_data
+    for plate_fig, stem, fmt in ((fig, "material-catalogue", "svg"), (fig, "material-catalogue", "pdf"),
+                                (mini, "material-catalogue-mobile", "svg")):
         image=io.BytesIO()
         meta={"Date":None} if fmt=="svg" else {"CreationDate":None, "ModDate":None}
-        fig.savefig(image,format=fmt,metadata=meta)
-        file=ROOT / "docs" / "figures" / ("material-catalogue."+fmt)
+        plate_fig.savefig(image,format=fmt,metadata=meta)
+        file=ROOT / "docs" / "figures" / (stem+"."+fmt)
         output=image.getvalue()
         if fmt=="svg":
             output=output.replace(b"\r\n", b"\n")
@@ -205,4 +223,5 @@ if __name__ == "__main__":
         if fmt=="svg":
             assert file.read_bytes().replace(b"\r\n", b"\n") == output
     plt.close(fig)
+    plt.close(mini)
     print("Checked 112 trials, 224 corrections and the rendered SVG.")

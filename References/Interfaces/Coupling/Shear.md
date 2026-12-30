@@ -152,7 +152,7 @@ Counts include the last update that reaches a guard. The FE rows come from numer
   </a>
 </p>
 
-**Rate and equilibrium shift.** The abscissa in (a) is $\lVert M(z)\rVert/\lVert f\rVert$ at the FE solution $z$. The derivative comparison in (b) uses the learned root as evaluation point for both laws. The relative tangent error is $\lVert M'-R'\rVert_2/\lVert R'\rVert_2$. The ordinate is the spectral radius of $I-C M'$. The raw tangent can have radius above one even at small prediction errors.
+**Fig. 1. Rate and equilibrium shift.** The abscissa in (a) is $\lVert M(z)\rVert/\lVert f\rVert$ at the FE solution $z$. The derivative comparison in (b) uses the learned root as evaluation point for both laws. The relative tangent error is $\lVert M'-R'\rVert_2/\lVert R'\rVert_2$. The ordinate is the spectral radius of $I-C M'$. The raw tangent can have radius above one even at small prediction errors. $\rho$ is the spectral radius at the learned fixed point. Tangent errors are relative.
 
 ## Certification at an approximate root
 
@@ -215,7 +215,7 @@ At the endpoint linear stability alone cannot decide nonlinear attraction. The [
   </a>
 </p>
 
-**Step limits.** Panel (a) fixes load 2. Panel (b) numbers the five loads from 1 to 5 in table order. The three curves use models 0, 4 and 2, respectively. The [spectrum check](stability.py) evaluates the interval tangent on a ball of radius $10^{-11}\lVert f\rVert$ about $p$ containing the root. All 60 local step limits exceed a quarter. Eight exceed one. For those eight the undamped map is also a contraction on an invariant ball of radius $10^{-5}\lVert f\rVert$ about $p$.
+**Fig. 2. Step limits.** Panel (a) fixes load 2. Panel (b) numbers the five loads from 1 to 5 in table order. The three curves use models 0, 4 and 2, respectively. The [spectrum check](stability.py) evaluates the interval tangent on a ball of radius $10^{-11}\lVert f\rVert$ about $p$ containing the root. All 60 local step limits exceed a quarter. Eight exceed one. For those eight the undamped map is also a contraction on an invariant ball of radius $10^{-5}\lVert f\rVert$ about $p$. $\omega$ is the relaxation factor, $\rho$ the spectral radius and $\omega_{\mathrm{cr}}$ the critical relaxation factor.
 
 <p align="center">
   <a href="figures/coupling.pdf#page=7" title="Open the vector plate">
@@ -226,7 +226,7 @@ At the endpoint linear stability alone cannot decide nonlinear attraction. The [
   </a>
 </p>
 
-**Two loads on model 4.** Distance is measured from the stored $p$ in units of $\lVert f\rVert$. At load 1 the raw iteration enters the local ball at step 382 and reaches the force tolerance at step 611. At load 2 the spectral radius is smaller than one, yet the iteration from zero hits the guard at step 51. Each computed state along this second path stays farther than $0.92\lVert f\rVert$ from $p$.
+**Fig. 3. Two loads on model 4.** Distance is measured from the stored $p$ in units of $\lVert f\rVert$. At load 1 the raw iteration enters the local ball at step 382 and reaches the force tolerance at step 611. At load 2 the spectral radius is smaller than one, yet the iteration from zero hits the guard at step 51. Each computed state along this second path stays farther than $0.92\lVert f\rVert$ from $p$. $k$ counts Schwarz iterations. Distances from the computed proxy root are measured in units of the load norm.
 
 The first 120 steps give 53 guard events and seven unresolved runs. Extending only those seven to 2,500 steps gives one more guard event and six stops, at 536, 611, 678, 1,109, 1,749 and 2,336 updates. Among 54 guard events, 52 have a linearly unstable proxy root. The other two have a locally attracting root. A guard records a finite excursion. No asymptotic claim about an unguarded continuation follows from that event alone. The [stability table](data/stability.csv) reports entry times, local bounds and first events.
 

@@ -98,7 +98,7 @@ The first term is the quotient on an axis. The second is the lower bound from th
   </a>
 </p>
 
-**Thresholds and limiting difference.** Panel (a) uses $h=a/4$. At $\tau=28$ the two thresholds are [exactly](DualPrimal.lean#L6747) $1/8$ and $4/17$. Panel (b) shows the difference in physical units. The [438 couplings](phase.csv) include $b=4/17$, where the difference reaches $7/68$. The [assembly checks](check_scaling.py) compare the result with the full operator.
+**Fig. 1. Thresholds and limiting difference.** Panel (a) uses $h=a/4$. At $\tau=28$ the two thresholds are [exactly](DualPrimal.lean#L6747) $1/8$ and $4/17$. Panel (b) shows the difference in physical units. The [438 couplings](phase.csv) include $b=4/17$, where the difference reaches $7/68$. The [assembly checks](check_scaling.py) compare the result with the full operator. $b$ denotes the coupling and $h$ the weight half-width. The gap is a difference of energy quotients.
 
 Over the whole family, the two [sharp inequalities](DualPrimal.lean#L8663) are
 
@@ -120,7 +120,7 @@ Equality in either holds exactly at $b=1/4$ and $a\ge1$, or $\tau=80/3$ and $h\g
   </a>
 </p>
 
-**Primal stiffness and jump direction.** Panel (a) shows saturated values over $17\le\tau\le48$ on a logarithmic horizontal scale. The dots mark selected assembled eigenvalues. Panel (b) divides each fitted quotient by its value on an axis. The three narrow cases use $h=1/4$. At $b=h=1/4$ all aligned ratios tie. Holding $b$ fixed and increasing the half-width to $1/2$ leaves exactly the two endpoint ratios. [Directional data](primal.csv)
+**Fig. 2. Primal stiffness and jump direction.** Panel (a) shows saturated values over $17\le\tau\le48$ on a logarithmic horizontal scale. The dots mark selected assembled eigenvalues. Panel (b) divides each fitted quotient by its value on an axis. The three narrow cases use $h=1/4$. At $b=h=1/4$ all aligned ratios tie. Holding $b$ fixed and increasing the half-width to $1/2$ leaves exactly the two endpoint ratios. $\tau$ is the primal stiffness and $r$ is the component ratio. [Directional data](primal.csv)
 
 ## Selection of the worst jump
 
@@ -184,7 +184,7 @@ Each such [path](DualPrimal.lean#L7416) lies in the intermediate region and [con
   </a>
 </p>
 
-**Approach to the common tie.** The four prescribed ratios are $0.10$, $0.30$, $0.60$ and $0.70$. The dotted curve holds $b$ fixed at $1/4$. Its limiting ratio is $\sqrt{6}-2$. The vertical segment in (b) denotes the complete maximizing set at the common endpoint. The final row of the [141 widths](fan.csv) records the incoming limit for the dotted curve. The remaining rows give 700 cases with a unique maximizing ratio.
+**Fig. 3. Approach to the common tie.** The four prescribed ratios are $0.10$, $0.30$, $0.60$ and $0.70$. The dotted curve holds $b$ fixed at $1/4$. Its limiting ratio is $\sqrt{6}-2$. The vertical segment in (b) denotes the complete maximizing set at the common endpoint. The final row of the [141 widths](fan.csv) records the incoming limit for the dotted curve. The remaining rows give 700 cases with a unique maximizing ratio. $h$ is the weight half-width, $b$ the coupling parameter and $r$ the component ratio.
 
 ### Rate of approach
 
@@ -259,7 +259,7 @@ For $\tau=28$ and $h=1/4$, take an arbitrary aligned probability $p\in[0,1]$. Mi
   </a>
 </p>
 
-**Common weights versus individual fits.** In (a) the mean for probabilities $13/20$ and $7/20$ is minimized at $s=t=1/2$, or weights $5/8$ on the right trace. In (b) each of the [401 probabilities](mixed.csv) gives a new fit over the full box. The maximum $7/4$ occurs [only at](DualPrimal.lean#L8266) $13/20$. The [worst individual fit](Bounded.md) is $28/17$. The mean exceeds that value [precisely for](DualPrimal.lean#L8394) $13/34<p<143/150$.
+**Fig. 4. Common weights versus individual fits.** In (a) the mean for probabilities $13/20$ and $7/20$ is minimized at $s=t=1/2$, or weights $5/8$ on the right trace. In (b) each of the [401 probabilities](mixed.csv) gives a new fit over the full box. The maximum $7/4$ occurs [only at](DualPrimal.lean#L8266) $13/20$. The [worst individual fit](Bounded.md) is $28/17$. The mean exceeds that value [precisely for](DualPrimal.lean#L8394) $13/34<p<143/150$. The probability in (b) is that of the aligned jump.
 
 ## Sensitivity of a fixed operator
 
@@ -308,7 +308,7 @@ The [strict inequality](DualPrimal.lean#L8478) holds at every positive distance 
   </a>
 </p>
 
-**Growth above the optimum.** In (a) the endpoints are limits of the open branch. The maximum $S\approx0.317164$ occurs at $b\approx0.271838$, distinct from the coupling maximizing the gap between the two orders of optimization. In (b) $\tau=28$, $a=1$, and [the coefficient](DualPrimal.lean#L8582) is $7/23$. The upper curve is $7/23+7d/13$. The [table](sharp.csv) gives the limiting slope at zero and the secants for positive displacements.
+**Fig. 5. Growth above the optimum.** In (a) the endpoints are limits of the open branch. The maximum $S\approx0.317164$ occurs at $b\approx0.271838$, distinct from the coupling maximizing the gap between the two orders of optimization. In (b) $\tau=28$, $a=1$, and [the coefficient](DualPrimal.lean#L8582) is $7/23$. The upper curve is $7/23+7d/13$. The [table](sharp.csv) gives the limiting slope at zero and the secants for positive displacements. $b$ is the coupling parameter. Panel (b) divides the excess by the offset distance.
 
 For the first panel substitute $b=2z/(4+z^2)$. The [derivative](DualPrimal.lean#L8789) of $S$ with respect to $z$ has the opposite sign to
 
@@ -353,7 +353,7 @@ The step [stays in the box](DualPrimal.lean#L8977). The difference between the p
   </a>
 </p>
 
-**A second point of contact.** Take $\tau=208/9$, $b=3/10$ and $a=1$. Then $z=2/3$, $e=-7/47$ and $T=26/141$. Besides the minimum at $d=0$, the bound is attained at $d=7/24$, where $(s,t)=(3/8,2/3)$. The [greatest eigenvalue](DualPrimal.lean#L9091) there is $65/32$ and its increase is $91/864$. The [481 displacements](contact.csv) follow the path $s=z-d$, $t=z$. Panel (b) resolves the difference on $0\le d\le 2/5$.
+**Fig. 6. A second point of contact.** Take $\tau=208/9$, $b=3/10$ and $a=1$. Then $z=2/3$, $e=-7/47$ and $T=26/141$. Besides the minimum at $d=0$, the bound is attained at $d=7/24$, where $(s,t)=(3/8,2/3)$. The [greatest eigenvalue](DualPrimal.lean#L9091) there is $65/32$ and its increase is $91/864$. The [481 displacements](contact.csv) follow the path $s=z-d$, $t=z$. Panel (b) resolves the difference on $0\le d\le 2/5$. The excess in (b) is measured above the bound.
 
 ## Sharp curvature at the reference stiffness
 
@@ -413,7 +413,7 @@ A larger coefficient would violate this inequality at sufficiently small positiv
   </a>
 </p>
 
-**Curvature on the tangent ray.** Both panels use $h=1/4$. Panel (a) compares the curvature ratio $K(d)$ with the fixed-direction and moving-direction lower bounds. The open circle marks its limit at zero. Panel (b) resolves the excess over the sharp coefficient down to $d=2^{-40}$. The [436 rows](tilt.csv) include the limiting value. The numerical calculation rationalizes the root of the two-dimensional pencil to avoid subtracting nearly equal eigenvalues.
+**Fig. 7. Curvature on the tangent ray.** Both panels use $h=1/4$. Panel (a) compares the curvature ratio $K(d)$ with the fixed-direction and moving-direction lower bounds. The open circle marks its limit at zero. Panel (b) resolves the excess over the sharp coefficient down to $d=2^{-40}$. The [436 rows](tilt.csv) include the limiting value. The numerical calculation rationalizes the root of the two-dimensional pencil to avoid subtracting nearly equal eigenvalues. The excess in (b) is measured above the limiting ratio.
 
 ## Reproduction
 

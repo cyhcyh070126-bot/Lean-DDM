@@ -4,14 +4,22 @@ import ast
 import re
 from xml.etree import ElementTree as ET
 
+if __package__:
+    from .plate_keys import SYMBOLS, SPECIFIC, math_key
+else:
+    from plate_keys import SYMBOLS, SPECIFIC, math_key
+
 ROOT = Path(__file__).resolve().parents[1]
 # A coordinate can stand alone on a spatial plot. It cannot follow a name.
 COORDINATES = {"x", "y", "z", "$x$", "$y$", "$z$"}
 
 
+SYMBOL_LABELS = {math_key(s) for s in (*SYMBOLS.values(), *SPECIFIC.values())}
+
+
 def check_label(value, where):
     name = " ".join(value.split())
-    if not name or name in COORDINATES:
+    if not name or name in COORDINATES or name in SYMBOL_LABELS:
         return
     if (re.search(r"[,，;；:·()\[\]$%°=\\]", name)
             or re.search(r"\s(?:[a-zA-Zα-ωΑ-Ω]|mm|cm|km|ms|kg|Pa|kPa|MPa|GPa|kN|MN|Hz|kHz|rad|deg|degrees|1/\w+)$", name)):
@@ -68,7 +76,7 @@ def check_project():
             continue
         raise AssertionError(f"Missed axis suffix in {name!r}")
     for name in ("Reciprocal element length", "Curvature penalty", "Residual coefficient",
-                 "Relative trace error", "Cells per direction", "$x$"):
+                 "Relative trace error", "Cells per direction", "$x$", *SYMBOL_LABELS):
         check_label(name, "test")
     counts = {}
     literals = 0

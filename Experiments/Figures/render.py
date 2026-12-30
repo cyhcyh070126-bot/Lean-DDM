@@ -404,6 +404,10 @@ def export(fig, slug, mode):
         if ax.get_xscale() == "log" and ax.get_yscale() == "log":
             ax.tick_params(axis="x", which="major", pad=9)
     paper.finish(fig, data_colors=COLORS)
+    from Visualization.study_plates import compose
+    index = {"overlap": 24, "stopping": 25, "relaxation": 26, "projections": 27, "learned": 44}
+    compose(fig, index[slug], HERE/f"{slug}-mobile.svg" if mode != "test" else None,
+            compare=mode == "check")
     for ax, letter in zip(fig.axes[:4], "abcd", strict=True):
         tag, title = [obj for obj in ax.texts if isinstance(obj, mpl.text.Annotation)
                       and obj.xycoords == "axes fraction"]
@@ -412,11 +416,13 @@ def export(fig, slug, mode):
         for text in (tag, title):
             if text.get_window_extent().y0 <= ax.bbox.y1:
                 raise ValueError(f'Header inside the plot for {letter} in {slug}.')
-    if fig.legends:
-        box = fig.legends[0].get_window_extent()
-        lo = min(ax.get_tightbbox(fig.canvas.get_renderer()).y0 for ax in fig.axes[:4])
-        if box.y1 > lo - 4:
-            raise ValueError(f"Shared legend too close to axes in {slug}.")
+    rd = fig.canvas.get_renderer()
+    for legend in fig.legends:
+        box = legend.get_window_extent(rd)
+        for ax in fig.axes:
+            bb = ax.get_tightbbox(rd)
+            if max(bb.x0-box.x1, box.x0-bb.x1, bb.y0-box.y1, box.y0-bb.y1) < 4:
+                raise ValueError(f"Legend too close to axes in {slug}.")
     for ax in fig.axes:
         bounds = ax.get_tightbbox(fig.canvas.get_renderer())
         if not (0 < bounds.x0 < bounds.x1 < fig.bbox.width and

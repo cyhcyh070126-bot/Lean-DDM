@@ -73,7 +73,7 @@ The least multiplier for such a form is $g_Q$. The admissible values of $p$ for 
   </a>
 </p>
 
-**Critical multipliers.** Panel (a) shows upper endpoints of the verified intervals as the minimum transverse price increases, at $t=2$. Panel (b) divides the multiplier by $t^3$ at unit minimum price. The shaded region bounds the switching threshold for $t\ge18$. The horizontal line is the common limiting coefficient. The [plot data](data/weights.csv) use the proved inequalities.
+**Fig. 1. Critical multipliers.** Panel (a) shows upper endpoints of the verified intervals as the minimum transverse price increases, at $t=2$. Panel (b) divides the multiplier by $t^3$ at unit minimum price. The shaded region bounds the switching threshold for $t\ge18$. The horizontal line is the common limiting coefficient. The [plot data](data/weights.csv) use the proved inequalities. Panel (a) varies the minimum transverse price. Panel (b) divides each multiplier by the cube of the step shift.
 
 For $t=2$ with at least one transverse price equal to one, any dimension at least two gives
 

@@ -18,7 +18,9 @@ LIST = ROOT / "Visualization/plates.txt"
 TARGET = ROOT / "docs/FigureBook.pdf"
 REV = "6997d4d35de4f6c2541e4c90ac5c9ee8d629bac6"
 HOME = "https://github.com/cyhcyh070126-bot/Lean-DDM"
-W, M = 960, 45
+W, M = 960, 14
+ART_TOP = 111
+CAP_SIZE, LEADING = 20, 26
 BLACK, TEAL, INK = (0, 0, 0), (0, .34, .39), (.16, .24, .29)
 RULE = (.77, .82, .82)
 FONTS = {}
@@ -84,8 +86,8 @@ def sources(rows):
         clip = page.rect
         if name.endswith("poisson-figures.pdf"):
             # The print edition has its own running head and caption outside the plate.
-            clip.y0 += 47
-            clip.y1 -= 99
+            clip.y0 += 60
+            clip.y1 -= 174
         yield docs[name], page.number, clip
 
 
@@ -147,7 +149,7 @@ def contents(page, rows, groups):
             link(page, pdf.Rect(x, y-16, x+412, y+4), i+1)
         assert y < page.rect.height - 70
     rule(page, page.rect.height - 56)
-    label(page, M, page.rect.height - 29, "Plates 116–142 cover interface forces and corrections. Plates 143–145 compare two layered strips.", 15, INK)
+    label(page, M, page.rect.height - 29, "Plates 1–145 cover the methods and computations. Plates 146–223 reproduce the chapter diagrams.", 15, INK)
 
 
 def contents_layout(rows):
@@ -157,6 +159,31 @@ def contents_layout(rows):
     split = min((i for i in range(1,len(rows)) if rows[i].section != rows[i-1].section),
                 key=lambda i: max(used(rows[:i]), used(rows[i:])))
     return split, max(1600, 244 + max(used(rows[:split]), used(rows[split:])))
+
+
+def caption_rows(index, note):
+    """Set full lines to the art width. Keep the figure number with the first word."""
+    run = []
+    width = 0.
+    space = FONTS["BookR"][1].text_length(" ", fontsize=CAP_SIZE)
+    for j, word in enumerate([f"Fig. {index}."] + note.split()):
+        font = FONTS["BookR" if j else "BookB"][1]
+        assert all(font.has_glyph(ord(c)) for c in word), word
+        advance = font.text_length(word, fontsize=CAP_SIZE)
+        if run and width + advance + len(run) * space > W - 2*M:
+            yield run, (W - 2*M - width) / (len(run)-1)
+            run, width = [], 0.
+        run.append((word, advance, j == 0))
+        width += advance
+    yield run, space
+
+
+def put_caption(page, top, lines):
+    for i, (run, space) in enumerate(lines):
+        x = M
+        for word, length, bold in run:
+            label(page, x, top + i*LEADING, word, CAP_SIZE, bold=bold)
+            x += length + space
 
 
 def build(rows, digest):
@@ -172,15 +199,18 @@ def build(rows, digest):
         if i == 1 or r.section != rows[i-2].section:
             toc.append([1, r.section, i+1])
         toc.append([2, f"{i:02}   {r.title}", i+1])
-        bottom = 142 + (W - 2*M) * clip.height / clip.width
-        page = out.new_page(width=W, height=bottom + 72)
+        bottom = ART_TOP + (W - 2*M) * clip.height / clip.width
+        lines = list(caption_rows(i, r.note))
+        foot = bottom + 32 + len(lines)*LEADING
+        page = out.new_page(width=W, height=foot + 53)
         label(page, M, 35, f"LEAN-DDM     /     {groups.index(r.section)+1:02}     {r.section}", 14, TEAL, True)
         label(page, W-M, 35, f"Plate {i:02}    /    {len(rows)}", 14, INK, right=True)
         rule(page, 47, TEAL)
-        label(page, M, 85, r.title, 28, bold=True)
-        label(page, M, 115, r.note, 15, INK)
-        page.show_pdf_page(pdf.Rect(M, 142, W-M, bottom), src, n, clip=clip)
-        rule(page, bottom + 17)
+        left = (W-FONTS["BookB"][1].text_length(r.title, fontsize=29))/2
+        label(page, left, 87, r.title, 29, bold=True)
+        page.show_pdf_page(pdf.Rect(M, ART_TOP, W-M, bottom), src, n, clip=clip)
+        put_caption(page, bottom + 32, lines)
+        rule(page, foot)
     # Page links are added after all destination pages exist.
     contents(out[0], rows, groups)
     for i, r in enumerate(rows, 1):
@@ -215,7 +245,8 @@ def verify(data, rows, digest):
         assert [t["uri"] for t in links if t["kind"] == pdf.LINK_URI] == r.links()
         assert sorted(t["page"] for t in links if t["kind"] == pdf.LINK_GOTO) == (
             [0] + [j for j in (i-1, i+1) if 1 <= j <= len(rows)])
-        assert r.title in p.get_text() and r.note in p.get_text(), r.path
+        text = " ".join(p.get_text().split())
+        assert r.title in text and f"Fig. {i}. {r.note}" in text, (r.path, text[-420:])
         assert p.get_xobjects() and len(p.get_drawings()) > 10, r.path
         assert all(p.rect.contains(t["from"]) for t in links)
     print(f"Verified {len(rows)} plates, {len(book)} pages, {len(rows)*2} source links and internal navigation.")

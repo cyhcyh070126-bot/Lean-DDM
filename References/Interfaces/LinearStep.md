@@ -94,7 +94,7 @@ To attain it, multiply the first probe by $1/5$ and take $A=\varepsilon\sqrt{165
   </a>
 </p>
 
-**One measured loss and twelve updates.** The open diamond marks $\varepsilon=2/\sqrt{165}\approx0.15570$. At that value the first mode is stationary. Starting at $e_1$, the relative norm after twelve updates is $1/4096$ for the exact map, approximately 0.09396 at $\varepsilon=0.10$, and approximately 1.71393 at $\varepsilon=0.17$. The right panel uses a logarithmic axis. Markers are two updates apart.
+**Fig. 1. One measured loss and twelve updates.** The open diamond marks $\varepsilon=2/\sqrt{165}\approx0.15570$. At that value the first mode is stationary. Starting at $e_1$, the relative norm after twelve updates is $1/4096$ for the exact map, approximately 0.09396 at $\varepsilon=0.10$, and approximately 1.71393 at $\varepsilon=0.17$. The right panel uses a logarithmic axis. Markers are two updates apart. $k$ counts updates.
 
 The trial map $N=I-A$ has first eigenvalue $1-\varepsilon\sqrt{165}$. At both positive errors shown above it is indefinite. This is an extremal linear example with a common fixed point. It does not measure an error distribution for a trained operator or impose positive definiteness on the trial map.
 
@@ -153,7 +153,7 @@ The squared measured losses are $\min\lbrace c,1\rbrace ^2/165$ and $c^2/165$, r
   </a>
 </p>
 
-**Two reactions with the same worst gain.** In (a) the horizontal coordinate and legend levels denote $c$. The dashed curve allows any reaction matrix. The solid curve imposes symmetry and positive semidefiniteness. In (b) each trajectory starts at $x_0=e_1$ and uses one fixed reaction. The plotted quantity is $e_1^\top x_m$ at odd indices. Level 1 uses the low endpoint and levels 5, 6 and 6.25 use the high endpoint. The four [signed multipliers](DualPrimal.lean#L18157) are $3/4$, $-3/4$, $-1$ and $-17/16$. The first two trajectories agree at every even update.
+**Fig. 2. Two reactions with the same worst gain.** In (a) the horizontal coordinate and legend levels denote $c$. The dashed curve allows any reaction matrix. The solid curve imposes symmetry and positive semidefiniteness. In (b) each trajectory starts at $x_0=e_1$ and uses one fixed reaction. The plotted quantity is $e_1^\top x_m$ at odd indices. Level 1 uses the low endpoint and levels 5, 6 and 6.25 use the high endpoint. The four [signed multipliers](DualPrimal.lean#L18157) are $3/4$, $-3/4$, $-1$ and $-17/16$. The first two trajectories agree at every even update. $k$ counts updates.
 
 The [table](passive.csv) records both reaction endpoints at $c=j/16$ for $0\le j\le112$. Each level contains the initial state and twelve subsequent iterates. The [generator](scaling.py) compares the rational recurrences with explicit six-dimensional matrix products. An [independent calculation](check_scaling.py) checks every field by taking exact powers and reads back the plotted coordinates.
 
@@ -226,7 +226,7 @@ The [left limit](DualPrimal.lean#L18272) equals $F(1/165)$ and the [value at the
   </a>
 </p>
 
-**A discontinuous requirement and a continuous recovery.** Both panels use $z$ on the horizontal axis. Panel (a) shows $165d_{\mathrm{req}}(z)$. Panel (b) reports $100(1-J(z)/F(0))$ in percent. The open circle marks the left limit and the square marks the value at $z=1/25$. The loss drops from approximately 0.25004% to zero. The inset resolves the continuous rise near one, with [exactly five interior corners](DualPrimal.lean#L18391) in the open interval $1/25<z<1$, at
+**Fig. 3. A discontinuous requirement and a continuous recovery.** Both panels use $z$ on the horizontal axis. Panel (a) shows $165d_{\mathrm{req}}(z)$. Panel (b) reports $100(1-J(z)/F(0))$ in percent. The open circle marks the left limit and the square marks the value at $z=1/25$. The loss drops from approximately 0.25004% to zero. The inset resolves the continuous rise near one, with [exactly five interior corners](DualPrimal.lean#L18391) in the open interval $1/25<z<1$, at
 
 ```math
 \frac{264}{265},\:

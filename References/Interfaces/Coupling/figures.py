@@ -18,7 +18,7 @@ from shear import solve_path
 HERE = Path(__file__).resolve().parent
 OUT = HERE/'figures'
 sys.path.insert(0, str(HERE.parent))
-from draw import configure, plt, PdfPages, BLUE, TEAL, RED, Line2D, Patch, Rectangle
+from draw import arrange, configure, plt, PdfPages, BLUE, TEAL, RED, Line2D, Patch, Rectangle
 
 
 INK = '#283849'
@@ -854,55 +854,6 @@ def comparison():
     return fig
 
 
-def mobile(fig, name):
-    """Retain the point sizes of the original axes and reorder in reading order."""
-    old_w, old_h = fig.get_size_inches()
-    axes = list(fig.axes)
-    rectangles = [a.get_position().bounds for a in axes]
-    p = [t.get_position() for t in fig.texts]
-    if name=='fields':
-        assert len(axes)==5 and len(p)==6
-        w, h = 4.48, 11.86
-        fig.set_size_inches(w,h)
-        offsets = [.03,3.18,7.58]
-        for j, a in enumerate(axes[:3]):
-            x, y, u, v = rectangles[j]
-            ox = (w-u*old_w)/2+.13
-            a.set_position([ox/w,(h-offsets[j]-(1-y)*old_h)/h,u*old_w/w,v*old_h/h])
-            for k in (2*j,2*j+1):
-                cx,cy = p[k]
-                fig.texts[k].set_position(((ox+(cx-x)*old_w)/w,1-(offsets[j]+(1-cy)*old_h)/h))
-        for j, c in enumerate(axes[3:]):
-            c.set_position([.115,1-(6.57+4.4*j)/h,.77,.145/h])
-        return
-    assert len(fig.legends)==1
-    old = fig.legends[0]
-    handles = old.legend_handles
-    labels = [q.get_text() for q in old.get_texts()]
-    old.remove()
-    n = len(axes)
-    assert len(p)==2*n
-    # Allow extra room for long captions such as the safe-step interval.
-    ncol = 1 if name in ('path','ordering','rates','weights','common','grid',
-                         'observations','work','cycle','relaxation') else 2
-    lines = (len(labels)+ncol-1)//ncol
-    stride = 4.84
-    bottom = .28+lines*.338
-    w, h = 6.08, n*stride+bottom
-    fig.set_size_inches(w,h)
-    for i, a in enumerate(axes):
-        x,y,u,v=rectangles[i]
-        top = h-i*stride-.795
-        left = .094*12
-        a.set_position([left/w,(top-v*old_h)/h,old_w*u/w,old_h*v/h])
-        for k in (2*i,2*i+1):
-            tx = left+(p[k][0]-x)*old_w
-            fig.texts[k].set_position((tx/w,(top+.448)/h))
-    fig.legend(handles=handles, labels=labels, loc='center', frameon=False,
-               ncol=ncol, fontsize=14.5, bbox_to_anchor=(.5,.502*bottom/h),
-               handlelength=1.8, labelspacing=.391,columnspacing=1.,handletextpad=.46)
-
-
 def assess(fig,name):
     """Check center alignment, text clearances and measured data limits."""
     fig.canvas.draw()
@@ -1019,11 +970,15 @@ def main():
             'Title':'Physical accuracy in nonlinear interface iterations'}) as book:
         for name in args.select or PLATES:
             print(name, flush=True)
+            number = 116 + list(PLATES).index(name)
             fig = PLATES[name]()
+            arrange(fig, number)
             assess(fig,name)
             book.savefig(fig)
             write_svg(fig,target,name,args.preview)
-            mobile(fig,name)
+            plt.close(fig)
+            fig = PLATES[name]()
+            arrange(fig, number, narrow=True)
             assess(fig,name)
             write_svg(fig,target,name+'-mobile',args.preview)
             plt.close(fig)

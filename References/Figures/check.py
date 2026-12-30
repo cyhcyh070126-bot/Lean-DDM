@@ -233,6 +233,8 @@ def vectors(plates, book):
         _,_,width,height = map(float,root.get("viewBox").split())
         close(width,864)
         for j,(rows,cols,bounds,ylim) in enumerate(panels):
+            left, span = ((81,327) if name=="newton" and not j else (90,312))
+            left += j*432
             ax = root.find(".//{*}g[@id='axes_"+str(j+1)+"']")
             paths = [p.get("d").split() for p in ax.findall(".//{*}path")
                      if p.get("clip-path") and len(p.get("d").split())>7]
@@ -243,11 +245,11 @@ def vectors(plates, book):
                 cmd,x,y,line,x2,y2 = guide.get("d").split()
                 assert (cmd,line)==("M","L")
                 cross = Fraction(11,3) if j==0 else Fraction(11,6)
-                pos = width*(.086+.502*j+.384*(float(cross)-bounds[0])/(bounds[1]-bounds[0]))
+                pos = left+span*(float(cross)-bounds[0])/(bounds[1]-bounds[0])
                 close(float(x),pos,1e-6)
                 close(float(x2),pos,1e-6)
-                close(abs(float(y2)-float(y)),height*.57,1e-6)
-                assert any(abs(t["x0"]-pos)<1e-6 and abs(t["height"]-height*.57)<1e-6
+                close(abs(float(y2)-float(y)),239,1e-6)
+                assert any(abs(t["x0"]-pos)<1e-6 and abs(t["height"]-239)<1e-6
                            for t in page.lines)
             offset = len(traces)
             for pts,col in zip(paths,cols):
@@ -264,8 +266,8 @@ def vectors(plates, book):
                         u=(math.log(r[0]/rows[0][0])/math.log(rows[-1][0]/rows[0][0])+.05)/1.1
                     v=(r[col]-ylim[0])/(ylim[1]-ylim[0])
                     assert 0 <= u <= 1 and 0 <= v <= 1, (name,j,i,u,v)
-                    close(float(x),width*(.086+.502*j+.384*u),1e-6)
-                    close(float(y),height*(1-.279-.57*v),1e-6)
+                    close(float(x),left+span*u,1e-6)
+                    close(float(y),55+239*(1-v),1e-6)
                     points.append((float(x),float(y)))
                     total+=1
             highlights+=marked(name,j,ax,traces[offset:])
@@ -282,24 +284,23 @@ def pdf():
             letters = [[], []]
             for ch in page.chars:
                 font = ch["fontname"].split("+")[-1]
-                assert font in ("TimesNewRomanPSMT","TimesNewRomanPS-BoldMT")
+                assert font in ("TimesNewRomanPSMT","TimesNewRomanPS-BoldMT",
+                                "STIXGeneral-BoldItalic","STIXGeneral-Bold","STIXGeneral-Regular")
                 x,y = ch["x0"],ch["top"]
                 assert 0 <= x <= ch["x1"] <= page.width and 0 <= y <= ch["bottom"] <= page.height
                 if y < 38:
                     col = int(x >= page.width/2)
-                    if x < page.width*(.086 + .502*col):
-                        assert font == "TimesNewRomanPS-BoldMT"
+                    assert font == "TimesNewRomanPS-BoldMT"
+                    if x < 45 + 432*col:
                         letters[col].append(ch["text"])
-                    else:
-                        assert font == "TimesNewRomanPSMT"
-                    close(ch["size"],17)
+                    close(ch["size"],24.8)
                 elif ch["upright"]:
-                    assert round(ch["size"],1) in {12.5,13.5,14.5,16.0}
+                    assert round(ch["size"],1) in {17.7,18.2,24.8}
                 shade = ch["non_stroking_color"]
                 if isinstance(shade,(int,float)):
                     shade=(shade,)
                 if any(shade):
-                    assert y>38 and font.endswith("BoldMT")
+                    assert y>38 and (font.endswith("BoldMT") or font == "STIXGeneral-BoldItalic")
                     colors["".join(f"{round(255*x):02x}" for x in shade)] += 1
             assert set(colors)==[{"006e6a"},{"006e6a","b5440d"},set(),set(),
                                     {"006e6a"},{"006e6a"},{"006e6a","b5440d"},set(),set()][i]

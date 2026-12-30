@@ -6,7 +6,7 @@ Local equilibrium leaves three issues unresolved. The subdomain fields must agre
 
 Read the diagram as a map of questions. For an actual chain of Lean dependencies, follow the [proof terms](Paths.md). For citations between papers see the [historical register](../../References/history.json) and [passages with direct citations](../Recovery/CitationPaths.md).
 
-```mermaid
+<p id="chapter-route-04" align="center"><a href="../../Visualization/routes/chapter-route-04.svg"><picture><source media="(max-width: 680px)" srcset="../../Visualization/routes/chapter-route-04-mobile.svg"><img src="../../Visualization/routes/chapter-route-04.svg" width="1080" alt="Boundary exchange and learned local maps"></picture></a></p><p><strong>Fig. A1.</strong> Boundary exchange and learned local maps. In the narrow layout, identical labels across panels refer to the same node.</p><details><summary>Diagram source</summary><pre>```mermaid
 flowchart TD
     PDE["Local boundary value problems"] --> O["Overlap: transfer traces"]
     PDE --> V["Weak problem and energy"]
@@ -23,7 +23,7 @@ flowchart TD
     K --> B
     D --> N["Learned local maps"]
     B --> N
-```
+```</pre></details>
 
 ## 1. A solution on the union
 

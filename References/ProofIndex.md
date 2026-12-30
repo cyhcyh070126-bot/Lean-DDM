@@ -4,7 +4,7 @@
 
 Follow **353 direct proof references** among **287 explicit theorems** in 39 companion files. Each name opens the declaration in Lean. A dash means no direct neighbor in this selection. A theorem may still use definitions, generated equations, Mathlib or the main atlas. Depth counts the longest chain of selected references ending at the theorem, starting at zero.
 
-![Selected direct dependencies for the two weighted Schwarz limits and the endpoint example.](Figures/weighted_proof.svg)
+<p align="center"><a href="Figures/weighted_proof.svg"><picture><source media="(max-width: 680px)" srcset="../docs/figures/weighted-proof-mobile.svg"><img src="Figures/weighted_proof.svg" width="1080" alt="Selected direct dependencies for the two weighted Schwarz limits and the endpoint example."></picture></a></p><p><strong>Fig. 1.</strong> The 19 theorems share 21 direct references. Each arrow points from a prerequisite to a proof that uses it.</p>
 
 [Derivation](WeightedSchwarz.md) · [Vector map](Figures/weighted_proof.pdf?raw=1)
 

@@ -9,11 +9,11 @@ const root = path.resolve(__dirname, '..');
 const plates = [
   ['Experiments/Figures/overlap.svg', 'Overlapping Schwarz',
    'How overlap changes the number of sweeps',
-   'The top panels show the local nodal errors after the first pair of solves with boundary data xy, mesh spacing 1/64 and overlap 1/4. The dashed cuts mark the transfer locations. Widths of 1/16, 1/8, 1/4 and 1/2 take 48, 25, 13 and 7 pairs to reach a maximum nodal error of 10⁻⁸ on each tested mesh. The lower right panel compares the discrete and continuous first-mode factors.',
+   'The sweep count is n and the grid spacing is h. The top panels show the local nodal errors after the first pair of solves with boundary data xy, mesh spacing 1/64 and overlap 1/4. The dashed cuts mark the transfer locations. Widths of 1/16, 1/8, 1/4 and 1/2 take 48, 25, 13 and 7 pairs to reach a maximum nodal error of 10⁻⁸ on each tested mesh. The lower right panel compares the discrete and continuous first-mode factors.',
    'Experiments/Figures/overlap.csv'],
   ['docs/figures/trace-fields.svg', 'Interface reactions',
    'Three reconstructions at the same interface update',
-   'A global P1 solve on 4,096 triangles supplies the reference. The dashed vertical line marks the cut at x = 1. Each method recovers both interiors by finite elements after 27 updates. In panel (g), directly substituting the learned reaction leaves a maximum error of 0.0133. The guarded run reaches 1.04 × 10⁻⁸. The lower color scale has a display floor of 10⁻¹⁰. The profiles and reported maxima use the original values.',
+   'The field u is sampled at height y along the interface. A global P1 solve on 4,096 triangles supplies the reference. The dashed vertical line marks the cut at x = 1. Each method recovers both interiors by finite elements after 27 updates. In panel (g), directly substituting the learned reaction leaves a maximum error of 0.0133. The guarded run reaches 1.04 × 10⁻⁸. The lower color scale has a display floor of 10⁻¹⁰. The profiles and reported maxima use the original values.',
    'docs/figures/matched.csv   ·   fit 617'],
   ['docs/figures/trace-loads.svg', 'Stopping tests',
    'A small trace step can leave a large field error',
@@ -25,39 +25,43 @@ const plates = [
    'Supplements/Reactions/README.md   ·   elasticity.py   ·   fit 17'],
   ['Supplements/Atlas/nonlinear.svg', 'Nonlinear diffusion',
    'Local Newton calls with matched Picard corrections',
-   'The fields and histories use one load at amplitude 0.65, fit 625 and tolerance parameter 0.075. Panel (c) gives errors in units of 10⁻⁸. Concentric markers show coincident histories. The bars total 96 runs per method and amplitude. Across all 288 cases, the constrained network saves 390 calls against two Picard steps and five against the unconstrained network with one Picard step. These counts exclude training and residual evaluation.',
+   'The fields and histories use one load at amplitude 0.65, fit 625 and tolerance parameter 0.075. The index k counts trace updates. Panel (c) gives errors in units of 10⁻⁸. Concentric markers show coincident histories. The bars total 96 runs per method and amplitude. Across all 288 cases, the constrained network saves 390 calls against two Picard steps and five against the unconstrained network with one Picard step. These counts exclude training and residual evaluation.',
    'Supplements/Atlas/nonlinear.csv   ·   suite C'],
   ['docs/figures/tube-section.svg', 'Static quarter tube',
    'Faster convergence of the learned interface map',
-   'The reference ties both quadratic FE meshes at 15,741 interface locations. At z = 2 we compare the reference with the predicted inner field and the outer FE field recovered at the accelerated trace. The dashed arc marks the interface. Both color bars use units of 10⁻³. IQN-ILS reaches the prescribed defect tolerance in 24 updates, compared with 118 for fixed relaxation. At both exits the relative interface displacement error is approximately 2.09%. Each history uses the reference trace norm for normalization.',
+   'The reference ties both quadratic FE meshes at 15,741 interface locations. The index k counts interface updates. At z = 2 we compare the reference with the predicted inner field and the outer FE field recovered at the accelerated trace. The dashed arc marks the interface. Both color bars use units of 10⁻³. IQN-ILS reaches the prescribed defect tolerance in 24 updates, compared with 118 for fixed relaxation. At both exits the relative interface displacement error is approximately 2.09%. Each history uses the reference trace norm for normalization.',
    'Supplements/Refinement/README.md   ·   docs/figures/tube_p2.csv'],
   ['docs/figures/tube-balance.svg', 'Static quarter tube',
    'Checking force balance without a global solution',
-   'Here the trace defect uses the current trace norm. Two additional local Dirichlet solves supply the reactions at each sample. The imbalance is the norm of their sum divided by the sum of their norms. Between IQN-ILS updates 6 and 24, the trace defect drops by a factor of about 91,300 while the imbalance rises from 9.73% to 11.47%. The connecting segments join measured checkpoints.',
+   'Here k counts interface updates and the trace defect uses the current trace norm. Two additional local Dirichlet solves supply the reactions at each sample. The imbalance is the norm of their sum divided by the sum of their norms. Between IQN-ILS updates 6 and 24, the trace defect drops by a factor of about 91,300 while the imbalance rises from 9.73% to 11.47%. The connecting segments join measured checkpoints.',
    'docs/TubeBalance.md   ·   four shared checkpoints'],
 ];
 
 async function print() {
+  const numbers = fs.readFileSync(path.join(__dirname,'plates.txt'),'utf8').split(/\r?\n/)
+    .filter(line=>line.includes('|')).map(line=>line.split('|')[0]);
   const book = await PDFDocument.create({updateMetadata:false});
   const browser = await chromium.launch({headless:true});
   try {
     const page = await browser.newPage({viewport:{width:1080,height:1520},offline:true});
     for (const [i,[file, topic, title, caption, source]] of plates.entries()) {
+      const number = numbers.indexOf(file) + 1;
+      if (!number) throw Error('No figure number for ' + file);
       const bytes = fs.readFileSync(path.join(root,file));
       const src = 'data:image/svg+xml;base64,' + bytes.toString('base64');
       const html = [
         '<!doctype html><meta charset="utf-8"><title>Lean-DDM</title><style>',
         '@page{margin:0} *{box-sizing:border-box}body{margin:0;width:1080px;',
-        'color:#000000;-webkit-print-color-adjust:exact;font:20px/1.43 "Times New Roman","Liberation Serif",serif}',
-        'article{padding:38px 54px 32px}header,footer{display:flex;align-items:center;justify-content:space-between;',
+        'color:#000000;-webkit-print-color-adjust:exact;font:22px/1.37 "Times New Roman","Liberation Serif",serif}',
+        'article{padding:32px 15px 26px}header,footer{display:flex;align-items:center;justify-content:space-between;',
         'font:17px/1.4 "Times New Roman",serif;color:#000000}',
         'header{border-bottom:1px solid #b2c5d4;padding-bottom:12px;letter-spacing:.5px}',
-        'strong{color:#000000;letter-spacing:1.2px;font-size:16px}h1{font-size:35px;font-weight:normal;',
+        'strong{color:#000000;letter-spacing:1.2px;font-size:16px}h1{font-size:35px;text-align:center;font-weight:bold;',
         'margin:19px 0 23px;line-height:1.13}img{display:block;width:100%;height:auto}',
-        'p{text-wrap:balance;margin:22px 0 0;padding:15px 0 18px;border-top:1px solid #bfceda}.nowrap{white-space:nowrap}',
+        'p{text-align:justify;margin:22px 0 0;padding:15px 0 18px;border-top:1px solid #bfceda}.nowrap{white-space:nowrap}',
         'footer{font-size:17px;color:#000000}</style><article>',
         '<header><strong>LEAN-DDM</strong><span>'+topic+'</span></header>',
-        '<h1>'+title+'</h1><img src="'+src+'"><p>'+
+        '<h1>'+title+'</h1><img src="'+src+'"><p><b>Fig. '+number+'.</b> '+
           caption.replace(/IQN-ILS|FE–NO|FE–FE|[0-9.]+ × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,
                           '<span class="nowrap">$&</span>')+'</p>',
         '<footer><span>'+source+'</span><span>'+(i+1)+' / '+plates.length+'</span></footer></article>'

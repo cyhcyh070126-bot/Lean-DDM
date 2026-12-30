@@ -11,15 +11,17 @@ The current graph combines the [Atlas export](../Supplements/Atlas/declarations.
     <picture>
       <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="../docs/figures/proof-graph-mobile.png">
       <source media="(prefers-reduced-motion: reduce)" srcset="../docs/figures/proof-graph.png">
+      <source media="(max-width: 680px)" type="image/avif" srcset="../docs/figures/proof-graph-mobile.avif">
+      <source media="all" type="image/avif" srcset="../docs/figures/proof-graph.avif">
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../docs/figures/proof-graph-mobile.svg">
       <img src="../docs/figures/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 31 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
   </a>
-</p>
+</p><p><strong>Fig. 1.</strong> One full rotation of the dependency graph. The dark path follows Schur elimination through to acceleration using previous iterates.</p>
 
 [**Watch one turn**](media/proof-graph.mp4?raw=1) · [**Download the interactive graph**](proof-graph.html?raw=1) · [Vector PDF](../docs/figures/proof-graph.pdf) · [Theory labels](#theory-labels)
 
-The [desktop SVG](../docs/figures/proof-graph.svg) and [phone SVG](../docs/figures/proof-graph-mobile.svg) rotate once every 16 seconds. Zoom in to inspect individual branches. The [desktop WebP](media/proof-graph.webp) and [phone WebP](media/proof-graph-mobile.webp) retain the shorter 10-second turn at 20 fps. The phone layout wraps each label onto two lines. Browsers that request reduced motion get the [static figure](../docs/FIGURES.md#proof-graphs).
+The [desktop AVIF](../docs/figures/proof-graph.avif) and [phone AVIF](../docs/figures/proof-graph-mobile.avif) each contain 1,200 frames over 20 seconds. Presentation rates depend on the browser and device. The [desktop SVG](../docs/figures/proof-graph.svg) and [phone SVG](../docs/figures/proof-graph-mobile.svg) provide the same 20-second turn as scalable vector graphics. Zoom in to inspect individual branches. The [desktop WebP](media/proof-graph.webp) and [phone WebP](media/proof-graph-mobile.webp) retain the shorter 10-second turn at 20 fps. The phone layout wraps each label onto two lines. Browsers that request reduced motion get the [static figure](../docs/FIGURES.md#proof-graphs).
 
 The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 31 labels move up and down with their modules. They stay horizontal and keep their order on either side. When two labels approach each other, both shift to leave room for the text. All 6,263 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
 
@@ -63,19 +65,19 @@ The [static graph](../docs/figures/proof-graph.png) and [vector PDF](../docs/fig
 |---|---|
 | [Hybrid solvers](../Supplements/Refinement/README.md?plain=1#L1889) | [History search](../Supplements/SolverBridge/WindowDN.lean#L41) |
 | [Error threshold](../References/Interfaces/ForceLoop.lean#L28571) | [Heavy ball](../Supplements/Probes/MomentumPlan.lean#L49) |
-| [Weighted Schwarz](../References/HSchwarz.lean#L42) | [Energy recovery](../Supplements/Probes/GameEnergy.lean#L99) |
-| [Adaptive probes](../Supplements/Probes/GameOptimal.lean#L59) | [Neural traces](../Supplements/Refinement/README.md?plain=1#L1287) |
-| [Stopping criterion](../DDM/Stopping.lean#L34) | [Thin overlap](../DDM/Thin.lean#L89) |
-| [Probe coverage](../References/ProbeCaps.lean#L84) | [Dirichlet problem](../DDM/Dirichlet.lean#L85) |
-| [Inexact sweeps](../Supplements/Atlas/VariableSweep.lean#L54) | [Robin mismatch](../References/UnpairedRobin.lean#L73) |
-| [Nonlinear residual](../Supplements/Atlas/NonlinearLift.lean#L261) | [Alternating Schwarz](../DDM/Alternating.lean#L117) |
+| [Adaptive probes](../Supplements/Probes/GameOptimal.lean#L59) | [Energy recovery](../Supplements/Probes/GameEnergy.lean#L99) |
+| [Weighted Schwarz](../References/HSchwarz.lean#L42) | [Neural traces](../Supplements/Refinement/README.md?plain=1#L1287) |
 | [Robin transmission](../DDM/Robin.lean#L105) | [Parallel RAS](../References/PoissonFour.lean#L88) |
-| [Reaction data](../Supplements/Probes/ReactionData.lean#L101) | [Newton step](../References/RestrictedNewton.lean#L82) |
-| [Optimal cut](../References/OptimalCut.lean#L212) | [Xu–Zikatanov identity](../DDM/XZ.lean#L333) |
-| [Additive Schwarz](../DDM/Stable.lean#L46) | [Mortar transfer](../Supplements/Interfaces/README.md?plain=1#L799) |
-| [Maximum principle](../DDM/Maximum.lean#L120) | [Dirichlet–Neumann](../DDM/SharpDN.lean#L269) |
-| [Galerkin method](../DDM/Projection.lean#L30) | [BDDC weights](../References/Interfaces/DualPrimal.lean#L2934) |
-| [Poisson equation](../DDM/Poisson.lean#L52) | [Nonlinear cuts](../References/Columns/ColumnCut.lean#L443) |
+| [Probe coverage](../References/ProbeCaps.lean#L84) | [Stopping criterion](../DDM/Stopping.lean#L34) |
+| [Thin overlap](../DDM/Thin.lean#L89) | [Inexact sweeps](../Supplements/Atlas/VariableSweep.lean#L54) |
+| [Optimal cut](../References/OptimalCut.lean#L212) | [Dirichlet problem](../DDM/Dirichlet.lean#L85) |
+| [Robin mismatch](../References/UnpairedRobin.lean#L73) | [Nonlinear cuts](../References/Columns/ColumnCut.lean#L443) |
+| [Xu–Zikatanov identity](../DDM/XZ.lean#L333) | [Mortar transfer](../Supplements/Interfaces/README.md?plain=1#L799) |
+| [Dirichlet–Neumann](../DDM/SharpDN.lean#L269) | [Alternating Schwarz](../DDM/Alternating.lean#L117) |
+| [Reaction data](../Supplements/Probes/ReactionData.lean#L101) | [BDDC weights](../References/Interfaces/DualPrimal.lean#L2934) |
+| [Additive Schwarz](../DDM/Stable.lean#L46) | [Nonlinear residual](../Supplements/Atlas/NonlinearLift.lean#L261) |
+| [Maximum principle](../DDM/Maximum.lean#L120) | [Newton step](../References/RestrictedNewton.lean#L82) |
+| [Poisson equation](../DDM/Poisson.lean#L52) | [Galerkin method](../DDM/Projection.lean#L30) |
 |  | [Schur complement](../DDM/Schur.lean#L101) |
 
 ## Follow a proof
@@ -90,7 +92,7 @@ Choose **Film tour** to visit the original eight scenes across branches. **Repla
 
 The same source data drive all eleven films. The camera and the selection of labels vary by view.
 
-[![The graph grows from Schur condensation to a history search.](media/schwarz.gif)](media/dendrite.mp4)
+<p align="center"><a href="media/dendrite.mp4"><img src="media/schwarz.gif" width="1080" alt="The graph grows from Schur condensation to a history search."></a></p><p><strong>Fig. 2.</strong> Growth of the Schwarz proof graph. The large nodes mark modules.</p>
 
 [**Graph growth**](media/dendrite.mp4) · [**Vector figure**](schwarz.svg) · [Eight results](#eight-results-in-the-close-ups) · [Two overlap widths](#two-overlap-widths)
 
@@ -141,9 +143,9 @@ The white films show the concept headings. The explorer and the dark film includ
 
 ## Two overlap widths
 
-![Two pairs of overlapping finite element solves share a log scale. The wider overlap reaches the error tolerance first.](media/sweeps.gif)
+<p align="center"><a href="media/sweeps.gif"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="media/sweeps-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="media/sweeps-still.webp"><source media="(max-width: 680px)" srcset="media/sweeps-mobile.gif"><img src="media/sweeps.gif" width="1080" alt="Two pairs of overlapping finite element solves share a log scale. The wider overlap reaches the error tolerance first."></picture></a></p>
 
-On $[0,2]\times[0,1]$, use continuous piecewise linear elements on the same triangular grid with $h=1/64$. The harmonic solution $u(x,y)=xy$ supplies the reference nodal values. The lower plot gives the maximum nodal error $E_n$ after sweep $n$. Each column shows two separate local fields. A white dashed line marks the trace sampled by the other subdomain. The common color scale clips absolute errors below $10^{-9}$.
+**Fig. 3.** On $[0,2]\times[0,1]$, use continuous piecewise linear elements on the same triangular grid with $h=1/64$. The harmonic solution $u(x,y)=xy$ supplies the reference nodal values. The lower plot gives the maximum nodal error $E_n$ after sweep $n$. Each column shows two separate local fields. A white dashed line marks the trace sampled by the other subdomain. The common color scale clips absolute errors below $10^{-9}$.
 
 The left solve takes the current trace, the right solve takes its return value, then the next sweep starts. Index $n=0$ denotes the first computed pair. The first index with maximum nodal error $E_n\le 10^{-8}$ is **24** at width $1/8$ and **12** at width $1/4$. The faster case holds its last frame. These are measured results for this grid and loading. The one-dimensional formula in scene 2 has different hypotheses.
 
@@ -158,10 +160,12 @@ Commit the verified Lean sources and embedded chapters before rendering. In a Gi
 Use the rendering dependencies below, including Sharp, ReportLab and Playwright, plus PyMuPDF 1.27.2.3 and pdfplumber 0.11.9. From the repository root run
 
 ```sh
+python Visualization/scene_math.py --write
+python Visualization/check_diagrams.py
 python Visualization/refresh.py render
 ```
 
-This rebuilds both offline viewers, the proof routes, desktop and phone SVGs and PNGs, the vector PDF, the Schwarz diagram, eleven MP4s, four animated WebPs and four GIFs. It runs browser and decoding checks before recording the [render inputs and poster hashes](render-lock.json). Review the images and commit the source figures locally. The book needs that commit ID for its links. Before pushing, run
+This rebuilds both offline viewers, the proof routes, desktop and phone SVGs, AVIFs and PNGs, the vector PDF, the Schwarz diagram, eleven MP4s, four animated WebPs, two stationary WebPs and five GIFs. It runs browser and decoding checks before recording the [render inputs and poster hashes](render-lock.json). Review the images and commit the source figures locally. The book needs that commit ID for its links. Before pushing, run
 
 ```sh
 python Visualization/refresh.py book "$(git rev-parse HEAD)"
@@ -171,6 +175,18 @@ python Visualization/refresh.py check
 Commit the rebuilt book and its revision pin, then push the two commits together. The [Git check](source_revision.py) verifies the source pin in the full-history Lean job. The figure job compares the table of contents, plate titles, captions and links against the [book inventory](plates.txt). The [documentation check](../Verification/Scripts/check_readme.py) rebuilds the graph in memory and compares the Lean inputs, render records, poster and media digests and the figure book's plate fingerprint. It runs on changes to Lean files. These checks detect stale tracked files. They do not establish the correctness of a proof or rerender video on CI.
 
 Chapter exports under `References/` use `*_graph.csv` and a Lean file named for the root namespace in the same folder. The reader resolves each explicit theorem using its enclosing Lean namespaces. Local names may recur in different namespaces. Every fully qualified name must occur once in the export and match its source line. Changes to topic labels, reviewed totals or root modules also require updating the corresponding tests and text.
+
+## Chapter diagrams
+
+The [chapter diagrams](../docs/FIGURES.md#chapter-diagrams) have separate wide and narrow layouts. Each chapter retains the directed graph in the **Diagram source** disclosure. A repeated node across rows of a narrow diagram keeps its original identity. [The checker](check_diagrams.py) compares the source labels and the multiset of directed edges against both SVGs.
+
+To regenerate the diagrams, use the same Times New Roman installation as for the numerical plots, Matplotlib, fontTools, Node and `@viz-js/viz` 3.32.0. Graphviz lays out the branches. The [renderer](chapter_diagrams.py) sets the glyphs, arranges disconnected components and checks the spacing. Run the following from the repository root.
+
+```sh
+npm install --no-save --no-package-lock @viz-js/viz@3.32.0
+python Visualization/chapter_diagrams.py --write
+python Visualization/check_diagrams.py
+```
 
 ## Reproduce the animations
 
@@ -189,7 +205,7 @@ python poster_pdf.py
 
 The [PDF exporter](poster_pdf.py) reads the Bézier curves, node positions and labels directly from `node poster.cjs --paths`. It embeds Times New Roman (set `TIMES_TTF` to the regular TTF path outside Windows) and checks that the single page contains no raster images and that all 31 labels can be extracted in order.
 
-For the films, run in this directory with Python 3.13, Node.js 24, Chromium and FFmpeg 7.1 with libx264 and libwebp_anim. The renderer uses Playwright Core. Set `FFMPEG` to the executable if it is outside your search path.
+For the films, run in this directory with Python 3.13, Node.js 24, Chromium and FFmpeg with libx264, libwebp_anim and libsvtav1. The renderer uses Playwright Core. Set `FFMPEG` to the executable if it is outside your search path.
 
 ```sh
 python -m pip install -r ../Experiments/Figures/requirements.txt Pillow==12.0.0

@@ -22,7 +22,7 @@ const {chromium}=require('playwright-core');
         const out=[header,'<title id="heading">Domain decomposition in Lean 4</title>',
           '<desc id="description">The '+D.nodes.length+' modules, '+D.links.length+' directed inter-module connections and '+D.leaves.length+' source points rotate together. '+scene[0].labels.length+' topic labels follow their modules.</desc>',
           '<rect width="100%" height="100%" fill="white"/>','<g fill="none" stroke-linecap="round" stroke-linejoin="round">'];
-        const attr=(name,values)=>'<animate attributeName="'+name+'" dur="16s" repeatCount="indefinite" values="'+values.concat(values[0]).join(';')+'"/>';
+        const attr=(name,values)=>'<animate attributeName="'+name+'" dur="20s" repeatCount="indefinite" values="'+values.concat(values[0]).join(';')+'"/>';
         function draw(d,color,width,alpha,kind){
           out.push('<path data-kind="'+kind+'" stroke="'+color+'" stroke-width="'+Math.round(width*k)+'" opacity="'+alpha+'" d="'+d[0]+'">'+attr('d',d)+'</path>')
         }
@@ -74,7 +74,7 @@ const {chromium}=require('playwright-core');
         for(const group of groups(badges,e=>tone(e.c)+Math.round(e.w))){
           dots(group.map(e=>M[e.i].p),group[0].c,Math.round(group[0].w)*1.23,'module')
         }
-        const fs=small?43:18.4;
+        const fs=small?43:21.3;
         const line=(a,b)=>'M'+a+'L'+b;
         const pos=(x,y)=>Math.round(x*k)+' '+Math.round(y*k);
         const leaders=[],text=[];
@@ -82,18 +82,18 @@ const {chromium}=require('playwright-core');
           const data=scene.map(f=>f.labels[j]);
           const coords=data.map(r=>pos(r.x0,r.y0)),node=data.map(r=>pos(r.x,r.y));
           const lines=node.map((q,i)=>line(q,coords[i]));
-          draw(lines,'white',fs*.18,.86,'leader-halo');
-          draw(lines,l.color,fs*.055,.78,'leader');
+          draw(lines,'white',fs*.11,.68,'leader-halo');
+          draw(lines,l.color,fs*.043,.73,'leader');
           draw(coords.map(p=>'M'+p+'h0'),l.color,fs*.18,1,'anchor');
           const radius=(l.module==='DDM.Schur'||l.module==='WindowDN') ? .60 : .40;
           leaders.push(()=>{
-            draw(node.map(p=>'M'+p+'h0'),'#fff',fs*(radius+.146),1,'focus-halo');
+            draw(node.map(p=>'M'+p+'h0'),'#fff',fs*(radius+.104),1,'focus-halo');
             draw(node.map(p=>'M'+p+'h0'),l.color,fs*radius,1,'focus')
           });
           const parts=!small?[l.text]:l.text==='Dirichlet–Neumann'?['Dirichlet–','Neumann']:l.text.split(' ');
           for(const [i,part] of parts.entries()){
             const y=data.map(e=>Math.round((e.y0+fs*(.335+1.10*(i-(parts.length-1)/2)))*k));
-            const pad=small?16:21;
+            const pad=small?16:10;
             const x=(l.isLeft?pad:w-pad)*k;
             text.push('<text x="'+x+'" y="'+y[0]+'" fill="'+l.color+'" text-anchor="'+(l.isLeft?'start':'end')+'">'+part+attr('y',y)+'</text>')
           }

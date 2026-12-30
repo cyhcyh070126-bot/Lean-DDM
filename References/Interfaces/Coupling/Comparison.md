@@ -13,7 +13,7 @@ A fit at one state measures an offset. The error at equilibrium also depends on 
   </a>
 </p>
 
-**An exact scalar example.** The FE solution is zero. In panel (a) the intercept is the error after one exchange from that solution. The intersection with the identity gives the equilibrium. Panel (b) follows ten full updates from zero. The displacement scale is one.
+**Fig. 1. An exact scalar example.** The FE solution is zero. In panel (a) the intercept is the error after one exchange from that solution. The intersection with the identity gives the equilibrium. Panel (b) follows ten full updates from zero. The displacement scale is one. $T(x)$ is the displacement returned for input $x$, and $k$ is the interface update index.
 
 ```math
 \begin{aligned}

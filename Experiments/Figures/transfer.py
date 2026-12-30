@@ -117,6 +117,9 @@ def draw():
     legend=fig.legend(handles=handles,ncol=3,loc="lower center",bbox_to_anchor=(.507,.015),
                       frameon=False,columnspacing=2.65,handlelength=2.6,handletextpad=.6)
     paper.finish(fig)
+    from Visualization.study_plates import compose
+    compose(fig, 28, HERE/"transfer-mobile.svg" if "--write" in sys.argv else None)
+    legend, = fig.legends
     renderer=fig.canvas.get_renderer()
     for ax in fig.axes:
         if not ax.axison:

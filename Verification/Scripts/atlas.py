@@ -74,4 +74,7 @@ report = render(D, decl, "DDM", "DDM.Error", "dendrite-strong", "prism",
                 Path("Visualization/Website/atlas.svg"), custom={k:v[0] for k,v in rows.items()},
                 positions={k:v[1:] for k,v in rows.items()})
 assert report["label_count"] == len(rows)
+sys.path.insert(0, str(Path("Visualization").resolve()))
+from network_sheet import publish
+publish(Path("Visualization/Website/atlas.svg").read_bytes(), True)
 print(report["canvas"], report["label_count"], report["assertions"])

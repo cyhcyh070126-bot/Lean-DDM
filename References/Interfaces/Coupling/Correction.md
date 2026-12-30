@@ -39,7 +39,7 @@ The harmonic test $p=g$ is the unique minimax choice on a nontrivial trace space
   </a>
 </p>
 
-**Changing the test on the same predicted fields.** Each dot compares two IQN-ILS runs with the same discretization, fit and load. Errors are relative to the physical FE trace in (a) and to the full FE field in (b). Both axes use the same reference energy metric within each panel. The harmonic test removes all six violations of the 1% trace target. Nine of the 60 reconstructed fields still miss the 1% field target.
+**Fig. 1. Changing the test on the same predicted fields.** Each dot compares two IQN-ILS runs with the same discretization, fit and load. Errors are relative to the physical FE trace in (a) and to the full FE field in (b). Both axes use the same reference energy metric within each panel. The harmonic test removes all six violations of the 1% trace target. Nine of the 60 reconstructed fields still miss the 1% field target. Each panel compares the error obtained with nodal reactions against that obtained with harmonic tests.
 
 [Interval replay](harmonic.py) verifies the same classifications for the quarter step and Aitken. The [trace bounds](data/harmonic.csv) are at most 0.2319632%. In model 0, load 0 the IQN fit drops a singular mode. The filtered inverse uses enclosed spectral projectors for the smaller Gram matrix and checks separation from the cutoff. A full-rank inverse throughout would test a different algorithm.
 
@@ -78,7 +78,7 @@ Here the upper stiffness for the tangent is evaluated at the trial. The bound fo
   </a>
 </p>
 
-**Same trace, increasing interior defect.** The two panels use (model, load) equal to (1, 3) and (9, 4). Starting from a physical trial interior, multiply the difference to the predicted interior at that trace by $j/32$, with $j=1,2,4,8,16,32,64$. The trace remains fixed. Both axes report upper endpoints divided by $\lVert f\rVert$. Each force difference includes the uncertainty in the physical comparison solve. The last two curves share one linear solve. The [78 comparisons](data/tangent.csv) include $j=32$ for all 60 cases and three extended sweeps at (1, 3), (9, 4) and (8, 2) as detailed in [the checker](tangent.py).
+**Fig. 2. Same trace, increasing interior defect.** The two panels use (model, load) equal to (1, 3) and (9, 4). Starting from a physical trial interior, multiply the difference to the predicted interior at that trace by $j/32$, with $j=1,2,4,8,16,32,64$. The trace remains fixed. Both axes report upper endpoints divided by $\lVert f\rVert$. Each force difference includes the uncertainty in the physical comparison solve. The last two curves share one linear solve. The [78 comparisons](data/tangent.csv) include $j=32$ for all 60 cases and three extended sweeps at (1, 3), (9, 4) and (8, 2) as detailed in [the checker](tangent.py).
 
 ## A single full-field correction
 
@@ -143,7 +143,7 @@ must be positive to use this expression as an error bound. One can use $\Phi_\si
   </a>
 </p>
 
-**Optimizing the bound.** At the stored proxy root estimates $p$, the maximum is over all 60 predicted fields. Both ordinates show $100E(t)$. The lower endpoint of the common 1% interval lies between 0.65736805 and 0.65736806. The upper endpoint lies between 1.06098409 and 1.06098410. At the unique optimum the decreasing bound for model 1, load 3 meets the increasing bound for model 9, load 4.
+**Fig. 3. Optimizing the bound.** At the stored proxy root estimates $p$, the maximum is over all 60 predicted fields. Both ordinates show $100E(t)$. The lower endpoint of the common 1% interval lies between 0.65736805 and 0.65736806. The upper endpoint lies between 1.06098409 and 1.06098410. At the unique optimum the decreasing bound for model 1, load 3 meets the increasing bound for model 9, load 4. $t$ is the correction step. The bounds are relative and expressed in percent.
 
 | Quantity | Lower endpoint | Upper endpoint |
 |---|---:|---:|
@@ -165,7 +165,7 @@ For each case consider **any** return within $10^{-5}\lVert f\rVert$ of the stor
   </a>
 </p>
 
-**Observed error after correction.** Each point starts from an IQN-ILS return. The axes use relative trace and full-field error, respectively, with the corresponding physical FE norm as denominator. The horizontal line marks 1%. The diagonal marks equal errors.
+**Fig. 4. Observed error after correction.** Each point starts from an IQN-ILS return. The axes use relative trace and full-field error, respectively, with the corresponding physical FE norm as denominator. The horizontal line marks 1%. The diagonal marks equal errors. The axes compare errors before and after the correction.
 
 | Step | Largest observed trace error | Largest observed field error |
 |---|---:|---:|

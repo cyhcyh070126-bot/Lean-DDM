@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 864 330" width="864" height="330" role="img">
+<title>Generalized eigenvalues on a patch</title>
+<defs><path id="r112" d="M-2 825 280 939H318V725Q389 846 460.5 894.5Q532 943 611 943Q749 943 841 835Q954 703 954 491Q954 254 818 99Q706 -28 536 -28Q462 -28 408 -7Q368 8 318 53V-226Q318 -320 329.5 -345.5Q341 -371 369.5 -386.0Q398 -401 473 -401V-438H-7V-401H18Q73 -402 112 -380Q131 -369 141.5 -344.5Q152 -320 152 -220V646Q152 735 144.0 759.0Q136 783 118.5 795.0Q101 807 71 807Q47 807 10 793ZM318 666V324Q318 213 327 178Q341 120 395.5 76.0Q450 32 533 32Q633 32 695 110Q776 212 776 397Q776 607 684 720Q620 798 532 798Q484 798 437 774Q401 756 318 666Z"/><path id="r101" d="M218 571Q217 367 317 251Q417 135 552 135Q642 135 708.5 184.5Q775 234 820 354L851 334Q830 197 729.0 84.5Q628 -28 476 -28Q311 -28 193.5 100.5Q76 229 76 446Q76 681 196.5 812.5Q317 944 499 944Q653 944 752.0 842.5Q851 741 851 571ZM218 629H642Q637 717 621 753Q596 809 546.5 841.0Q497 873 443 873Q360 873 294.5 808.5Q229 744 218 629Z"/><path id="r110" d="M331 749Q492 943 638 943Q713 943 767.0 905.5Q821 868 853 782Q875 722 875 598V207Q875 120 889 89Q900 64 924.5 50.0Q949 36 1015 36V0H562V36H581Q645 36 670.5 55.5Q696 75 706 113Q710 128 710 207V582Q710 707 677.5 763.5Q645 820 568 820Q449 820 331 690V207Q331 114 342 92Q356 63 380.5 49.5Q405 36 480 36V0H27V36H47Q117 36 141.5 71.5Q166 107 166 207V547Q166 712 158.5 748.0Q151 784 135.5 797.0Q120 810 94 810Q66 810 27 795L12 831L288 943H331Z"/><path id="r99" d="M842 348Q805 167 697.0 69.5Q589 -28 458 -28Q302 -28 186.0 103.0Q70 234 70 457Q70 673 198.5 808.0Q327 943 507 943Q642 943 729.0 871.5Q816 800 816 723Q816 685 791.5 661.5Q767 638 723 638Q664 638 634 676Q617 697 611.5 756.0Q606 815 571 846Q536 876 474 876Q374 876 313 802Q232 704 232 543Q232 379 312.5 253.5Q393 128 530 128Q628 128 706 195Q761 241 813 362Z"/><path id="r105" d="M297 1422Q339 1422 368.5 1392.5Q398 1363 398 1321Q398 1279 368.5 1249.0Q339 1219 297 1219Q255 1219 225.0 1249.0Q195 1279 195 1321Q195 1363 224.5 1392.5Q254 1422 297 1422ZM380 943V207Q380 121 392.5 92.5Q405 64 429.5 50.0Q454 36 519 36V0H74V36Q141 36 164.0 49.0Q187 62 200.5 92.0Q214 122 214 207V560Q214 709 205 753Q198 785 183.0 797.5Q168 810 142 810Q114 810 74 795L60 831L336 943Z"/><path id="r108" d="M379 1422V207Q379 121 391.5 93.0Q404 65 430.0 50.5Q456 36 527 36V0H78V36Q141 36 164.0 49.0Q187 62 200.0 92.0Q213 122 213 207V1039Q213 1194 206.0 1229.5Q199 1265 183.5 1278.0Q168 1291 144 1291Q118 1291 78 1275L61 1310L334 1422Z"/><path id="r95" d="M1042 -442H-17V-358H1042Z"/><path id="r103" d="M309 334Q225 375 180.0 448.5Q135 522 135 611Q135 747 237.5 845.0Q340 943 500 943Q631 943 727 879H921Q964 879 971.0 876.5Q978 874 981 868Q987 859 987 836Q987 810 982 800Q979 795 971.5 792.0Q964 789 921 789H802Q858 717 858 605Q858 477 760.0 386.0Q662 295 497 295Q429 295 358 315Q314 277 298.5 248.5Q283 220 283 200Q283 183 299.5 167.0Q316 151 364 144Q392 140 504 137Q710 132 771 123Q864 110 919.5 54.0Q975 -2 975 -84Q975 -197 869 -296Q713 -442 462 -442Q269 -442 136 -355Q61 -305 61 -251Q61 -227 72 -203Q89 -166 142 -100Q149 -91 244 8Q192 39 170.5 63.5Q149 88 149 119Q149 154 177.5 201.0Q206 248 309 334ZM483 895Q409 895 359.0 836.0Q309 777 309 655Q309 497 377 410Q429 344 509 344Q585 344 634.0 401.0Q683 458 683 580Q683 739 614 829Q563 895 483 895ZM299 0Q252 -51 228.0 -95.0Q204 -139 204 -176Q204 -224 262 -260Q362 -322 551 -322Q731 -322 816.5 -258.5Q902 -195 902 -123Q902 -71 851 -49Q799 -27 645 -23Q420 -17 299 0Z"/><path id="r114" d="M332 943V737Q447 943 568 943Q623 943 659.0 909.5Q695 876 695 832Q695 793 669.0 766.0Q643 739 607 739Q572 739 528.5 773.5Q485 808 464 808Q446 808 425 788Q380 747 332 653V214Q332 138 351 99Q364 72 397.0 54.0Q430 36 492 36V0H23V36Q93 36 127 58Q152 74 162 109Q167 126 167 206V561Q167 721 160.5 751.5Q154 782 136.5 796.0Q119 810 93 810Q62 810 23 795L13 831L290 943Z"/><path id="r97" d="M583 132Q442 23 406 6Q352 -19 291 -19Q196 -19 134.5 46.0Q73 111 73 217Q73 284 103 333Q144 401 245.5 461.0Q347 521 583 607V643Q583 780 539.5 831.0Q496 882 413 882Q350 882 313 848Q275 814 275 770L277 712Q277 666 253.5 641.0Q230 616 192 616Q155 616 131.5 642.0Q108 668 108 713Q108 799 196.0 871.0Q284 943 443 943Q565 943 643 902Q702 871 730 805Q748 762 748 629V318Q748 187 753.0 157.5Q758 128 769.5 118.0Q781 108 796 108Q812 108 824 115Q845 128 905 188V132Q793 -18 691 -18Q642 -18 613.0 16.0Q584 50 583 132ZM583 197V546Q432 486 388 461Q309 417 275.0 369.0Q241 321 241 264Q241 192 284.0 144.5Q327 97 383 97Q459 97 583 197Z"/><path id="r109" d="M336 748Q436 848 454 863Q499 901 551.0 922.0Q603 943 654 943Q740 943 802.0 893.0Q864 843 885 748Q988 868 1059.0 905.5Q1130 943 1205 943Q1278 943 1334.5 905.5Q1391 868 1424 783Q1446 725 1446 601V207Q1446 121 1459 89Q1469 67 1496.0 51.5Q1523 36 1584 36V0H1132V36H1151Q1210 36 1243 59Q1266 75 1276 110Q1280 127 1280 207V601Q1280 713 1253 759Q1214 823 1128 823Q1075 823 1021.5 796.5Q968 770 892 698L890 687L892 644V207Q892 113 902.5 90.0Q913 67 942.0 51.5Q971 36 1041 36V0H578V36Q654 36 682.5 54.0Q711 72 722 108Q727 125 727 207V601Q727 713 694 762Q650 826 571 826Q517 826 464 797Q381 753 336 698V207Q336 117 348.5 90.0Q361 63 385.5 49.5Q410 36 485 36V0H32V36Q95 36 120.0 49.5Q145 63 158.0 92.5Q171 122 171 207V557Q171 708 162 752Q155 785 140.0 797.5Q125 810 99 810Q71 810 32 795L17 831L293 943H336Z"/><path id="r104" d="M333 1422V752Q444 874 509.0 908.5Q574 943 639 943Q717 943 773.0 900.0Q829 857 856 765Q875 701 875 531V207Q875 120 889 88Q899 64 923.0 50.0Q947 36 1011 36V0H561V36H582Q646 36 671.0 55.5Q696 75 706 113Q709 129 709 207V531Q709 681 693.5 728.0Q678 775 644.0 798.5Q610 822 562 822Q513 822 460.0 796.0Q407 770 333 691V207Q333 113 343.5 90.0Q354 67 382.5 51.5Q411 36 481 36V0H27V36Q88 36 123 55Q143 65 155.0 93.0Q167 121 167 207V1036Q167 1193 159.5 1229.0Q152 1265 136.5 1278.0Q121 1291 95 1291Q74 1291 27 1275L13 1310L287 1422Z"/><path id="r111" d="M512 943Q720 943 846 785Q953 650 953 475Q953 352 894.0 226.0Q835 100 731.5 36.0Q628 -28 501 -28Q294 -28 172 137Q69 276 69 449Q69 575 131.5 699.5Q194 824 296.0 883.5Q398 943 512 943ZM481 878Q428 878 374.5 846.5Q321 815 288.0 736.0Q255 657 255 533Q255 333 334.5 188.0Q414 43 544 43Q641 43 704.0 123.0Q767 203 767 398Q767 642 662 782Q591 878 481 878Z"/><path id="r117" d="M867 916V361Q867 202 874.5 166.5Q882 131 898.5 117.0Q915 103 937 103Q968 103 1007 120L1021 85L747 -28H702V166Q584 38 522.0 5.0Q460 -28 391 -28Q314 -28 257.5 16.5Q201 61 179.0 131.0Q157 201 157 329V738Q157 803 143.0 828.0Q129 853 101.5 866.5Q74 880 2 879V916H323V303Q323 175 367.5 135.0Q412 95 475 95Q518 95 572.5 122.0Q627 149 702 225V744Q702 822 673.5 849.5Q645 877 555 879V916Z"/><path id="r116" d="M330 1217V916H544V846H330V252Q330 163 355.5 132.0Q381 101 421 101Q454 101 485.0 121.5Q516 142 533 182H572Q537 84 473.0 34.5Q409 -15 341 -15Q295 -15 251.0 10.5Q207 36 186.0 83.5Q165 131 165 230V846H20V879Q75 901 132.5 953.5Q190 1006 235 1078Q258 1116 299 1217Z"/><path id="r102" d="M422 844V242Q422 114 450 80Q487 36 549 36H632V0H85V36H126Q166 36 199.0 56.0Q232 76 244.5 110.0Q257 144 257 242V844H79V916H257V976Q257 1113 301.0 1208.0Q345 1303 435.5 1361.5Q526 1420 639 1420Q744 1420 832 1352Q890 1307 890 1251Q890 1221 864.0 1194.5Q838 1168 808 1168Q785 1168 759.5 1184.5Q734 1201 697.0 1255.5Q660 1310 629 1329Q598 1348 560 1348Q514 1348 482.0 1323.5Q450 1299 436.0 1247.5Q422 1196 422 982V916H658V844Z"/><path id="r122" d="M860 281 849 0H41V36L649 846H349Q252 846 222.0 833.5Q192 821 173 786Q146 736 142 662H102L108 916H876V879L262 67H596Q701 67 738.5 84.5Q776 102 799 146Q815 178 826 281Z"/><path id="r115" d="M656 943V631H623Q585 778 525.5 831.0Q466 884 374 884Q304 884 261.0 847.0Q218 810 218 765Q218 709 250 669Q281 628 376 582L522 511Q725 412 725 250Q725 125 630.5 48.5Q536 -28 419 -28Q335 -28 227 2Q194 12 173 12Q150 12 137 -14H104V313H137Q165 173 244.0 102.0Q323 31 421 31Q490 31 533.5 71.5Q577 112 577 169Q577 238 528.5 285.0Q480 332 335.0 404.0Q190 476 145 534Q100 591 100 678Q100 791 177.5 867.0Q255 943 378 943Q432 943 509 920Q560 905 577 905Q593 905 602.0 912.0Q611 919 623 943Z"/><path id="r100" d="M711 103Q644 33 580.0 2.5Q516 -28 442 -28Q292 -28 180.0 97.5Q68 223 68 420Q68 617 192.0 780.5Q316 944 511 944Q632 944 711 867V1036Q711 1193 703.5 1229.0Q696 1265 680.0 1278.0Q664 1291 640 1291Q614 1291 571 1275L558 1310L831 1422H876V363Q876 202 883.5 166.5Q891 131 907.5 117.0Q924 103 946 103Q973 103 1018 120L1029 85L757 -28H711ZM711 173V645Q705 713 675.0 769.0Q645 825 595.5 853.5Q546 882 499 882Q411 882 342 803Q251 699 251 499Q251 297 339.0 189.5Q427 82 535 82Q626 82 711 173Z"/></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g transform="translate(33.062 12) scale(1.18)">
+<g data-node="pencil_gram"><title>pencil_gram</title>
+<rect x="177.455" y="145.996" width="120.463" height="40" rx="6" fill="#edf2fa" stroke="#546496" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(188.955 171.696) scale(0.009521484 -0.009521484)" aria-label="pencil_gram">
+<use xlink:href="#r112" x="0"/>
+<use xlink:href="#r101" x="1024"/>
+<use xlink:href="#r110" x="1933"/>
+<use xlink:href="#r99" x="2957"/>
+<use xlink:href="#r105" x="3866"/>
+<use xlink:href="#r108" x="4435"/>
+<use xlink:href="#r95" x="5004"/>
+<use xlink:href="#r103" x="6028"/>
+<use xlink:href="#r114" x="7052"/>
+<use xlink:href="#r97" x="7734"/>
+<use xlink:href="#r109" x="8643"/>
+</g>
+</g>
+<g data-node="pencil_change"><title>pencil_change</title>
+<rect x="125.874" y="218.998" width="135.612" height="40" rx="6" fill="#ffffff" stroke="#46637d" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(137.375 244.698) scale(0.009521484 -0.009521484)" aria-label="pencil_change">
+<use xlink:href="#r112" x="0"/>
+<use xlink:href="#r101" x="1024"/>
+<use xlink:href="#r110" x="1933"/>
+<use xlink:href="#r99" x="2957"/>
+<use xlink:href="#r105" x="3866"/>
+<use xlink:href="#r108" x="4435"/>
+<use xlink:href="#r95" x="5004"/>
+<use xlink:href="#r99" x="6028"/>
+<use xlink:href="#r104" x="6937"/>
+<use xlink:href="#r97" x="7961"/>
+<use xlink:href="#r110" x="8870"/>
+<use xlink:href="#r103" x="9894"/>
+<use xlink:href="#r101" x="10918"/>
+</g>
+</g>
+<g data-node="normal_unit"><title>normal_unit</title>
+<rect x="437.526" y="145.996" width="118.318" height="40" rx="6" fill="#edf2fa" stroke="#546496" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(449.025 171.696) scale(0.009521484 -0.009521484)" aria-label="normal_unit">
+<use xlink:href="#r110" x="0"/>
+<use xlink:href="#r111" x="1024"/>
+<use xlink:href="#r114" x="2048"/>
+<use xlink:href="#r109" x="2730"/>
+<use xlink:href="#r97" x="4323"/>
+<use xlink:href="#r108" x="5232"/>
+<use xlink:href="#r95" x="5801"/>
+<use xlink:href="#r117" x="6825"/>
+<use xlink:href="#r110" x="7849"/>
+<use xlink:href="#r105" x="8873"/>
+<use xlink:href="#r116" x="9442"/>
+</g>
+</g>
+<g data-node="factor_unit"><title>factor_unit</title>
+<rect x="506.412" y="218.998" width="108.547" height="40" rx="6" fill="#ffffff" stroke="#46637d" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(517.91 244.698) scale(0.009521484 -0.009521484)" aria-label="factor_unit">
+<use xlink:href="#r102" x="0"/>
+<use xlink:href="#r97" x="682"/>
+<use xlink:href="#r99" x="1591"/>
+<use xlink:href="#r116" x="2500"/>
+<use xlink:href="#r111" x="3069"/>
+<use xlink:href="#r114" x="4093"/>
+<use xlink:href="#r95" x="4775"/>
+<use xlink:href="#r117" x="5799"/>
+<use xlink:href="#r110" x="6823"/>
+<use xlink:href="#r105" x="7847"/>
+<use xlink:href="#r116" x="8416"/>
+</g>
+</g>
+<g data-node="normalize"><title>normalize</title>
+<rect x="575.201" y="145.996" width="100.958" height="40" rx="6" fill="#edf2fa" stroke="#546496" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(586.699 171.696) scale(0.009521484 -0.009521484)" aria-label="normalize">
+<use xlink:href="#r110" x="0"/>
+<use xlink:href="#r111" x="1024"/>
+<use xlink:href="#r114" x="2048"/>
+<use xlink:href="#r109" x="2730"/>
+<use xlink:href="#r97" x="4323"/>
+<use xlink:href="#r108" x="5232"/>
+<use xlink:href="#r105" x="5801"/>
+<use xlink:href="#r122" x="6370"/>
+<use xlink:href="#r101" x="7279"/>
+</g>
+</g>
+<g data-node="gain_formula"><title>gain_formula</title>
+<rect x="515.66" y="72.995" width="128.052" height="40" rx="6" fill="#d5eeec" stroke="#17635f" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(527.161 98.695) scale(0.009521484 -0.009521484)" aria-label="gain_formula">
+<use xlink:href="#r103" x="0"/>
+<use xlink:href="#r97" x="1024"/>
+<use xlink:href="#r105" x="1933"/>
+<use xlink:href="#r110" x="2502"/>
+<use xlink:href="#r95" x="3526"/>
+<use xlink:href="#r102" x="4550"/>
+<use xlink:href="#r111" x="5232"/>
+<use xlink:href="#r114" x="6256"/>
+<use xlink:href="#r109" x="6938"/>
+<use xlink:href="#r117" x="8531"/>
+<use xlink:href="#r108" x="9555"/>
+<use xlink:href="#r97" x="10124"/>
+</g>
+</g>
+<g data-node="spectrum_formula"><title>spectrum_formula</title>
+<rect x="284.706" y="72.995" width="165.953" height="40" rx="6" fill="#edf2fa" stroke="#546496" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(296.205 98.695) scale(0.009521484 -0.009521484)" aria-label="spectrum_formula">
+<use xlink:href="#r115" x="0"/>
+<use xlink:href="#r112" x="797"/>
+<use xlink:href="#r101" x="1821"/>
+<use xlink:href="#r99" x="2730"/>
+<use xlink:href="#r116" x="3639"/>
+<use xlink:href="#r114" x="4208"/>
+<use xlink:href="#r117" x="4890"/>
+<use xlink:href="#r109" x="5914"/>
+<use xlink:href="#r95" x="7507"/>
+<use xlink:href="#r102" x="8531"/>
+<use xlink:href="#r111" x="9213"/>
+<use xlink:href="#r114" x="10237"/>
+<use xlink:href="#r109" x="10919"/>
+<use xlink:href="#r117" x="12512"/>
+<use xlink:href="#r108" x="13536"/>
+<use xlink:href="#r97" x="14105"/>
+</g>
+</g>
+<g data-node="gram_one"><title>gram_one</title>
+<rect x="317.196" y="145.996" width="100.973" height="40" rx="6" fill="#ffffff" stroke="#46637d" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(328.697 171.696) scale(0.009521484 -0.009521484)" aria-label="gram_one">
+<use xlink:href="#r103" x="0"/>
+<use xlink:href="#r114" x="1024"/>
+<use xlink:href="#r97" x="1706"/>
+<use xlink:href="#r109" x="2615"/>
+<use xlink:href="#r95" x="4208"/>
+<use xlink:href="#r111" x="5232"/>
+<use xlink:href="#r110" x="6256"/>
+<use xlink:href="#r101" x="7280"/>
+</g>
+</g>
+<g data-node="spectrum_split"><title>spectrum_split</title>
+<rect x="79.769" y="72.995" width="137.822" height="40" rx="6" fill="#edf2fa" stroke="#546496" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(91.27 98.695) scale(0.009521484 -0.009521484)" aria-label="spectrum_split">
+<use xlink:href="#r115" x="0"/>
+<use xlink:href="#r112" x="797"/>
+<use xlink:href="#r101" x="1821"/>
+<use xlink:href="#r99" x="2730"/>
+<use xlink:href="#r116" x="3639"/>
+<use xlink:href="#r114" x="4208"/>
+<use xlink:href="#r117" x="4890"/>
+<use xlink:href="#r109" x="5914"/>
+<use xlink:href="#r95" x="7507"/>
+<use xlink:href="#r115" x="8531"/>
+<use xlink:href="#r112" x="9328"/>
+<use xlink:href="#r108" x="10352"/>
+<use xlink:href="#r105" x="10921"/>
+<use xlink:href="#r116" x="11490"/>
+</g>
+</g>
+<g data-node="apart_pencil"><title>apart_pencil</title>
+<rect x="-0.001" y="145.996" width="119.369" height="40" rx="6" fill="#ffffff" stroke="#46637d" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(11.5 171.696) scale(0.009521484 -0.009521484)" aria-label="apart_pencil">
+<use xlink:href="#r97" x="0"/>
+<use xlink:href="#r112" x="909"/>
+<use xlink:href="#r97" x="1933"/>
+<use xlink:href="#r114" x="2842"/>
+<use xlink:href="#r116" x="3524"/>
+<use xlink:href="#r95" x="4093"/>
+<use xlink:href="#r112" x="5117"/>
+<use xlink:href="#r101" x="6141"/>
+<use xlink:href="#r110" x="7050"/>
+<use xlink:href="#r99" x="8074"/>
+<use xlink:href="#r105" x="8983"/>
+<use xlink:href="#r108" x="9552"/>
+</g>
+</g>
+<g data-node="all_modes"><title>all_modes</title>
+<rect x="206.104" y="0.001" width="103.154" height="40" rx="6" fill="#d5eeec" stroke="#17635f" stroke-width="1.5"/>
+<g fill="#000000" transform="translate(217.605 25.702) scale(0.009521484 -0.009521484)" aria-label="all_modes">
+<use xlink:href="#r97" x="0"/>
+<use xlink:href="#r108" x="909"/>
+<use xlink:href="#r108" x="1478"/>
+<use xlink:href="#r95" x="2047"/>
+<use xlink:href="#r109" x="3071"/>
+<use xlink:href="#r111" x="4664"/>
+<use xlink:href="#r100" x="5688"/>
+<use xlink:href="#r101" x="6712"/>
+<use xlink:href="#r115" x="7621"/>
+</g>
+</g>
+<g data-from="pencil_gram" data-to="pencil_change">
+<path d="M 225.662 186.401 C 221.249 193.522 216.151 201.741 211.349 209.496" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 225.662 186.401 C 221.249 193.522 216.151 201.741 211.349 209.496" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(211.349 209.496) rotate(121.768)" fill="#244157"/></g>
+<g data-from="normal_unit" data-to="factor_unit">
+<path d="M 514.174 186.401 C 520.942 193.913 528.818 202.648 536.141 210.77" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 514.174 186.401 C 520.942 193.913 528.818 202.648 536.141 210.77" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(536.141 210.77) rotate(47.965)" fill="#244157"/></g>
+<g data-from="normalize" data-to="factor_unit">
+<path d="M 607.925 186.401 C 601.042 193.913 593.05 202.648 585.612 210.77" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 607.925 186.401 C 601.042 193.913 593.05 202.648 585.612 210.77" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(585.612 210.77) rotate(132.48)" fill="#244157"/></g>
+<g data-from="gain_formula" data-to="normal_unit">
+<path d="M 557.006 113.4 C 547.855 121.226 537.156 130.378 527.328 138.78" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 557.006 113.4 C 547.855 121.226 537.156 130.378 527.328 138.78" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(527.328 138.78) rotate(139.471)" fill="#244157"/></g>
+<g data-from="gain_formula" data-to="normalize">
+<path d="M 592.25 113.4 C 596.916 120.6 602.309 128.923 607.385 136.75" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 592.25 113.4 C 596.916 120.6 602.309 128.923 607.385 136.75" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(607.385 136.75) rotate(57.034)" fill="#244157"/></g>
+<g data-from="spectrum_formula" data-to="pencil_gram">
+<path d="M 332.158 113.4 C 316.829 121.774 298.714 131.666 282.478 140.537" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 332.158 113.4 C 316.829 121.774 298.714 131.666 282.478 140.537" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(282.478 140.537) rotate(151.35)" fill="#244157"/></g>
+<g data-from="spectrum_formula" data-to="normal_unit">
+<path d="M 402.934 113.4 C 418.147 121.774 436.118 131.666 452.239 140.537" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 402.934 113.4 C 418.147 121.774 436.118 131.666 452.239 140.537" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(452.239 140.537) rotate(28.822)" fill="#244157"/></g>
+<g data-from="spectrum_formula" data-to="normalize">
+<path d="M 445.507 113.479 C 479.527 122.227 520.078 132.948 564.782 145.8" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 445.507 113.479 C 479.527 122.227 520.078 132.948 564.782 145.8" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(564.782 145.8) rotate(16.039)" fill="#244157"/></g>
+<g data-from="spectrum_formula" data-to="gram_one">
+<path d="M 367.682 113.4 C 367.682 120.053 367.682 127.663 367.682 134.957" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 367.682 113.4 C 367.682 120.053 367.682 127.663 367.682 134.957" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(367.682 134.957) rotate(90)" fill="#244157"/></g>
+<g data-from="spectrum_split" data-to="pencil_change">
+<path d="M 151.193 113.422 C 153.986 132.314 159.242 161.647 167.681 185.998 170.366 193.735 173.959 201.79 177.617 209.185" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 151.193 113.422 C 153.986 132.314 159.242 161.647 167.681 185.998 170.366 193.735 173.959 201.79 177.617 209.185" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(177.617 209.185) rotate(63.683)" fill="#244157"/></g>
+<g data-from="spectrum_split" data-to="apart_pencil">
+<path d="M 124.366 113.4 C 114.451 121.306 102.852 130.558 92.232 139.032" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 124.366 113.4 C 114.451 121.306 102.852 130.558 92.232 139.032" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(92.232 139.032) rotate(141.411)" fill="#244157"/></g>
+<g data-from="all_modes" data-to="spectrum_formula">
+<path d="M 287.741 40.399 C 300.355 48.542 315.18 58.111 328.622 66.787" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 287.741 40.399 C 300.355 48.542 315.18 58.111 328.622 66.787" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(328.622 66.787) rotate(32.839)" fill="#244157"/></g>
+<g data-from="all_modes" data-to="spectrum_split">
+<path d="M 227.902 40.399 C 215.402 48.542 200.707 58.111 187.387 66.787" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M 227.902 40.399 C 215.402 48.542 200.707 58.111 187.387 66.787" stroke="#244157" stroke-width="1.75" fill="none"/>
+<path d="M -1 -4 L 9 0 L -1 4 Z" transform="translate(187.387 66.787) rotate(146.922)" fill="#244157"/></g>
+</g>
+</svg>
