@@ -77,7 +77,7 @@ def draw():
                         columnspacing=2.2, handlelength=2.2, handletextpad=.65, frameon=False)
     paper.finish(fig)
     from Visualization.study_plates import compose
-    compose(fig, 29, Path(__file__).with_name("fields-mobile.svg") if "--write" in sys.argv else None)
+    compose(fig, 29, Path(__file__).with_name("fields-mobile.svg"), check_viewbox="--write" not in sys.argv)
     legend, = fig.legends
     rend = fig.canvas.get_renderer()
     bounds = [ax.get_tightbbox(rend) for ax in fig.axes]
@@ -100,5 +100,7 @@ if __name__ == "__main__":
     if args.write:
         path.write_bytes(buf.getvalue())
         fig.savefig(path.with_suffix(".png"), dpi=600)
-    assert ET.fromstring(path.read_bytes()).get("viewBox") == ET.fromstring(buf.getvalue()).get("viewBox")
+    expected = ET.parse(path).getroot().attrib["viewBox"]
+    actual = ET.fromstring(buf.getvalue()).attrib["viewBox"]
+    assert actual == expected, (actual, expected)
     print("Checked two global comparisons, both trace tests, interior errors and layout.")

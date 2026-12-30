@@ -6,6 +6,7 @@ by the corresponding experiment. Both compositions use the same artists.
 import io
 import re
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import matplotlib as mpl
 from matplotlib.colors import LogNorm
@@ -155,7 +156,7 @@ def place(s):
 
     if n in (23, 29, 31, 32, 34, 35, 42, 47, 51, 57):
         block([0, 1], height=247)
-        s.key()
+        s.key(band=(91 if narrow else 39) if n == 29 else None)
     elif n == 24:
         block([0, 1], width=322, x=84, height=322/1.125, names=["Left error", "Right error"])
         s.scales([0])
@@ -180,7 +181,7 @@ def place(s):
             for col, i in enumerate(ids):
                 s.panels.append((s.fig.axes[i*2], 64+432*col, s.y+47, 350, 82))
             block(ids, width=318, x=91, top=157, pad=127)
-        s.key()
+        s.key(band=71 if narrow else 42)
     elif n == 30:
         fields(1.5, ["Global FE", "Repair at $k=1$", "Difference"])
         if narrow:
@@ -296,7 +297,7 @@ def place(s):
     return s.render()
 
 
-def compose(fig, number, mobile_path=None, *, compare=False):
+def compose(fig, number, mobile_path=None, *, compare=False, check_viewbox=False):
     """Build both layouts from one data set, leaving the full sheet for export."""
     normalize(fig, number)
     s = Sheet(fig, number, True)
@@ -319,7 +320,11 @@ def compose(fig, number, mobile_path=None, *, compare=False):
         data = io.BytesIO()
         fig.savefig(data, format="svg", dpi=460, metadata={"Date": None})
         payload = data.getvalue().replace(b"\r\n", b"\n")
-        if compare:
+        if check_viewbox:
+            expected = ET.parse(mobile_path).getroot().attrib["viewBox"]
+            actual = ET.fromstring(payload).attrib["viewBox"]
+            assert actual == expected, (mobile_path, actual, expected)
+        elif compare:
             assert Path(mobile_path).read_bytes() == payload, mobile_path
         else:
             Path(mobile_path).write_bytes(payload)

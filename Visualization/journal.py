@@ -73,9 +73,15 @@ class Sheet:
             self.panels.append((ax, (col+.5)*pitch-span/2, self.y+top, span, 13))
         self.y += space+top
 
-    def key(self, idx=0, *, pad=4, foot=12):
+    def key(self, idx=0, *, pad=4, foot=12, band=None):
         if self.groups[idx]:
             l, room = keyset(self.fig, self.groups[idx], self.width)
+            if band is not None:
+                # Preserve the print grid across different font metrics. The
+                # measured legend, including its padding, must still fit.
+                if room > band:
+                    raise ValueError(f"Plate {self.number} needs {room} pt for a {band} pt legend band")
+                room = band
             self.legends.append((l, self.y+pad+room/2))
             self.y += room+pad+foot
 

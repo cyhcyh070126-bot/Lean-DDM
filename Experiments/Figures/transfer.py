@@ -118,7 +118,7 @@ def draw():
                       frameon=False,columnspacing=2.65,handlelength=2.6,handletextpad=.6)
     paper.finish(fig)
     from Visualization.study_plates import compose
-    compose(fig, 28, HERE/"transfer-mobile.svg" if "--write" in sys.argv else None)
+    compose(fig, 28, HERE/"transfer-mobile.svg", check_viewbox="--write" not in sys.argv)
     legend, = fig.legends
     renderer=fig.canvas.get_renderer()
     for ax in fig.axes:
@@ -143,5 +143,7 @@ if __name__=="__main__":
     if args.write:
         pth.write_bytes(buf.getvalue())
         fig.savefig(HERE/"transfer.png",dpi=600)
-    assert ET.fromstring(pth.read_bytes()).get("viewBox")==ET.fromstring(buf.getvalue()).get("viewBox")
+    expected = ET.parse(pth).getroot().attrib["viewBox"]
+    actual = ET.fromstring(buf.getvalue()).attrib["viewBox"]
+    assert actual == expected, (actual, expected)
     print("All 775 source ratios, 48 displayed points and figure bounds verified.")
