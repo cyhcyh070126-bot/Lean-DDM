@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 COORDINATES = {"x", "y", "z", "$x$", "$y$", "$z$"}
 
 
-SYMBOL_LABELS = {math_key(s) for s in (*SYMBOLS.values(), *SPECIFIC.values())}
+# The sweep animation indexes the maximum absolute nodal error by the sweep number.
+SWEEP_ERROR = r"$\mathbfit{E}_{\mathbfit{n}}$"
+SYMBOL_LABELS = {math_key(s) for s in (*SYMBOLS.values(), *SPECIFIC.values())} | {SWEEP_ERROR}
 
 
 def check_label(value, where):
@@ -69,7 +71,8 @@ def check_literals(path):
 def check_project():
     for name in ("Reciprocal element length, 1/h", "Curvature penalty, k",
                  "Residual coefficient, s", "Projection angle (degrees)",
-                 "Error $E_n$", "Load [N]", "Force kN", "Patch width, $k$"):
+                 "Error $E_n$", "Error " + SWEEP_ERROR, SWEEP_ERROR + " [%]",
+                 "Load [N]", "Force kN", "Patch width, $k$"):
         try:
             check_label(name, "test")
         except ValueError:
