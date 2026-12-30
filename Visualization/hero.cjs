@@ -8,18 +8,20 @@ const ff=process.env.FFMPEG||'ffmpeg';
 const base=['-v','error','-y'];
 const webp=q=>['-c:v','libwebp_anim','-loop','0','-quality',String(q),'-compression_level','5'];
 const avif=rate=>['-pix_fmt','yuv420p','-c:v','libsvtav1','-b:v',rate,'-preset','4',
-  '-svtav1-params','lp=4:tune=1:fast-decode=1:enable-tf=0:scm=1','-g','120',
+  '-svtav1-params','lp=4:tune=1:fast-decode=1:enable-tf=0:scm=1','-g','140',
   '-f','avif','-movie_timescale','60000','-loop','0'];
-async function phone(frames,fps,size,enc,file){
+async function sample(compact,frames,fps,size,enc,file){
   const browser=await chromium.launch({headless:true});
   try{
     const page=await browser.newPage();
     await page.goto(pathToFileURL(path.resolve('explorer.html')).href+'?render');
     for(const f of ['pair.js','single.js'])await page.addScriptTag({path:path.resolve(f)});
-    await page.evaluate(()=>{
+    await page.evaluate(small=>{
       window.preview=document.createElement('canvas');
-      preview.width=1296;preview.height=2376;
-    });
+      preview.width=small ? 1296 : 2160;
+      preview.height=small ? 2376 : 1728;
+      window.paintCompact=small;
+    },compact);
     const worker=spawn(ff,[...base,'-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-',
       '-vf','scale='+size+':flags=lanczos',...enc,file],
       {windowsHide:true,stdio:['pipe','ignore','inherit']});
@@ -27,13 +29,13 @@ async function phone(frames,fps,size,enc,file){
     try{
       for(let i=0;i<frames;i++){
         const jpg=await page.evaluate(t=>{
-          single.frame(preview,t,true);
+          single.frame(preview,t,paintCompact);
           return preview.toDataURL('image/jpeg',1).split(',')[1]
         },i/frames);
         if(!worker.stdin.write(Buffer.from(jpg,'base64')))await once(worker.stdin,'drain')
       }
     }finally{worker.stdin.end()}
-    if((await closed)[0]!==0)throw Error('Mobile encoding failed');
+    if((await closed)[0]!==0)throw Error('Image sequence encoding failed');
   }finally{await browser.close()}
 }
 (async()=>{
@@ -41,9 +43,7 @@ async function phone(frames,fps,size,enc,file){
     'select=not(mod(n\\,6)),setpts=N/(20*TB),scale=800:640:flags=lanczos',
     '-r','20','-frames:v','200',...webp(46),'media/proof-graph.webp'],{windowsHide:true});
   console.log('Desktop loop complete.');
-  await phone(200,20,'540:990',webp(49),'media/proof-graph-mobile.webp');
-  execFileSync(ff,[...base,'-i','media/proof-graph.mp4','-vf','scale=1200:960:flags=lanczos',
-    ...avif('3490k'),'../docs/figures/proof-graph.avif'],{windowsHide:true});
-  await phone(1200,60,'720:1320',avif('2920k'),'../docs/figures/proof-graph-mobile.avif');
-  console.log('Both 1,200-frame image sequences and the phone loop are ready.');
+  await sample(true,200,20,'540:990',webp(49),'media/proof-graph-mobile.webp');
+  await sample(true,1400,70,'720:1320',avif('2920k'),'../docs/figures/proof-graph-mobile.avif');
+  await sample(false,1400,70,'1200:960',avif('3490k'),'../docs/figures/proof-graph.avif');
 })().catch(e=>{console.error(e);process.exitCode=1});

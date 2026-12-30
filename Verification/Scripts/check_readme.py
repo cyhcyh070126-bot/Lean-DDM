@@ -269,8 +269,8 @@ def check():
     check_rotation(ROOT / "docs/figures/proof-graph.svg", counts, False)
     check_rotation(ROOT / sources[-1][1], counts, True)
     from image_sequence import check_loop
-    check_loop(ROOT / sources[2][1], (720, 1320))
-    check_loop(ROOT / sources[3][1], (1200, 960))
+    check_loop(ROOT / sources[2][1], (720, 1320), fps=70)
+    check_loop(ROOT / sources[3][1], (1200, 960), fps=70)
     for _, image in sources[:2]:
         data = (ROOT / image).read_bytes()
         assert data.startswith(b"\x89PNG\r\n\x1a\n") and b"acTL" not in data.split(b"IDAT", 1)[0]

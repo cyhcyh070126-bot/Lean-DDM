@@ -1,4 +1,4 @@
-// Check the anchor of every label and all projected tips over the complete movie.
+// Check both the film and the independently sampled image sequences.
 const {chromium}=require('playwright-core');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
@@ -10,8 +10,8 @@ const path=require('node:path');
     for(const file of ['pair.js','single.js'])await page.addScriptTag({path:path.resolve(file)});
     const result=await page.evaluate(()=>{
       const check=(ok,msg)=>{if(!ok)throw Error(msg)};
-      const cv=document.createElement('canvas'),frames=1200,stats=[];
-      for(const small of [false,true]){
+      const cv=document.createElement('canvas'),stats=[];
+      for(const frames of [1200,1400]) for(const small of [false,true]){
         cv.width=1080;cv.height=small?1980:864;
         const ref=single.frame(cv,0,small);
         const front=cv.toDataURL();
