@@ -19,7 +19,7 @@ The blue arrows follow the linear systems, the green arrows follow the two updat
 
 ## What the proof terms use
 
-The table groups 167 explicit theorems by file. The field and Schur modules contain 14, transmission and sampling 67, the nonlinear comparison 20, the parallel RAS analysis 41 and weighted Schwarz 25. The graph on the landing page includes these declarations. There is no assumption that the proofs form a single chain.
+The table groups 287 explicit theorems by file. The field and Schur modules contain 14, transmission and sampling 67, the nonlinear comparison 20, the parallel RAS analysis 41 and weighted Schwarz 25. The [mechanics chapters](../docs/Mechanics.md) add 120 theorems on shear equilibrium, assembly, static condensation and the choice of receiver. The graph on the landing page includes these declarations. There is no assumption that the proofs form a single chain.
 
 | File | Theorems | Key statement and boundary |
 |---|---:|---|
@@ -48,12 +48,28 @@ The table groups 167 explicit theorems by file. The field and Schur modules cont
 | [UnpairedRobin](UnpairedRobin.lean) | 7 | [Unmatched spectra](UnpairedRobin.md) can invalidate the default. `optimal` proves the minimax choice for a rectangular uncertainty set. |
 
 For example, [`reliability`](PowerTest.lean) directly uses `DenseDraws.dense`, `PowerTest.open_good` and `PowerTest.horizon`. The last of these uses `PowerMean.power`, `PowerMean.softmax`, `PowerProbe.observed` and `PowerProbe.weighted`. In contrast, [`simultaneous`](ProbeSets.lean) directly uses `ProbeSets.all_hit` and `ProbeCaps.exact_iff`. One cannot substitute the first path for the second after choosing the map on the validation data.
+| [Elasticity](Elasticity.lean) | 16 | The transpose preserves virtual work. Positive definiteness has a kernel test. |
+| [Antiplane](Antiplane.lean) | 5 | Smooth shear fields on a rectangle give boundary and volume work. |
+| [ConsistentLoad](ConsistentLoad.lean) | 5 | A linear edge load has two nodal moments. Density transfer includes both mass matrices. |
+| [Triangle](Triangle.lean) | 7 | A free right triangle has a constant mode. |
+| [LegMesh](LegMesh.lean) | 7 | Every difference component must reach a prescribed vertex. |
+| [RigidPatch](RigidPatch.lean) | 7 | Two fixed points remove planar rigid motions on a connected affine patch. |
+| [Triangulation](Triangulation.lean) | 4 | Sum the element contributions and test grounding. |
+| [Strip](Strip.lean) | 9 | Assemble the four triangles and recover the interior pair. |
+| [StripModes](StripModes.lean) | 9 | Evaluate both eigenmodes of the physical Schur matrix. |
+| [ModeRange](ModeRange.lean) | 7 | Use the attained modal endpoints for both subdomains. |
+| [StripTest](StripTest.lean) | 10 | Check the load, optimal step, endpoint and unstable mode. |
+| [AxialShear](AxialShear.lean) | 7 | Verify the three-dimensional shear contraction. |
+| [ReducedWork](ReducedWork.lean) | 5 | The work of the reaction differentiates the reduced potential. |
+| [Receiver](Receiver.lean) | 8 | Exchange positive definite Dirichlet and Neumann operators. |
+| [LayerOrder](LayerOrder.lean) | 9 | Reverse two layers, with arbitrary aspect ratio and contrast at least one. |
+| [GlobalStrip](GlobalStrip.lean) | 5 | Determine the six free displacements from the sum of eight element works. |
 
 ## How to check the counts
 
-The [field](field_graph.csv), [chain](schur_graph.csv), [model](model_graph.csv), [Newton](newton_graph.csv), [parallel RAS](parallel_graph.csv), [optimal cut](cut_graph.csv) and [weighted Schwarz](weighted_graph.csv) exports contain 337 namespace declarations, including definitions and generated helpers. Each records constants in the type and body separately. The [edge file](companion_edges.csv) takes the union of those two sets for each dependent declaration, exposing both flags. It contains 942 internal references, 79 references to atlas declarations and four uses of the generated equation `DDM.Modes.reflect.eq_1`. That equation is recorded separately because it lacks a standalone row in the atlas. The [combined graph](../Visualization/README.md#reading-the-graph) also omits the one recursive self-reference. It therefore includes 941 internal links and 79 links from earlier results, a total of 1,020. Mathlib and core Lean constants are retained in the seven raw exports. No citation is inferred from a Lean edge.
+The [field](field_graph.csv), [chain](schur_graph.csv), [model](model_graph.csv), [Newton](newton_graph.csv), [parallel RAS](parallel_graph.csv), [optimal cut](cut_graph.csv), [weighted Schwarz](weighted_graph.csv) and [finite element mechanics](elasticity_graph.csv) exports contain 629 namespace declarations, including definitions and generated helpers. Each records constants in the type and body separately. The [edge file](companion_edges.csv) takes the union of those two sets for each dependent declaration, exposing both flags. It contains 1,964 internal references, 221 references to atlas declarations and five uses of generated equations (four of `DDM.Modes.reflect.eq_1` and one of `DDM.SharpDN.update.eq_1`). The atlas has no row for these equations. Removing them and one recursive self-reference leaves 2,184 links in the [combined graph](../Visualization/README.md#reading-the-graph). Mathlib and Lean inputs remain in the eight raw exports. No citation is inferred from a Lean edge.
 
-Run from the project root after [installing the pinned dependencies](../Verification/README.md). The first script checks source locations against the committed exports. The next six compile and replay the companions. The last checks the stiffness calculation.
+Run from the project root after [installing the pinned dependencies](../Verification/README.md). The first script checks source locations against the committed exports. The next seven compile and replay the companions. The final two check the rational shear assembly and the spring calculation.
 
 ```sh
 python References/check_review.py
@@ -63,6 +79,8 @@ lake env python References/check_models.py
 lake env python References/check_newton.py
 lake env python References/check_parallel.py
 lake env python References/check_weighted.py
+lake env python References/check_elasticity.py
+python References/strip_test.py
 python References/check_chain.py
 ```
 

@@ -147,7 +147,7 @@ def contents(page, rows, groups):
             link(page, pdf.Rect(x, y-16, x+412, y+4), i+1)
         assert y < page.rect.height - 70
     rule(page, page.rect.height - 56)
-    label(page, M, page.rect.height - 29, "Plates 116–142 cover nonlinear interface forces, local stability, accuracy limits and physical corrections.", 15, INK)
+    label(page, M, page.rect.height - 29, "Plates 116–142 cover interface forces and corrections. Plates 143–145 compare two layered strips.", 15, INK)
 
 
 def contents_layout(rows):

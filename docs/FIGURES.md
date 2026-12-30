@@ -1,6 +1,6 @@
 # Lean-DDM figures
 
-[Download all 142 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
+[Download all 145 plates (PDF)](FigureBook.pdf?raw=1) · [View on GitHub](FigureBook.pdf) · [Rebuild the figure book](#rebuild-the-figure-book)
 
 The PDF contents and bookmarks link to individual plates. Each plate cites the figure file and study notes at the revision used to assemble the book. Some browser previews require a local copy for internal navigation.
 
@@ -169,6 +169,16 @@ Choose a figure to open it at full resolution. The last column links to the mode
 
 [142. Offsets and equilibrium errors](../References/Interfaces/Coupling/figures/comparison.svg) · [Mobile](../References/Interfaces/Coupling/figures/comparison-mobile.svg) · [Analysis](../References/Interfaces/Coupling/Comparison.md)
 
+## Antiplane shear and interface balance
+
+[Equations, reference units and tests](../References/Elasticity.md#reading-the-plates) · [Plotting source](../Visualization/strip_figures.py)
+
+[143. Shear on eight triangles](../References/Figures/strip-field.svg) · [Mobile](../References/Figures/strip-field-mobile.svg) · [PDF](../References/Figures/strip-field.pdf?raw=1) · [Single column](../References/Figures/strip-field-mobile.pdf?raw=1)
+
+[144. Trace error and reaction imbalance](../References/Figures/strip-trace.svg) · [Mobile](../References/Figures/strip-trace-mobile.svg) · [PDF](../References/Figures/strip-trace.pdf?raw=1) · [Single column](../References/Figures/strip-trace-mobile.pdf?raw=1)
+
+[145. Reversing the Neumann solve](../References/Figures/strip-order.svg) · [Mobile](../References/Figures/strip-order-mobile.svg) · [PDF](../References/Figures/strip-order.pdf?raw=1) · [Single column](../References/Figures/strip-order-mobile.pdf?raw=1)
+
 ## Grounding and interface spectra
 
 [Distances and a null vector](../References/Interfaces/grounding.svg) · [Complementary lifts](../References/Interfaces/spectra.svg) · [Both plates in vector format](../References/Interfaces/interfaces.pdf?raw=1) · [Exact checks](../References/Interfaces/README.md)
@@ -318,7 +328,7 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
   </a>
 </p>
 
-**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 219 modules. The 752 inter-module links aggregate a subset of the 55,522 direct references. The graph has 6,143 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
+**Read from bottom to top.** The still, rotating SVGs, PDF, two HTML viewers and single-graph film include all 235 modules. The 803 inter-module links aggregate a subset of the 56,686 direct references. The graph has 6,263 theorem tips with source locations. The highlighted chain crosses 18 modules. Each connection groups references between two modules. The short branches ending in dots attach individual theorem records to the module that contains them. To inspect an actual sequence of proof steps, follow a [path through proof terms](../Supplements/Atlas/Paths.md).
 
 | View | Open | What it shows |
 |---|---|---|
@@ -326,7 +336,7 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
 | Animated vector graph | [Desktop](figures/proof-graph.svg) · [Phone](figures/proof-graph-mobile.svg) | The graph turns once every 16 seconds. Its 31 labels follow the highlighted modules. |
 | WebP previews | [Desktop](../Visualization/media/proof-graph.webp) · [Phone](../Visualization/media/proof-graph-mobile.webp) | One 10-second turn at 20 fps. The graph above shows the front view. |
 | Single rotating graph | [60 fps film](../Visualization/media/proof-graph.mp4?raw=1) · [Interactive HTML](../Visualization/proof-graph.html?raw=1) | All 31 labels follow their modules vertically as the graph turns. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
-| Two layouts | [Desktop](../Visualization/media/orbit.webp) · [Phone](../Visualization/media/orbit-mobile.webp) · [GIF](../Visualization/media/orbit.gif) · [60 fps film](../Visualization/media/orbit.mp4) | 219 modules in both layouts |
+| Two layouts | [Desktop](../Visualization/media/orbit.webp) · [Phone](../Visualization/media/orbit-mobile.webp) · [GIF](../Visualization/media/orbit.gif) · [60 fps film](../Visualization/media/orbit.mp4) | 235 modules in both layouts |
 | Other 3D views | [Tree](../Visualization/media/dendrite-3d.mp4) · [Fibers](../Visualization/media/fibers-3d.mp4) | [Growth in dependency order](../Visualization/README.md#the-same-proofs-in-three-dimensions) |
 | Paper figure | [SVG](../Visualization/schwarz.svg) · [Film](../Visualization/media/dendrite.mp4) | [Module dependencies and theorem tips](../Visualization/README.md#reading-the-graph) |
 | Guided tour | [Overview](../Visualization/media/detail.mp4) · [Close-ups](../Visualization/media/travel.mp4) · [Formulas](../Visualization/media/cinema.mp4) | [Eight Lean declarations](../Visualization/README.md#eight-results-in-the-close-ups) |

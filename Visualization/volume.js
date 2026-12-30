@@ -113,7 +113,8 @@ const volume = (() => {
   }
   function scaleFor(g,w,h,caption){
     const r=g.radius,b=g.height;
-    const safeX=(r+4)*(g.folded?1.12:1.025),safeY=(b+6)*(g.folded?1.25:1.06);
+    // The tilted folds need clearance for the outer shear and assembly branches.
+    const safeX=(r+4)*(g.folded?1.15:1.025),safeY=(b+6)*(g.folded?1.28:1.06);
     return Math.min(w*(caption?.61:.94)/(2*safeX), h*.94/(2*safeY));
   }
   function legends(c,model,projected,phase,w,h,scale,cx,cy,fs){

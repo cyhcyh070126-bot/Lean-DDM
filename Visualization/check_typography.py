@@ -60,7 +60,8 @@ def check_svg(path, count):
 
     letters = sorted(k for k in groups if re.fullmatch(r"\([a-z]\)", k))
     assert letters == [f"({chr(97+i)})" for i in range(count)], (path, letters)
-    sizes = {letter: 17 for letter in letters}
+    panel = 12.2*864/width if path.stem.removesuffix("-mobile") in STRIP_TITLES and path.stem.endswith("-mobile") else 17
+    sizes = {letter: panel for letter in letters}
     if path.stem == "reaction-check":
         sizes.update({"Direct prediction": 17, "Prediction with FE fallback": 17,
                       "Displacement update": 14.5, "FE force imbalance": 14.5,
@@ -104,12 +105,78 @@ SCALING_PLATES = {ROOT / "References/Interfaces" / (stem+".svg") for stem in
                    "weighted-switch", "varied-exchanges", "redundant-frame")}
 
 
+STRIP_TITLES = {
+    "strip-field": ("Mesh and shear moduli", "Absolute error", "Global solution", "Fourth iterate"),
+    "strip-trace": ("Trace displacement", "Force balance"),
+    "strip-order": ("Left receiver", "Right receiver"),
+}
+
+
+def check_strip_panels(path, headings):
+    """Compare the individual PDF headings with the axes in the companion SVG."""
+    import fitz
+    count = len(headings)
+    check_svg(path, count)
+    check_ink(path)
+    xml = ET.parse(path).getroot()
+    mobile = path.stem.endswith("-mobile")
+    width = float(xml.get("viewBox").split()[2])
+    assert abs(width-(90 if mobile else 180)*72/25.4) < .01
+    size = 12.2 if mobile else 17*width/864
+    rects = sorted({tuple(float(node.get(k)) for k in ("y", "x", "width"))
+                    for node in xml.findall(".//{*}clipPath/{*}rect") if float(node.get("height")) > 14})
+    assert len(rects) == count, path
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+    svg = ET.parse(path, parser=parser).getroot()
+    heading_labels = []
+    for group in svg.iter():
+        if len(group) != 2 or group[0].tag is not ET.Comment:
+            continue
+        uses = group[1].findall(".//{*}use")
+        if any("BoldMT" in u.get(HREF) for u in uses):
+            assert all("TimesNewRomanPS-BoldMT" in u.get(HREF) for u in uses)
+            scale = float(re.search(r"scale\(([\d.]+)", group[1].get("transform"))[1])
+            assert abs(scale*100-size) < .001
+            heading_labels.append(group[0].text.strip())
+    assert heading_labels == [s for i, title in enumerate(headings)
+                               for s in (f"({chr(97+i)})", title)]
+    if mobile:
+        roles = {"matplotlib.axis_": 11.45, "xtick_": 10.6, "ytick_": 10.6, "legend_": 10.6}
+        for group in xml.iter():
+            role = next((k for k in roles if group.get("id", "").startswith(k)), None)
+            if role:
+                for label in group:
+                    if label.get("id", "").startswith("text_"):
+                        scale = float(re.search(r"scale\(([\d.]+)", label[-1].get("transform"))[1])
+                        assert abs(100*scale-roles[role]) < .002, (path, role)
+    with fitz.open(path.with_suffix(".pdf")) as doc:
+        page = doc[0]
+        assert len(doc) == 1 and not page.get_images() and abs(page.rect.width-width) < .01
+        assert all(doc.extract_font(face[0])[3] for face in page.get_fonts())
+        spans = [s for b in page.get_text("dict")["blocks"] for line in b.get("lines", [])
+                 for s in line["spans"]]
+        assert spans and all(s["color"] == 0 for s in spans), path
+        bold = [s for s in spans if "Bold" in s["font"]]
+        assert [s["text"] for s in bold] == heading_labels
+        for (y, x, w), label, heading in zip(rects, bold[::2], bold[1::2], strict=True):
+            assert abs(label["size"]-size) < .002 and abs(heading["size"]-size) < .002
+            assert abs(label["origin"][1]-heading["origin"][1]) < .01
+            assert abs(y-heading["origin"][1]-4.4*72/25.4) < .01
+            assert label["bbox"][2]+6 < min(x, heading["bbox"][0])
+            assert abs(sum(heading["bbox"][::2])/2-x-w/2) < .6, (path, heading)
+    return count
+
+
 def check_theory_panels():
     """Check letter, heading and ink independently in each theory comparison."""
     n = 0
     for folder in ["Columns", "Figures", "Interfaces"]:
         for path in sorted((ROOT / "References" / folder).glob("*.svg")):
             if path.name in ("weighted_proof.svg", "cut_proof.svg"):
+                continue
+            strip = path.stem.removesuffix("-mobile")
+            if strip in STRIP_TITLES:
+                n += check_strip_panels(path, STRIP_TITLES[strip])
                 continue
             expected = 3 if path.name in ("reacting.svg", "proof.svg") else 2
             if path.name == "deluxe.svg":

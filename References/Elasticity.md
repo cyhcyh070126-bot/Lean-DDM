@@ -8,7 +8,7 @@ Take an isotropic linear solid in antiplane shear. The displacement has only a t
 
 ```math
 \begin{gathered}
-\tau=G\nabla w,\qquad -\operatorname{div}\tau=b,\\[7pt]
+\tau=G\nabla w,\qquad -\nabla\!\cdot\tau=b,\\[7pt]
 w=\bar w\ \text{on }\Gamma_D,\qquad
 \tau\cdot n=\bar t\ \text{on }\Gamma_N .
 \end{gathered}
@@ -32,7 +32,7 @@ Use infinitesimal strain and the isotropic law with no thermal strain. [Bower, S
 G=\frac{E}{2(1+\nu)},\quad
 \lambda=\frac{2G\nu}{1-2\nu},\\[7pt]
 \sigma=2G\varepsilon+
-\lambda\operatorname{tr}(\varepsilon)I.
+\lambda\mathrm{tr}(\varepsilon)I.
 \end{gathered}
 ```
 
@@ -67,14 +67,14 @@ The residual force at the trace is $r(v)=B_\Gamma^\top u_I+Dv-g=S v-d$. A virtua
 
 ## Reaction and incremental stiffness
 
-Write $\Pi(u,v)$ for the potential with all loads held fixed. The constraint $u=u_I(v)$ defines the reduced potential $\Phi(v)$. Let $q_M(w)=w^\top M w$ and perturb the trace by $t w$. Both increments have linear term $t\,w^\top r(v)$. Their quadratic terms differ.
+Write $\Pi(u,v)$ for the potential with all loads held fixed. The constraint $u=u_I(v)$ defines the reduced potential $\Phi(v)$. Let $q_M(w)=w^\top M w$ and perturb the trace by $t w$. Both increments have linear term $t w^\top r(v)$. Set $u_0=u_I(v)$ and $v_t=v+tw$. The quadratic terms differ.
 
 ```math
 \begin{aligned}
-\Pi(u_I(v),v+t w)-\Phi(v)
+\Pi(u_0,v_t)-\Phi(v)
 &=t\,w^\top r(v)\\[3pt]
 &\quad+\tfrac12t^2 q_D(w),\\[9pt]
-\Phi(v+t w)-\Phi(v)
+\Phi(v_t)-\Phi(v)
 &=t\,w^\top r(v)\\[3pt]
 &\quad+\tfrac12t^2 q_S(w).
 \end{aligned}
@@ -89,7 +89,7 @@ Let $P$ map the common trace to the left trace. Use the algebraic work pairing b
 ```math
 \begin{aligned}
 P^\top r_L(Pv)+r_R(v)&=\ell,\\[6pt]
-(S_R+P^\top S_L P)v&=d_R+P^\top d_L+\ell .
+(S_R+P^\top S_L P)v&=d_R+P^\top d_L+\ell.
 \end{aligned}
 ```
 
@@ -111,8 +111,8 @@ On the rectangle $[a_1,b_1]\times[a_2,b_2]$, take fields with pointwise first de
 
 ```math
 \begin{aligned}
-\operatorname{div}(v\tau)
-&=\nabla v\cdot\tau+v\operatorname{div}\tau\\[6pt]
+\nabla\!\cdot(v\tau)
+&=\nabla v\cdot\tau+v\nabla\!\cdot\tau\\[6pt]
 &=\nabla v\cdot\tau-bv .
 \end{aligned}
 ```
@@ -171,10 +171,13 @@ L&=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
 The constant and alternating traces diagonalize these three blocks. For either eigenvalue $l$ of $L$ eliminate the interior amplitude. The stiffness on that trace is
 
 ```math
-s(l)=c_2+l j_2-\frac{c_2^2}{c_1+c_2+l(j_1+j_2)},\qquad l\in\{0,2\}.
+\begin{aligned}
+d(l)&=c_1+c_2+l(j_1+j_2),\\[6pt]
+s(l)&=c_2+l j_2-\frac{c_2^2}{d(l)} .
+\end{aligned}
 ```
 
-For two mirrored strips with independent widths and moduli and matching trace nodes, add their reactions. The two positive iteration eigenvalues **before** relaxation are $1+s_D(l)/s_N(l)$ for the preconditioned residual. After relaxation subtract each eigenvalue times the step from one to obtain the two signed error factors. Convergence for every initial trace requires both factors to have modulus strictly less than one. No assumption about the order of the two mode ratios is needed. This is a worked discretization of the preceding equations.
+Here $l$ is either 0 or 2. For two mirrored strips with independent widths and moduli and matching trace nodes, add their reactions. The two positive iteration eigenvalues **before** relaxation are $1+s_D(l)/s_N(l)$ for the preconditioned residual. After relaxation subtract each eigenvalue times the step from one to obtain the two signed error factors. Convergence for every initial trace requires both factors to have modulus strictly less than one. No assumption about the order of the two mode ratios is needed. This is a worked discretization of the preceding equations.
 
 ## The same layers in opposite order
 
@@ -234,7 +237,7 @@ Dividing the difference by the first stiffness gives the contrast seen by the no
 
 ```math
 \delta=\frac{(t^2-1)(\kappa^2-1)}
-                 {t^2(1+\kappa)-1}.
+{t^2(1+\kappa)-1}.
 ```
 
 Thus $\ell=1$ and $u=1+\delta$. With $N$ receiving, half relaxation converges from every start precisely for $\delta\lt2$. After the switch, half relaxation always converges. Its sharp factor is $\delta/(2+2\delta)$, strictly below one half for finite parameters. For square cells and contrast five the signed odd factor changes from $-96/53$ to $96/245$. This comparison concerns the exact two-mode calculation with matched traces, positive coefficients and no subdomain error. It does not depend on whether the applied interface force was assigned to the first or second load vector.

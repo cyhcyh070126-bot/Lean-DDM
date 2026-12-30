@@ -2,6 +2,19 @@
 
 [Verification scripts](Scripts/) · [Theorem statements](Proofs.csv) · [Proof paths](ProofPaths.md) · [Repository guide](../docs/README.md)
 
+## Reproduce the shear problem
+
+Start with the [mixed boundary conditions](../docs/Mechanics.md). After `lake build`, run the following commands from the repository root.
+
+```sh
+lake env python References/check_elasticity.py
+python References/strip_test.py
+```
+
+The first command compiles and replays the sixteen mechanics modules, including the test against the six unconstrained displacement equations. The second evaluates the [layer and load data](../References/Elasticity.md) using rational arithmetic. The three [strip figures](../Visualization/strip_figures.py) use those data.
+
+## Compare two response operators
+
 The [comparison checks](../References/Interfaces/check_force.py) require direct proof references from the finite-stop theorem to both extremizers. Run `python References/Interfaces/Coupling/comparison.py` to check the example independently.
 
 ## Reproduce the interface accuracy tests

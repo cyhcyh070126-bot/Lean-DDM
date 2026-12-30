@@ -3,15 +3,13 @@
 
 <p align="center"><em>From Classical Schwarz Theory to Hybrid Finite Element–Neural Operator Solvers</em></p>
 
-Lean-DDM uses Lean 4 and Mathlib to prove convergence and error bounds for Schwarz iterations and interface solvers. In a hybrid finite element (FE) calculation, the learned interface forces can balance even when the FE forces do not.
+A shear load acts on the common edge of two elastic strips. The finite element (FE) solution fixes the edge displacement and the reactions on both sides. A Dirichlet–Neumann iteration must recover that displacement. **Which strip receives the force can determine whether the iteration converges.** On the eight triangles below, exchanging the roles of the two strips changes the signed error factor of one mode from $-96/53$ to $96/245$ at the same relaxation.
 
-The relaxed iteration converged in all [60 nonlinear shear cases](#nonlinear-interface-equilibrium). In six of them, **no interface displacement met both the learned force tolerance and the 1% FE trace target**.
-
-[One physical correction](#a-physical-correction) brought both the trace and the displacement field within 1% of the FE solution for all 180 solver outputs. These counts refer to the tested meshes, fits and loads. The [proofs](docs/Proofs.md) specify the assumptions on the discrete operators.
+Lean-DDM derives the interface equation from element virtual work and proves convergence and error estimates for discrete Schwarz methods. With a learned subdomain response, equilibrium of the predicted forces can leave a residual in the FE equations.
 
 <div align="center">
 
-[Contents](#contents) · [Model comparison](#comparing-two-interface-models) · [Experiments](#numerical-experiments) · [Reproduce](#reproduce-the-results)
+[Contents](#contents) · [Shear problem](#shear-equilibrium) · [Hybrid solver](#nonlinear-interface-equilibrium) · [Experiments](#numerical-experiments) · [Reproduce](#reproduce-the-results)
 
 </div>
 
@@ -25,7 +23,7 @@ The relaxed iteration converged in all [60 nonlinear shear cases](#nonlinear-int
     </picture>
   </a>
 </p>
-<p align="center"><em>The graph links 219 Lean modules and 6,143 source locations. The dark path connects Schur elimination to acceleration by previous interface updates.</em></p>
+<p align="center"><em>The graph links 235 Lean modules and 6,263 source locations. The dark path connects Schur elimination to acceleration by previous interface updates.</em></p>
 
 <p align="center">
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
@@ -37,11 +35,13 @@ The relaxed iteration converged in all [60 nonlinear shear cases](#nonlinear-int
 
 <div align="center">
 
-The [figure book](docs/FigureBook.pdf?raw=1) links all 142 plates to the underlying calculations.
+The [figure book](docs/FigureBook.pdf?raw=1) links all 145 plates to the underlying calculations.
 
 </div>
 
 ## Contents
+
+**Mechanics** · [Shear equilibrium](#shear-equilibrium) · [Choice of subdomain](#choice-of-subdomain) · [Derivation and sources](References/Elasticity.md) · [Chapter index](docs/Mechanics.md)
 
 **Coupling** · [Interface equilibrium](#nonlinear-interface-equilibrium) · [Model comparison](#comparing-two-interface-models) · [FE correction](#a-physical-correction) · [Inexact solves](#inexact-interface-solves-and-learned-reactions)
 
@@ -51,11 +51,82 @@ The [figure book](docs/FigureBook.pdf?raw=1) links all 142 plates to the underly
 
 **Evidence** · [Experiments](#numerical-experiments) · [Proofs and sources](#proofs-and-sources) · [Reproduce](#reproduce-the-results)
 
+## Shear equilibrium
+
+Clamp the outer ends of two layered strips. The long edges carry no traction. The out-of-plane displacement $w$ is continuous at the interface. In each strip the shear stress $\tau$ and the body force $b$ satisfy
+
+```math
+\tau=G\nabla w,\qquad -\nabla\cdot\tau=b .
+```
+
+The [three-dimensional stress law](References/AxialShear.lean) gives this reduction for small strains. Integration against a [virtual displacement](References/Antiplane.lean) gives the internal work. In the example $b=0$. The two outward tractions on the common edge sum to the applied line load $2(1-y)$. Integrating against the linear basis functions gives the [nodal forces](References/ConsistentLoad.lean) $p=(2/3,1/3)^\top$, ordered from bottom to top.
+
+<p align="center">
+  <a href="References/Figures/strip-field.pdf?raw=1" title="Open vector figure">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="References/Figures/strip-field-mobile.svg">
+      <img src="References/Figures/strip-field.svg" width="1080" alt="Eight linear triangles, their shear moduli and the recovered displacement compared with the global FE solution.">
+    </picture>
+  </a>
+</p>
+
+**Antiplane shear on eight triangles.** The numbers in (a) give the shear moduli. The dashed line marks the loaded edge. Panels (c) and (d) use one displacement scale. Panel (b) shows the absolute difference after four iterations from zero with the left strip receiving the force and $\omega=53/202$. Its maximum is 0.03163. Lengths, moduli and displacements are in [reference units](References/Elasticity.md#reading-the-plates). [Global solution](References/strip_field.csv) · [Element assembly](References/GlobalStrip.lean)
+
+For linear elements the free stiffness is $K=B^\top C B$, where $B$ collects gradients and $C$ includes moduli and cell areas. With $C$ positive definite, the [kernel test](References/Elasticity.lean) for $B$ determines whether the supports remove every zero-energy mode. Here [every free vertex](References/Strip.lean) is connected to a clamp.
+
+Eliminating the interior degrees of freedom leaves a displacement $z$ and two Schur complements $S_L,S_R$ on the common edge. The [six free nodal equations](References/GlobalStrip.lean) reduce to
+
+```math
+(S_L+S_R)z=p,\qquad z=\frac{1}{745}\binom{462}{432}.
+```
+
+## Choice of subdomain
+
+Let $N$ denote the Schur complement of the strip that receives the Neumann data. With $r_k=(S_L+S_R)z_k-p$, one relaxed update is
+
+```math
+z_{k+1}=z_k-\omega N^{-1}r_k .
+```
+
+For $N=S_L$, the [two modes](References/StripTest.lean) have factors $1-2\omega$ and $1-298\omega/53$. The iteration converges from every start exactly for $0\lt\omega\lt53/149$. At the upper endpoint the second mode changes sign without decaying. The optimal fixed step $53/202$ gives a sharp factor of $48/101$.
+
+<p align="center">
+  <a href="References/Figures/strip-trace.pdf?raw=1" title="Open vector figure">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="References/Figures/strip-trace-mobile.svg">
+      <img src="References/Figures/strip-trace.svg" width="1080" alt="With the same half step the trace error and force residual grow on the left receiver and decay on the right.">
+    </picture>
+  </a>
+</p>
+
+**Displacement and force errors.** Each legend entry identifies the receiver and relaxation parameter. The left panel uses the same $S_L$ energy norm for all four runs, relative to the exact trace. The right panel divides the Euclidean norm of the force imbalance by that of $p$. After 12 steps at half relaxation, this ratio is 394.4 with the left receiver and $4.14\times10^{-6}$ with the right. [Exact iterates](References/strip_trace.csv) · [Independent assembly](References/strip_test.py)
+
+For any two positive definite interface stiffnesses, write $\ell,u$ for the extreme ratios of right to left elastic energy. With the left receiver, half relaxation converges for every start if and only if $u\lt3$. With the right receiver the condition is $\ell\gt1/3$. These [reciprocal bounds](References/Receiver.lean) require no common Euclidean eigenbasis.
+
+<p align="center">
+  <a href="References/Figures/strip-order.pdf?raw=1" title="Open vector figure">
+    <picture>
+      <source media="(max-width: 680px)" type="image/svg+xml" srcset="References/Figures/strip-order-mobile.svg">
+      <img src="References/Figures/strip-order.svg" width="1080" alt="The factor increases past one for the left receiver and remains below one half on the right.">
+    </picture>
+  </a>
+</p>
+
+**Layer order and convergence at half relaxation.** The legend gives layer width divided by strip height. Each side has one stiff and one compliant layer. The stiff layer touches the interface on the right. Dashed horizontal lines mark the stability limit of one on the left and a strict upper bound of one half on the right. The ordinate scales differ. [General formula](References/Elasticity.md#a-family-of-reversed-layers) · [Proof](References/LayerOrder.lean) · [273 material and geometry pairs](References/strip_contrast.csv)
+
+On different interface meshes, mapping displacements by $P$ requires mapping assembled forces by $P^\top$ to preserve virtual work. This [duality](References/Elasticity.md#nonmatching-displacement-traces) also fixes the sign and units of the residual used to test a learned response.
+
+[Contents](#contents)
+
 <a id="nonlinear-interface-equilibrium"></a>
 
 ## Interface equilibrium
 
 A line load acts on the common edge of two unit squares. A fitted map predicts the displacement field on the nonlinear left subdomain. The assembled nodal reaction drives the linear FE solve on the right.
+
+The relaxed iteration converged in all [60 nonlinear shear cases](#nonlinear-interface-equilibrium). In six of them, **no interface displacement met both the learned force tolerance and the 1% FE trace target**.
+
+[One physical correction](#a-physical-correction) brought both the trace and the displacement field within 1% of the FE solution for all 180 solver outputs. These counts refer to the tested meshes, fits and loads. The [proofs](docs/Proofs.md) specify the assumptions on the discrete operators.
 
 The [antiplane shear experiment](References/Interfaces/Coupling/Shear.md) uses 12 fitted models at five loads each. The interface grids differ in 40 of the 60 cases.
 
@@ -2849,13 +2920,13 @@ The [nonlinear coupling study](References/Interfaces/Coupling/Reading.md) record
 <details>
 <summary>Proof counts and dependencies</summary>
 
-The [joint graph](Visualization/README.md#reading-the-graph) covers 13,384 declarations in 219 modules, including [25 root modules](docs/Foundations.md#root-modules). Its 55,522 direct references connect 752 ordered module pairs.
+The [joint graph](Visualization/README.md#reading-the-graph) covers 13,676 declarations in 235 modules, including [26 root modules](docs/Foundations.md#root-modules). Its 56,686 direct references connect 803 ordered module pairs.
 
-The [6,143 source locations](Visualization/README.md#counting-the-theorem-points) comprise 6,129 explicit theorem declarations, 13 proof-field projections and one instance.
+The [6,263 source locations](Visualization/README.md#counting-the-theorem-points) comprise 6,249 explicit theorem declarations, 13 proof-field projections and one instance.
 
-[Explore type and proof references](Visualization/explorer.html?raw=1) · [129 step-by-step proofs](docs/Foundations.md) · [90 proof paths](Supplements/Atlas/Paths.md)
+[Explore type and proof references](Visualization/explorer.html?raw=1) · [135 step-by-step proofs](docs/Foundations.md) · [90 proof paths](Supplements/Atlas/Paths.md)
 
-The [companion index](References/ProofIndex.md#how-to-read-the-evidence) links 167 theorems to their sources. The search covers 3,794 entries, including [71 results on grounded patches and cuts](References/Columns/Proofs.md), [1,735 on spectra, probes and interface iterations](References/Interfaces/Proofs.md) and [1,821 on nonlinear coupling and force errors](References/Interfaces/ForceProofs.md).
+The [companion index](References/ProofIndex.md#how-to-read-the-evidence) links 287 theorems to their sources, including 120 in [finite element mechanics](docs/Mechanics.md). The search covers 3,914 entries, including [71 results on grounded patches and cuts](References/Columns/Proofs.md), [1,735 on spectra, probes and interface iterations](References/Interfaces/Proofs.md) and [1,821 on nonlinear coupling and force errors](References/Interfaces/ForceProofs.md).
 
 </details>
 

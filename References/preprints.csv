@@ -49,6 +49,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1312.4505,https://arxiv.org/abs/1312.4505,2013-12-16,A strict error bound with separated contributions of the discretization and of the iterative solver in non-overlapping domain decomposition methods,"Rey, Valentine | Rey, Christian | Gosselet, Pierre",v1,v1,4,1,2026-12-23
 1402.2058,https://arxiv.org/abs/1402.2058,2014-02-10,Probabilistic Interpretation of Linear Solvers,"Hennig, Philipp",v1 v2,,1,0,2026-12-23
 1403.5969,https://arxiv.org/abs/1403.5969,2014-03-24,Random Matrices and Erasure Robust Frames,"Wang, Yang",v1,v1,0,1,2026-12-26
+1404.4698,https://arxiv.org/abs/1404.4698,2014-04-18,Cross-Points in Domain Decomposition Methods with a Finite Element Discretization,"Gander, Martin J. | Santugini-Repiquet, Kévin",v1,v1,0,12,2026-12-30
 1406.6635,https://arxiv.org/abs/1406.6635,2014-06-25,A Short-type Decomposition Of Forms,"Sebestyén, Zoltán | Tarcsay, Zsigmond | Titkos, Tamás",v1,v1,1,1,2026-12-23
 1407.1567,https://arxiv.org/abs/1407.1567,2014-07-07,Finite volume schemes for diffusion equations: introduction to and review of modern methods,"Droniou, Jerome",v1,,1,0,2026-12-23
 1407.7270,https://arxiv.org/abs/1407.7270,2014-07-27,Two-sided estimates of the solution set for the reaction-diffusion problem with uncertain data,"Mali, O. | Repin, S.",v1,,1,0,2026-12-23
@@ -63,6 +64,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 1510.03928,https://arxiv.org/abs/1510.03928,2015-10-13,"Weakly chained matrices, policy iteration, and impulse control","Azimzadeh, Parsiad | Forsyth, Peter A.",v1 v2 v3 v4,v4,0,1,2026-12-23
 1510.04560,https://arxiv.org/abs/1510.04560,2015-10-15,Ritt operators and convergence in the method of alternating projections,"Badea, Catalin | Seifert, David",v1 v2,,2,0,2026-12-23
 1511.05665,https://arxiv.org/abs/1511.05665,2015-11-18,Constructive stability and stabilizability of positive linear discrete-time switching systems,"Kozyakin, Victor",v1 v2 v3 v4,v1,0,2,2026-12-27
+1604.06275,https://arxiv.org/abs/1604.06275,2016-03-24,Isotoxal star-shaped polygonal voids and rigid inclusions in nonuniform antiplane shear fields. Part I: Formulation and full-field solution,"Corso, Francesco Dal | Shahzad, Summer | Bigoni, Davide",v1,v1,0,6,2026-12-30
 1605.04419,https://arxiv.org/abs/1605.04419,2016-05-14,Nonlinear Preconditioning: How to use a Nonlinear Schwarz Method to Precondition Newton's Method,"Dolean, V. | Gander, M. J. | Kwok, F. | Masson, R. | Kheriji, W.",v1,v1,1,7,2026-12-27
 1606.06310,https://arxiv.org/abs/1606.06310,2016-06-15,Substructured formulations of nonlinear structure problems - influence of the interface condition,"Negrello, Camille | Gosselet, Pierre | Rey, Christian | Pebrel, Julien",v1,v1,1,2,2026-12-23
 1606.06662,https://arxiv.org/abs/1606.06662,2016-06-20,Strict lower bounds with separation of sources of error in non-overlapping domain decomposition methods,"Rey, Valentine | Gosselet, Pierre | Rey, Christian",v1,,3,0,2026-12-23
@@ -169,6 +171,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2204.12695,https://arxiv.org/abs/2204.12695,2022-04-27,Nondominated-Solution-based Multi-objective Greedy Sensor Selection for Optimal Design of Experiments,"Nakai, Kumi | Sasaki, Yasuo | Nagata, Takayuki | Yamada, Keigo | Saito, Yuji | Nonomura, Taku",v1 v2,v2,0,3,2026-12-26
 2205.09833,https://arxiv.org/abs/2205.09833,2022-05-19,Learning Interface Conditions in Domain Decomposition Solvers,"Taghibakhshi, Ali | Nytko, Nicolas | Zaman, Tareq | MacLachlan, Scott | Olson, Luke | West, Matthew",v1 v2,v2,0,1,2026-12-27
 2206.03425,https://arxiv.org/abs/2206.03425,2022-06-07,Inexact and primal multilevel FETI-DP methods: a multilevel extension and interplay with BDDC,"Sousedík, Bedřich",v1,v1,0,2,2026-12-23
+2207.02060,https://arxiv.org/abs/2207.02060,2022-07-05,A sharp Korn's inequality for piecewise $H^1$ space and its application,"Hong, Qingguo | Lee, YounJu | Xu, Jinchao",v1,,3,0,2026-12-30
 2207.06503,https://arxiv.org/abs/2207.06503,2022-07-13,Randomly pivoted Cholesky: Practical approximation of a kernel matrix with few entry evaluations,"Chen, Yifan | Epperly, Ethan N. | Tropp, Joel A. | Webber, Robert J.",v1 v2 v3 v4 v5 v6,v6,0,1,2026-12-23
 2209.00809,https://arxiv.org/abs/2209.00809,2022-09-02,Optimal Diagonal Preconditioning,"Qu, Zhaonan | Gao, Wenzhi | Hinder, Oliver | Ye, Yinyu | Zhou, Zhengyuan",v1 v2,v2,0,1,2026-12-27
 2209.14601,https://arxiv.org/abs/2209.14601,2022-09-29,The behaviour of the Gauss-Radau upper bound of the error norm in CG,"Meurant, Gérard | Tichý, Petr",v1 v2,,1,0,2026-12-23
@@ -179,7 +182,7 @@ arxiv_id,landing_page,first_submitted,title,authors,version_history,cited_versio
 2211.12953,https://arxiv.org/abs/2211.12953,2022-11-23,Filtering for Anderson acceleration,"Pollock, Sara | Rebholz, Leo G.",v1 v2,v2,0,2,2026-12-27
 2212.00353,https://arxiv.org/abs/2212.00353,2022-12-01,Adaptive FEM with quasi-optimal overall cost for nonsymmetric linear elliptic PDEs,"Brunner, Maximilian | Heid, Pascal | Innerberger, Michael | Miraçi, Ani | Praetorius, Dirk | Streitberger, Julian",v1 v2 v3 v4 v5 v6,v6,0,1,2026-12-27
 2212.03132,https://arxiv.org/abs/2212.03132,2022-12-06,How does the partition of unity influence SORAS preconditioner?,"Bonazzoli, Marcella | Claeys, Xavier | Nataf, Frédéric | Tournier, Pierre-Henri",v1 v2,,1,0,2026-12-23
-2212.12216,https://arxiv.org/abs/2212.12216,2022-12-23,Domain Decomposition Methods for Elliptic Problems with High Contrast Coefficients Revisited,"Na, Xuyang | Xu, Xuejun",v1,v1,0,1,2026-12-25
+2212.12216,https://arxiv.org/abs/2212.12216,2022-12-23,Domain Decomposition Methods for Elliptic Problems with High Contrast Coefficients Revisited,"Na, Xuyang | Xu, Xuejun",v1,v1,5,2,2026-12-25
 2301.07361,https://arxiv.org/abs/2301.07361,2023-01-18,Dirichlet-Neumann learning algorithm for solving elliptic interface problems,"Sun, Qi | Xu, Xuejun | Yi, Haotian",v1 v2,v2,0,1,2026-12-27
 2302.08781,https://arxiv.org/abs/2302.08781,2023-02-17,Interpolation Conditions for Linear Operators and Applications to Performance Estimation Problems,"Bousselmi, Nizar | Hendrickx, Julien M. | Glineur, François",v1 v2 v3,v3,0,3,2026-12-23
 2303.03358,https://arxiv.org/abs/2303.03358,2023-03-06,Nearly Optimal Approximation of Matrix Functions by the Lanczos Method,"Amsel, Noah | Chen, Tyler | Greenbaum, Anne | Musco, Cameron | Musco, Chris",v1 v2 v3,,1,0,2026-12-23

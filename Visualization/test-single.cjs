@@ -163,7 +163,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       // Compare all hit targets at the same viewport origin after reset.
       await p.evaluate(y=>window.scrollTo({top:y,behavior:"instant"}),initialScroll);
       ok.deepEqual(await inspect(),front);
-      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),6143);
+      await p.locator('#find').click();ok.equal(await p.locator('#results button').count(),6263);
       await p.locator('#query').fill('DDM.Schur.condensation');
       await p.getByText('DDM.Schur.condensation',{exact:true}).first().click();
       await p.locator('#more').click();ok((await p.locator('#results button').count())>1);
@@ -183,7 +183,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),{pathToFil
       ok(await p.locator('dialog').isVisible());ok.equal(errors.length,0);
       const tested=await p.evaluate(()=>records.every(j=>D.snippets[j]&&D.decl[j][2]>0));
       ok(tested);
-      console.log(width,'passed rotation, 31 moving captions and their hit areas, search, filter, drag, tip and all 6143 excerpts.');
+      console.log(width,'passed rotation, 31 moving captions and their hit areas, search, filter, drag, tip and all 6263 excerpts.');
       await p.close();
     }
   }finally{await b.close()}

@@ -1,5 +1,8 @@
 # How to check the figures
 
+
+[Plates 143–145](FIGURES.md#antiplane-shear-and-interface-balance) use [rational interpolation](../References/strip_test.py). A six-row global solve and the two four-row subdomain solves agree on the reference field. The comparison checks all four interior residual entries, both modal errors and the two remaining reaction entries at each of 52 states. The aspect-ratio sweep checks 273 pairs against the closed form. Both displacement fields share one scale. Their pointwise difference has its own scale.
+
 [Home](../README.md) · [Figure index](FIGURES.md) · [Methods and numerical results](Results.md) · [Proof coverage](ScientificReview.md)
 
 The [44 plates on BDDC, matrix tests and interface reactions](../References/Interfaces/scaling.pdf?raw=1) use 21 grid pairs, two exact inclusion calculations, 81 conductances, nine pairs of networks, 81 coupling shares and 1,681 pairs of independent couplings. Plate 9 checks two diagonal weights on 1,681 pairs and 181 jump angles, including both axis directions. Run `python References/Interfaces/check_scaling.py --plates` to check the file digests, 48,945 SVG samples, cell assignments, numeric records, embedded Times and STIX fonts and panel alignment. The [matrix experiment](../References/Interfaces/scaling.py) independently checks peak and unit eigenvalues.
@@ -122,7 +125,7 @@ The first set of numerical plots covered 15 files in [Experiments/Figures](../Ex
 
 The [common-mesh comparisons](FIGURES.md#common-mesh-comparisons) have a dedicated generator. The current eight PNGs replaced earlier renders. All eight matched a second export pixel for pixel in the review environment. The counts refer to individual files, including multiple formats of the same plot.
 
-The [films and loops](FIGURES.md#proof-graphs), the stills and both HTML viewers use 219 modules. The finite element sweep animation shows solution fields on the original grid. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
+The [films and loops](FIGURES.md#proof-graphs), the stills and both HTML viewers use 235 modules. The finite element sweep animation shows solution fields on the original grid. The original [core atlas](../Visualization/Website/index.html) has a separate scope.
 
 Lean checks formal statements under their hypotheses. Plot reproduction, formula rendering and agreement with recorded runs are separate checks. None of these checks establishes research priority.
 

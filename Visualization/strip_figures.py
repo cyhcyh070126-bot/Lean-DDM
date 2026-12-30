@@ -32,14 +32,18 @@ def data(kind):
 
 def paper(small, height):
     configure(export=True)
+    # The printed plate is 180 mm wide. Match the axis and heading sizes of
+    # the other plates when the site displays them on an 864 pt frame.
+    ratio = 180 / 25.4 * 72 / 864
+    ticks = 10.6 if small else 14.5 * ratio
     mpl.rcParams.update({
         "svg.hashsalt": "eight-triangle-strips", "axes.linewidth": .65,
         "xtick.major.width": .65, "ytick.major.width": .65,
         "xtick.major.size": 2.8, "ytick.major.size": 2.8,
-        "xtick.labelsize": 10.6 if small else 8.9, "ytick.labelsize": 10.6 if small else 8.9,
-        "axes.labelsize": 11.45 if small else 9.6, "axes.labelpad": 2.6,
+        "xtick.labelsize": ticks, "ytick.labelsize": ticks,
+        "axes.labelsize": 11.45 if small else 16 * ratio, "axes.labelpad": 2.6,
         "mathtext.fontset": "stix", "axes.unicode_minus": True,
-        "legend.fontsize": 10.6 if small else 9.0})
+        "legend.fontsize": ticks})
     return plt.figure(figsize=((90 if small else 180)/25.4, height/25.4), facecolor="white")
 
 
@@ -50,7 +54,7 @@ def panel(fig, small, pos, letter, name):
     for x, label, align in ((left-(.142 if small else .068), "("+letter+")", "left"),
                             (left+w/2, name, "center")):
         fig.text(x, title, label, ha=align, va="baseline", color="#000000",
-                 size=12.2 if small else 10.7, weight="bold")
+                 size=12.2 if small else 17 * fig.get_figwidth() * 72 / 864, weight="bold")
     return ax
 
 

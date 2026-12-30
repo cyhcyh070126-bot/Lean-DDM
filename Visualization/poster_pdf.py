@@ -75,4 +75,5 @@ if __name__ == "__main__":
     scene = json.loads(subprocess.check_output(["node", "poster.cjs", "--paths"], cwd=HERE))
     pdf = render(scene)
     OUTPUT.write_bytes(pdf)
-    print(f"{OUTPUT.name}: one vector page, 30 searchable labels, {len(pdf):,} bytes.")
+    count = len(PdfReader(io.BytesIO(pdf)).pages[0].extract_text().splitlines())
+    print(f"{OUTPUT.name}: one vector page, {count} searchable labels, {len(pdf):,} bytes.")

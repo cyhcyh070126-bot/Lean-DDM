@@ -1,5 +1,5 @@
 # Proof maps
-docs/figures/proof-graph.png|The path from Schur elimination to history search|The graph contains 219 modules and 6,143 source locations. The dark path traces one chain of dependencies.|Visualization/README.md#reading-the-graph|docs/figures/proof-graph.pdf
+docs/figures/proof-graph.png|The path from Schur elimination to history search|The graph contains 235 modules and 6,263 source locations. The dark path traces one chain of dependencies.|Visualization/README.md#reading-the-graph|docs/figures/proof-graph.pdf
 Visualization/schwarz.svg|Schwarz methods and their dependencies|Large points represent modules. The fine branches group theorem locations by the module that contains them.|Visualization/README.md#counting-the-theorem-points
 Visualization/Website/atlas.svg|Imports in the original core|Each link records an import among the original 51 modules. This view gives the structure of that smaller library.|docs/GRAPH_SPEC.md
 References/Figures/weighted_proof.svg|Weighted Schwarz proof dependencies|The 19 theorems share 21 direct references. Each arrow points from a prerequisite to a proof that uses it.|References/Figures/README.md#a-route-through-the-proofs|References/Figures/weighted_proof.pdf
@@ -165,3 +165,7 @@ References/Interfaces/Coupling/figures/policy.svg|Refresh length and the error b
 References/Interfaces/Coupling/figures/grid.svg|Optimal scalar test locations|Four tests on each interval and the largest excess allowance for up to 32 tests. Both ordinates are in percent.|References/Interfaces/Coupling/Bounds.md|References/Interfaces/Coupling/figures/coupling.pdf@25
 References/Interfaces/Coupling/figures/weights.svg|Stability and a common quadratic bound|Stability needs less weight at shift two. Both multipliers have the same leading cubic term.|References/Interfaces/Coupling/Weights.md|References/Interfaces/Coupling/figures/coupling.pdf@26
 References/Interfaces/Coupling/figures/comparison.svg|Offsets and equilibrium errors|Model B halves the offset but increases the equilibrium error from 0.02 to 0.03. Both iterations start at zero.|References/Interfaces/Coupling/Comparison.md|References/Interfaces/Coupling/figures/coupling.pdf@27
+# Antiplane shear and interface balance
+References/Figures/strip-field.svg|Shear on eight triangles|A line load acts on two strips. The fourth iterate and the global displacement use the same scale.|References/Elasticity.md#reading-the-plates|References/Figures/strip-field.pdf
+References/Figures/strip-trace.svg|Trace error and reaction imbalance|The half step diverges with the left receiver and converges with the right. The load and mesh are fixed.|References/Elasticity.md#reading-the-plates|References/Figures/strip-trace.pdf
+References/Figures/strip-order.svg|Reversing the Neumann solve|Each curve fixes the layer width relative to the strip height. The right factor stays below one half.|References/Elasticity.md#reading-the-plates|References/Figures/strip-order.pdf

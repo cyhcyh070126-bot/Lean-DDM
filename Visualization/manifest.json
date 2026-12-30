@@ -12,8 +12,9 @@
     "parallel_graph.csv": "508b49b49aae75a38ac6b76a77ce630298df76748356c9c70a2d53ab4bdbd4c2",
     "weighted_graph.csv": "f65c08400a42cf581f70eb0b30fbf5006ffe2d8b733f65de14d644918df43309",
     "cut_graph.csv": "70a8debca01065c1e77a6c2577552551468846d7c1bb65fdb8ada115177ea0b8",
-    "companion_theorems.csv": "b59ebee8465c7812981cf1a3ab0fc8c204689344f1a142eb71659164c2be6b23",
-    "companion_edges.csv": "232a4aea1b3cd7c87ebbaafa06caee802b1d6f0277ec61d9a1027759e662a649",
+    "elasticity_graph.csv": "b0fdb2b16a0369991ecbc32aafc0d462c7a7006e5c42f0230004444416de30af",
+    "companion_theorems.csv": "dac45bd99f874d221c7efa287fa017b5763a7537f5d22c6801f1dcbda6b51c6a",
+    "companion_edges.csv": "ae6abfde72589d11ca2eed0cd90aa9deee423259bcbe6ef1a26b27f14f90af9a",
     "Columns/column_graph.csv": "8369cd32845989192eaa03c93ce3baef8d786c039205150b7cc8be9a230c0984",
     "Interfaces/force_graph.csv": "bba5c5dff08e77183afeb23509f900f6bab75db5d5b3fa0a574884ab197414ad",
     "Interfaces/spectral_graph.csv": "4f9530d1a809789e66955eb64a41d95181f25d929ca3cf2a7d9e90e019e5ad26"
@@ -71,13 +72,21 @@
     "DDM/Vector.lean": "6fe45e76f539f1a85f7511ead9a32dcf87f7e38845ac3a285253f59798c715af",
     "DDM/VonNeumann.lean": "14ab3c03916eaac94945debf051e97dd421bc634e3fc20db7126f65b7b6bf97e",
     "DDM/XZ.lean": "2aac59146f6207a064649d80592c030aea049db0ce25f9e9b0065e03224e8e66",
+    "References/Antiplane.lean": "dd72216c629ba8c5d50347cfff8d905cfb2521e5869868df1e00c755807a660f",
+    "References/AxialShear.lean": "6b91dc216aa3ae50c7ba72ba339bdb5ddfa344d3bcc964583e04fbcdcc67fb1d",
     "References/Columns/ColumnCut.lean": "9a89baa9a076e01e994aeaa21af55c624105db19f07c68b9794c0e9ee223f87b",
+    "References/ConsistentLoad.lean": "5d80ff80288dc627cc4353fe51aa469790bb14656ac4cfa41635c58fbd20cbe8",
     "References/DenseDraws.lean": "52bc628ae8e96233c0e1d7f6aae494bbcd69ba9b5cc36c15bf7cc84da1afcaef",
+    "References/Elasticity.lean": "f809e965950c5beb7a02fa2b9896a28da09e4e3b11d328c7066db971b4b9468f",
     "References/FieldStop.lean": "b1e076118711c7bd7e7c9192f7825e998369dc881c52be54f3a0c47929bc097f",
+    "References/GlobalStrip.lean": "93914262e3e98ec9b1396b37da6413c7e5fe5f8a027c9dd55b71dff9dbcc9c45",
     "References/HSchwarz.lean": "9a2afd4156ee86f102ffaad757360b57cd5844a2ce3fb3f33f9fb9a5665af2aa",
     "References/Interfaces/DualPrimal.lean": "6f2212e33168fb241e0ccaf4e968405519e2fbb7a84c2c365445dce771052f8e",
     "References/Interfaces/ForceLoop.lean": "660e8589deb52dca0eb6699fd70aea1eee139c0583d358215b8fa68da1cf20d4",
+    "References/LayerOrder.lean": "02da8d42ccf7f334e81af981a8c3181b8dc439390d7975bd78af5214c4f899e1",
+    "References/LegMesh.lean": "bc7e1710b87a56578d8d9e30b289edbda7ed9e56d7027ac26034f24a3680d508",
     "References/ModeBudget.lean": "5722127538153b3e3d9754c65d410f6c2680a810e7eef0c527f559c53c0c1300",
+    "References/ModeRange.lean": "998edd5d8eb59822c3f4e78fb2ae26a65f2c54812eaeb34d2475ccbca7a9a34d",
     "References/NewtonBudget.lean": "fdb817b2f810fa8629596938fd13779ef2c87453e487ad88736218c6b246c466",
     "References/NewtonDefect.lean": "86a0b81295c87492fd2e6d1ac49c933f1fe6d54d80488a1fbdca6deeade1d89d",
     "References/OptimalCut.lean": "6919a7e24df6a4d6d5371178045b5718880b7953c20d8809cc735edae4d68919",
@@ -87,12 +96,20 @@
     "References/PowerTest.lean": "6152613985a8b23477f4e0420919ce1d5b42ea399bd40b953aaecfa821eb9e29",
     "References/ProbeCaps.lean": "3433827330f228955a0629b2442fd64f2e58afcfdda22487b16259d7cb9c7998",
     "References/ProbeSets.lean": "272f2f3d29168d884eccb60ad9c0df15ef0b0a77656005ff4aa8791936ce2853",
+    "References/Receiver.lean": "2f9aa1f6d48b8ad5a45a2341fe445748b50b0eeb792680ada28cef7b6818d875",
+    "References/ReducedWork.lean": "31f09181df426450dc787c05d2c29f2f37ee5a98acdd73b47a303c01e5c23f64",
     "References/RestrictedNewton.lean": "1861a45597161081f54da76547d439b82c2cdcdd68765a6d827959905b25fb3d",
+    "References/RigidPatch.lean": "101aefdf229a62298e54bb1a5affbd3241686c766d7c21222c05d1c85ad2cd9f",
     "References/RobinBand.lean": "8549869f107c89de63dae8c81c7bbbe3f050d9de3923cba698e60ba6aa4250d7",
     "References/SchurCeiling.lean": "95a062ed7b23bf09f05ec62028aa2e2dbf1a39ae419e562c0a96640e2f35acdf",
     "References/SchwarzEndpoint.lean": "20061cdff0db03bad6541361764dad0b2131569c93191c8d709b75e45e6c1b34",
     "References/SchwarzPatch.lean": "aea1d4d144926c6e49aa98c87ddb70a2195586432c56ef349d54a8c50d6462fd",
     "References/SchwarzRate.lean": "37666230ded3429c6fc6a293546aa5171f876f9bed36ef96cd44db7db80d5cb1",
+    "References/Strip.lean": "98b04f1d7155dc376c00047880947ea5bcc74de6b0114f1fa5b7246d71bba9fa",
+    "References/StripModes.lean": "aac14dd1b07a668a7134f24becc82ed39c911168588b9ba0c2a7a7b1cbaa10e5",
+    "References/StripTest.lean": "a3157d9eea877b2a074dd6ebc5adafcd6ec47c0678032ab694185675dbc8b48a",
+    "References/Triangle.lean": "71872fabbd795dcf8e3f58b3cef1fe15ac3de64366a0cbaad6bef59c89c43dfb",
+    "References/Triangulation.lean": "b2f437489a70fab394149c1d21809f69bb7e51f5ddb959afac9c234804705c10",
     "References/TwoPass.lean": "24a5458d8499c62f7d4727e12595270f8101d3181afa099a86a0a9798ad2ea90",
     "References/UnpairedRobin.lean": "5cdda64e7555b4f0dc226e6202771b9fefe19e48b03bbad75040a3986fa1f8c9",
     "References/WeightedRows.lean": "4ceb0d0f3b4ccadb80338f13b916ae1af0902ce7253949574678db4b7686a5e9",
@@ -184,14 +201,14 @@
     "edges.csv": "6d83f643dbfd4a256fe3305c8f7d693e0603c9e0275e254845e5e9b7d2e3cf30"
   },
   "counts": {
-    "routes": 129,
-    "snippets": 6143,
-    "nodes": 219,
-    "leaves": 6143,
-    "links": 752,
+    "routes": 135,
+    "snippets": 6263,
+    "nodes": 235,
+    "leaves": 6263,
+    "links": 803,
     "stops": 8,
-    "decl": 13384,
-    "deps": 55522
+    "decl": 13676,
+    "deps": 56686
   },
   "spine": [
     "DDM.Schur",
@@ -271,5 +288,5 @@
       "level": 17
     }
   ],
-  "source_revision": "174902934d35b303ff1e39ecc2d7b4d58d508ca7"
+  "source_revision": "e9a5b14dc68f630b9f7c45a24cf635840bbefd53"
 }

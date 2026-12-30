@@ -1,6 +1,10 @@
 # Scope of the Lean proofs
 
-The [module index](ModuleIndex.csv) lists 219 units, including 143 Lean files and 76 Lean blocks extracted from Markdown. The tables identify the mathematical assumptions that enter each estimate.
+The [module index](ModuleIndex.csv) lists 235 units, including 159 Lean files and 76 Lean blocks extracted from Markdown. The tables identify the mathematical assumptions that enter each estimate.
+
+## From shear work to the coupled displacement
+
+The [mechanics index](Mechanics.md) follows the weak form on a rectangle, nodal loads, the free stiffness and the reduced trace energy. The [two-strip calculation](../References/Elasticity.md) gives a common load and two choices of Neumann receiver. Its energy ratios are attained, so the bounds are sharp for that family of meshes.
 
 ## Interface accuracy and force correction
 
@@ -95,6 +99,6 @@ The [two-square proof](../References/Interfaces/Mesh.md) uses a common unscaled 
 
 Run `python Verification/Scripts/check_scope.py` to compare the index against the joint graph, source locations and exported axiom lists. Each row assigns direct references to the module containing the user of the prerequisite. Internal references stay within that module. Incoming references come from other modules. The sum counts distinct ordered declaration pairs, excluding self references.
 
-The graph contains 13,384 declarations and 55,522 direct references. Of 6,143 records with proof locations, 6,129 are explicit theorems, 13 are projections and one is an instance. The graph includes definitions and generated declarations. Counts refer to the source inventory.
+The graph contains 13,676 declarations and 56,686 direct references. Of 6,263 records with proof locations, 6,249 are explicit theorems, 13 are projections and one is an instance. The graph includes definitions and generated declarations. Counts refer to the source inventory.
 
 The scope check reads the stored exports. For independent checking use the [replay instructions](../README.md#reproduce-the-results) and the [column proofs](../References/Columns/Proofs.md). A successful replay checks the statements with their hypotheses. The two tables explain where an application still has to supply those hypotheses.

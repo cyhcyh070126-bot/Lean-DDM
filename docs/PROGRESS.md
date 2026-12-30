@@ -1,5 +1,11 @@
 # Lean-DDM research log
 
+## 2026-12-30 · A loaded interface in antiplane shear
+
+[Source revision](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/e9a5b14dc68f630b9f7c45a24cf635840bbefd53) connects [virtual work and assembly](Mechanics.md) to the condensed reaction and the choice of the Neumann subdomain. The [element calculation](../References/Elasticity.md) uses a conforming eight-triangle mesh. The force on the shared edge is integrated against both nodal shapes. Reversing the internal layers preserves the constant mode but changes the stiffness seen by a displacement difference. At a stiffness contrast of five and relaxation of one half, that mode alternates and grows in one orientation and decays in the other.
+
+The sixteen [mechanics files](../References/check_elasticity.py) passed Lean compilation and independent replay. Their 120 theorem statements are indexed in the [proof inventory](../References/ProofIndex.md). The [rational calculation](../References/strip_test.py) evaluates the forces on both sides and checks the two exact iterates independently of floating point plotting. The receiver test for two positive definite interface forms does not require the two matrices to commute. The contrast formula uses the stated strip geometry.
+
 ## 2026-12-27 · Ranking two subdomain responses
 
 [Source revision](https://github.com/cyhcyh070126-bot/Lean-DDM/commit/174902934d35b303ff1e39ecc2d7b4d58d508ca7) adds 18 [theorems](../References/Interfaces/ForceProofs.md#comparing-independently-fitted-interface-maps). The proof compares the smallest admissible error for one map with the largest for the other. The two endpoints are attained, including at zero offset and when the ball truncates the upper bound. [Plate 142](../References/Interfaces/Coupling/Comparison.md) illustrates a reversal of the ranking by offset alone.

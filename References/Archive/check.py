@@ -98,7 +98,7 @@ def reconcile(early, later, works):
     index = read("../doi_registry.csv")
     labels = {digest(norm(a["title"])):a for a in index if a["title"]}
     project = {a["canonical_doi"]:a for a in index}
-    assert len(labels) == len(project) == len(index) == 615
+    assert len(labels) == len(project) == len(index) == 618
     work = {r["input_doi"]:r for r in works}
     assert len(work) == len(works) == len({r["resolved_doi"] for r in works}) == 503
     assert set(work) == {r["input_doi"] for r in later if r["input_doi"]}

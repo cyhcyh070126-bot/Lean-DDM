@@ -85,6 +85,7 @@ doi,registry,canonical_doi,issued_year,title,updates,updated_by,checked_utc,cita
 10.1007/978-3-642-97146-4,Crossref,10.1007/978-3-642-97146-4,1989,Linear Integral Equations,,,2026-12-21,1,
 10.1007/978-3-662-02427-0,Crossref,10.1007/978-3-662-02427-0,1985,Multi-Grid Methods and Applications,,,2026-12-21,1,
 10.1007/978-88-470-5522-3_18,Crossref,10.1007/978-88-470-5522-3_18,2014,Domain decomposition methods,,,2026-12-21,0,References/ClassicIndex.md
+10.1007/978-90-481-3809-8_15,Crossref,10.1007/978-90-481-3809-8_15,2009,Antiplane Shear,,,2026-12-30,0,References/Elasticity.md
 10.1007/978-94-011-4647-0_11,Crossref,10.1007/978-94-011-4647-0_11,1999,Domain Decomposition Methods for Compressible Flows,,,2026-12-21,1,References/ClassicIndex.md
 10.1007/b137868,Crossref,10.1007/b137868,2005,Domain Decomposition Methods — Algorithms and Theory,,,2026-12-21,1,References/ClassicIndex.md References/Classical.md docs/LiteratureSurvey.md docs/REFERENCES.md docs/ScientificReview.md
 10.1007/b98874,Crossref,10.1007/b98874,1999,Numerical Optimization,,,2026-12-21,1,
@@ -129,6 +130,7 @@ doi,registry,canonical_doi,issued_year,title,updates,updated_by,checked_utc,cita
 10.1007/s00466-006-0066-5,Crossref,10.1007/s00466-006-0066-5,2006,A Solution for the Incompressibility Dilemma in Partitioned Fluid–Structure Interaction with Pure Dirichlet Fluid Domains,,,2026-12-21,1,
 10.1007/s00466-006-0084-3,Crossref,10.1007/s00466-006-0084-3,2006,Isogeometric Fluid–structure Interaction Analysis with Applications to Arterial Blood Flow,,,2026-12-21,1,
 10.1007/s00466-008-0255-5,Crossref,10.1007/s00466-008-0255-5,2008,Fixed-point fluid–structure interaction solvers with dynamic relaxation,,,2026-12-21,1,References/ClassicIndex.md References/Unlinked.md docs/LiteratureSurvey.md
+10.1007/s00466-017-1511-3,Crossref,10.1007/s00466-017-1511-3,2017,On the convergence rate of the Dirichlet–Neumann iteration for unsteady thermal fluid–structure interaction,,,2026-12-30,0,References/Elasticity.md
 10.1007/s10013-018-0316-9,Crossref,10.1007/s10013-018-0316-9,2018,On the Scalability of Classical One-Level Domain-Decomposition Methods,,,2026-12-21,1,
 10.1007/s10107-016-1009-3,Crossref,10.1007/s10107-016-1009-3,2016,Smooth strongly convex interpolation and exact worst-case performance of first-order methods,,,2026-12-27,0,References/Interfaces/Coupling/Sources.md
 10.1007/s10107-021-01639-w,Crossref,10.1007/s10107-021-01639-w,2021,Scaled relative graphs: nonexpansive operators via 2D Euclidean geometry,,,2026-12-27,0,References/Interfaces/Coupling/Sources.md
@@ -274,6 +276,7 @@ doi,registry,canonical_doi,issued_year,title,updates,updated_by,checked_utc,cita
 10.1016/j.compstruc.2016.04.001,Crossref,10.1016/j.compstruc.2016.04.001,2016,Improving the performance of the partitioned QN-ILS procedure for fluid–structure interaction problems: Filtering,,,2026-12-21,1,
 10.1016/j.crhy.2014.04.005,Crossref,10.1016/j.crhy.2014.04.005,2014,Quasi-local transmission conditions for non-overlapping domain decomposition methods for the Helmholtz equation,,,2026-12-21,1,References/ClassicIndex.md
 10.1016/j.crma.2006.03.024,Crossref,10.1016/j.crma.2006.03.024,2006,Improved interface conditions for a non-overlapping domain decomposition of a non-convex polygonal domain,,,2026-12-21,1,References/ClassicIndex.md
+10.1016/j.ijsolstr.2016.01.027,Crossref,10.1016/j.ijsolstr.2016.01.027,2016,Isotoxal star-shaped polygonal voids and rigid inclusions in nonuniform antiplane shear fields. Part I: Formulation and full-field solution,,,2026-12-30,0,References/Elasticity.md
 10.1016/j.jco.2012.02.002,Crossref,10.1016/j.jco.2012.02.002,2012,A robust Kantorovich’s theorem on the inexact Newton method with relative residual error tolerance,,,2026-12-27,0,References/Interfaces/Coupling/Sources.md
 10.1016/j.jcp.2003.08.010,Crossref,10.1016/j.jcp.2003.08.010,2004,Jacobian-free Newton–Krylov methods: a survey of approaches and applications,,,2026-12-21,1,
 10.1016/j.jcp.2006.01.032,Crossref,10.1016/j.jcp.2006.01.032,2006,A fluid–structure interaction method with solid-rigid contact for heart valve dynamics,,,2026-12-21,1,
