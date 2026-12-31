@@ -78,7 +78,7 @@ The Lean proofs establish attainment for the [fixed optimum](DualPrimal.lean#L48
 
 **Fig. 1. Spectral bound and worst fitted direction.** Panel (a) compares $C$ and $V$. In (b), the vertical segment at $h=1/8$ represents a continuum of maximizing component ratios. At $h=4/17$ the fitted maximum moves to the coordinate axes. The [table](bounded.csv) records the smallest and largest maximizing ratios at 1,089 half-widths. $h$ is the half-width of the weight interval and $r$ is the component ratio.
 
-Set $a=4h$ and $r=\min(|x|,|y|)/\max(|x|,|y|)$. Introduce
+Set $a=4h$ and $r=\frac{\min(|x|,|y|)}{\max(|x|,|y|)}$. Introduce
 
 ```math
 \begin{aligned}
@@ -267,7 +267,16 @@ To see where the first change occurs, put $q(a)=4-34a+4a^2$. For $a\le r\le1$ th
 
 For $0\le a\le b$ the right side is nonnegative. Extending both squares to $r<a$ strictly increases the numerator there, so this range contributes no additional maximizer. At $a=b$ the factor $q$ vanishes and every ratio from $b$ to one ties.
 
-For $b<a<4/17$ the [outer comparison](DualPrimal.lean#L5382) gives $P_a(r)D(a)-P_a(a)D(r)=14q(a)(r-a)(1-ar)$ for $a\le r\le1$. Hence the maximum on that piece occurs at $a$. For $0<r\le a$ the [single-square identity](DualPrimal.lean#L5376) factors the difference $T(a)D(r)-P_a(r)$ as
+For $b<a<4/17$ and $a\le r\le1$, the [outer comparison](DualPrimal.lean#L5382) gives
+
+```math
+\begin{aligned}
+ &P_a(r)D(a)-P_a(a)D(r)\\[6pt]
+ &\qquad=14q(a)(r-a)(1-ar).
+\end{aligned}
+```
+
+Hence the maximum on that piece occurs at $a$. For $0<r\le a$ the [single-square identity](DualPrimal.lean#L5376) factors the difference $T(a)D(r)-P_a(r)$ as
 
 ```math
  \frac7{273}\big[(17-4a)r-(4-17a)\big]^2.

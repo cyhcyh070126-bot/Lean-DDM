@@ -55,10 +55,10 @@ function check(file, source) {
         /^[^\[\]\n]*\]\(/.test(source.slice(pos+whole.length,pos+whole.length+240))) {
       fail(line, "put the link on nearby prose to keep this formula visible");
     }
-    // On the repository home page GitHub can parse a comparison as a tag,
+    // In any Markdown document GitHub can parse a comparison as a tag,
     // even inside a fenced formula. A later > can silently swallow a case.
-    if (file === "README.md" && mode === "display" && /<[A-Za-z]/.test(value)) {
-      fail(line, "separate < from the following letter in display math");
+    if (mode === "display" && /<[A-Za-z]/.test(value)) {
+      fail(line, "use \\lt before a letter in display math");
     }
     // GitHub can add a backslash to a TeX row break at a Markdown line ending.
     if (body !== undefined && /\\[ \t]*\r?\n/.test(value)) {
@@ -109,6 +109,7 @@ function main() {
       assert.throws(() => check("regression.md", source), /Unsupported on GitHub/);
     }
   }
+  assert.throws(() => check("chapter.md", "$$m<a$$"), /before a letter/);
   const paths = execFileSync("git", ["ls-files","-z","--","*.md"], {cwd:root})
     .toString("utf8").split("\0").filter(Boolean);
   if (!paths.includes("README.md")) throw Error("No tracked README");

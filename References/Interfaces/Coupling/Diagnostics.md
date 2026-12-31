@@ -35,8 +35,10 @@ b_i&=\omega_i\lVert G_i(x_i)-F(x_i)\rVert.
 Expansion gives $E_{i+1}\le a_i E_i+b_i$. Iteration yields
 
 ```math
-E_n\le E_0\prod_{j<n}a_j
-+\sum_{i<n} b_i\prod_{i<j<n}a_j.
+\begin{aligned}
+ E_n&\le E_0\prod_{j\lt n}a_j\\[7pt]
+ &\quad+\sum_{i\lt n} b_i\prod_{i\lt j\lt n}a_j.
+\end{aligned}
 ```
 
 See [`defect_propagation`](../ForceLoop.lean#L1408), [`propagation_le`](../ForceLoop.lean#L1492) and [`propagated_error`](../ForceLoop.lean#L1519). The products tell how long each perturbation persists. For one shock followed by exact scalar contractions the effect decays to zero by [`one_shock_decay`](../ForceLoop.lean#L1819). For a lower bound along a unit direction use signed projections in place of the norms. With $0\le\omega_i\le1$, a lower bound $q$ on directional response and a lower bound on the projected bias, [`propagated_direction`](../ForceLoop.lean#L1530) and [`propagated_exit`](../ForceLoop.lean#L1540) give a sufficient test for leaving a ball.

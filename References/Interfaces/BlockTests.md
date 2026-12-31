@@ -75,7 +75,7 @@ Let $G_{n,r}$ be the greatest loss that a choice of $w$ can guarantee against ev
 ```math
 \begin{aligned}
  G_{n,r}&=\max_w\min_R L(R,w)\\[5pt]
-      &=\begin{cases}0 & r<n,\\[4pt]1 & r=n.\end{cases}\\[10pt]
+      &=\begin{cases}0 & r\lt n,\\[4pt]1 & r=n.\end{cases}\\[10pt]
  C_{n,r}&=\min_R\max_w L(R,w)=1 .
 \end{aligned}
 ```

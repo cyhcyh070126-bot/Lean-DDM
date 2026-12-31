@@ -159,8 +159,10 @@ A dash means no lower-bound test was run. The two correction tests only compute 
 Let $A_i$ denote one of the 16 assembled operators. For nonzero input $x$ define the worst pair separation and its optimal value in Euclidean nodal coordinates by
 
 ```math
-s(x)=\min_{i<j}\frac{\lVert (A_i-A_j)x\rVert_2}{\lVert x\rVert_2},
-\qquad s_*=\max_{\lVert x\rVert_2=1}s(x).
+\begin{aligned}
+s(x)&=\min_{i\lt j}\frac{\lVert (A_i-A_j)x\rVert_2}{\lVert x\rVert_2},\\[8pt]
+s_*&=\max_{\lVert x\rVert_2=1}s(x).
+\end{aligned}
 ```
 
 This question follows [Isaacson's distinguishability criterion](https://pubmed.ncbi.nlm.nih.gov/18243992/) and the [dependence on the input constraint](https://arxiv.org/pdf/physics/0003094#page=1). Here a displacement is imposed, a full reaction vector is measured and every pair competes for the same input. The [source comparisons](../Supplements/Probes/Sources.md#domain-decomposition-and-learned-subdomains) distinguish this finite test from continuum uniqueness.

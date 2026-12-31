@@ -33,9 +33,9 @@ At $g=25$, the [root](DualPrimal.lean#L18857) and [squared cost](DualPrimal.lean
 
 ```math
 \begin{aligned}
- 0&<r-0.1358345673678<10^{-13},\\[7pt]
- 0&<f_{25}(r)-15.45988830143\\[3pt]
-  &\quad<10^{-11}.
+ 0&\lt r-0.1358345673678\lt 10^{-13},\\[7pt]
+ 0&\lt f_{25}(r)-15.45988830143\\[3pt]
+  &\quad\lt 10^{-11}.
 \end{aligned}
 ```
 

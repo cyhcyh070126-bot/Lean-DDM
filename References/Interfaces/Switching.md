@@ -101,7 +101,7 @@ Let $A$ have rows $(a,b)$ and $(c,0)$ and let $J=\mathrm{diag}(-1,1)$. Since $p\
 ```math
 \begin{aligned}
  C_g(A)&=C_g(JAJ)\\[4pt]
- &=M^2-\varepsilon(2h-\varepsilon)<M^2.
+ &=M^2-\varepsilon(2h-\varepsilon)\lt M^2.
 \end{aligned}
 ```
 

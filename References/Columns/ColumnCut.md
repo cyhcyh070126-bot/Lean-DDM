@@ -70,7 +70,7 @@ Moving the cut from $m$ to $m+1$ exchanges responsibility for exactly one node. 
   </a>
 </p>
 
-**Fig. 1.** Here $N=12$, $b=3$, $a=9$ and $X=(0,1,2,3,8,10,12,14,15,16,17,18,19)$. The target $19/2$ is between $X_4$ and $X_5$. Cut 4 gives $27/256$. Applying the uniform index rule gives cuts 5 and 6, with actual gains $30/256$ and $36/256$. The lower row of panel (a) illustrates the latter. [Exact arithmetic](verify.py) checks the example. $X$ measures cumulative resistance along the chain.
+**Fig. 1.** Here $N=12$, $b=3$, $a=9$ and $X=(0{,}1{,}2{,}3{,}8{,}10{,}12{,}14{,}15{,}16{,}17{,}18{,}19)$. The target $19/2$ is between $X_4$ and $X_5$. Cut 4 gives $27/256$. Applying the uniform index rule gives cuts 5 and 6, with actual gains $30/256$ and $36/256$. The lower row of panel (a) illustrates the latter. [Exact arithmetic](verify.py) checks the example. $X$ measures cumulative resistance along the chain.
 
 ## A general column rule
 
@@ -115,9 +115,11 @@ G(m)=\max\left\{\max_{c_i\le m}L_i,\ \max_{c_i>m}R_i\right\}.
 Mark node $i$ if it lies before column $a$ and its right cost strictly exceeds every left cost up to and including that column. One minimizer is
 
 ```math
-\boxed{\displaystyle
-k=\max\left(\{b\}\cup
-\left\{c_i:c_i<a,\ R_i>\max_{c_j\le c_i}L_j\right\}\right).}
+\begin{gathered}
+M_i=\max_{c_j\le c_i}L_j,\\[7pt]
+B=\lbrace c_i:c_i\lt a,\ R_i\gt M_i\rbrace,\\[9pt]
+\boxed{k=\max\bigl(\lbrace b\rbrace\cup B\bigr)}.
+\end{gathered}
 ```
 
 An implementation can compute a maximum for each column and then a running maximum. Once the costs are known, this takes one pass through the nodes and one through the ordered columns. The cost of computing the two families of suprema is separate.
@@ -127,8 +129,11 @@ An implementation can compute a maximum for each column and then a running maxim
 At $v=G(k)$ a legal $m$ is optimal exactly when
 
 ```math
-R_i>v\ \Longrightarrow\ c_i\le m,\qquad
-L_i>v\ \Longrightarrow\ m<c_i\qquad (i\in I).
+\begin{aligned}
+R_i\gt v &\Longrightarrow c_i\le m,\\[6pt]
+L_i\gt v &\Longrightarrow m\lt c_i
+\end{aligned}
+\quad (i\in I).
 ```
 
 Thus the optimal columns form an integer interval. [Lean equivalence](ColumnCut.lean#L91) gives both implications. No ordering assumption on the spatial profiles is needed.

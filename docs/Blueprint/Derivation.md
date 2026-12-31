@@ -50,7 +50,7 @@ $$|G_b(x)-G_b(y)|\le(|q|+|g|L)|x-y|.$$
 
 A linear bias with an adverse slope attains the worst sign. For D–N, $g=\omega/N>0$. Solving $|1-gK|+gL<1$ gives the exact uniform contraction conditions
 
-$$L<K,\qquad \omega(K+L)<2N.$$
+$$L\lt K,\qquad \omega(K+L)\lt 2N.$$
 
 The best worst-case gain is $1/K$ when $L<K$. Separately require $b(z)=0$ to preserve the true root. With a contraction factor $r$ and a nonzero defect at $z$, the bound is
 

@@ -6,7 +6,7 @@ At each site $i$ let $c_i$ be the column and $r_i$ the row. The two solvers read
 
 ```math
 \begin{aligned}
- b&\le t_p<a,\\[5pt]
+ b&\le t_p\lt a,\\[5pt]
  t_p&\le t_q+D(p,q).
 \end{aligned}
 ```

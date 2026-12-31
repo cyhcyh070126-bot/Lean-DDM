@@ -45,7 +45,7 @@ Combining this construction with the [fixed-matrix spectral test](Spectral.md#tw
 
 ```math
 \begin{aligned}
- 4(t+1)&\le B<s_t,\\[5pt]
+ 4(t+1)&\le B\lt s_t,\\[5pt]
  s_t&=\min\lbrace(2t+2)^2,\,4t+8\rbrace.
 \end{aligned}
 ```

@@ -58,7 +58,7 @@ Take integer endpoints and unit spacing. Let $H$ have diagonal 2 and adjacent en
 ```math
 (Te)_j=
 \begin{cases}
-\dfrac{j}{a}e_a & 1\le j\le m,\\[0.75em] \dfrac{L-j}{L-b}e_b & m<j<L.
+\frac{j}{a}e_a & 1\le j\le m,\\[0.75em] \frac{L-j}{L-b}e_b & m\lt j\lt L.
 \end{cases}
 ```
 
@@ -95,8 +95,12 @@ G(m)=\lVert T_m^2\rVert_\infty
 An optimal integer cut belongs to the two candidates immediately below and above the crossing, including the crossing itself if integral.
 
 ```math
-x=\frac{b(L-1)}{L-a+b},\qquad
-\min_{b\le m<a}G(m)=\min\{G(\lfloor x\rfloor),G(\lceil x\rceil)\}.
+\begin{aligned}
+ x&=\frac{b(L-1)}{L-a+b},\\[8pt]
+ \min_{b\le m\lt a}G(m)
+ &=\min\bigl\{G(\lfloor x\rfloor),\\[4pt]
+ &\qquad\quad G(\lceil x\rceil)\bigr\}.
+\end{aligned}
 ```
 
 **Proof.** The first update gives $(T_m e)_a=\alpha e_b$ and $(T_m e)_b=\beta e_a$. Substituting these two values into the reconstruction gives
@@ -104,7 +108,7 @@ x=\frac{b(L-1)}{L-a+b},\qquad
 ```math
 (T_m^2 e)_j =
 \begin{cases}
-q\dfrac{j}{b} e_b & 1\le j\le m,\\[0.75em] q\dfrac{L-j}{L-a} e_a & m<j<L.
+q\frac{j}{b} e_b & 1\le j\le m,\\[0.75em] q\frac{L-j}{L-a} e_a & m\lt j\lt L.
 \end{cases}
 ```
 

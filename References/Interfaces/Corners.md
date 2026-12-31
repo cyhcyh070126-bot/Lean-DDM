@@ -128,7 +128,7 @@ Use indices $i=0,\ldots,r-1$. Set $a_i=\min(i,m)$ and take
 ```math
 \begin{aligned}
  h_i&=H-(m-a_i)\delta,\\[6pt]
- \ell_i&=\begin{cases}1&i<m,\\[4pt]H&i\ge m,\end{cases}\\[6pt]
+ \ell_i&=\begin{cases}1&i\lt m,\\[4pt]H&i\ge m,\end{cases}\\[6pt]
  s_i&=\ell_i(1+1/h_i).
 \end{aligned}
 ```

@@ -89,14 +89,14 @@ A three-step obstruction gives the first lower bound. An invariant region with a
 More generally, for minimum price $m\le12.570138$ with $m\ge1$, [`profile_gap`](../DualPrimal.lean#L28540) gives
 
 ```math
-0.410558<m(g_Q-g_{\ast})<0.410560.
+0.410558\lt m(g_Q-g_{\ast})\lt 0.410560.
 ```
 
 With $m=1$ the cubic bounds for $t\ge18$ are
 
 ```math
 \frac{(M^2-1)(t-1)}{16}
-<g_{\ast}\le\frac{(t+10)^3}{4}.
+\lt g_{\ast}\le\frac{(t+10)^3}{4}.
 ```
 
 For each fixed profile with minimum $m$, both $g_{\ast}/t^3$ and $g_Q/t^3$ tend to $1/(4m)$. The ratio $g_Q/g_{\ast}$ tends to one. See [`critical_weight_cubic_lower`](../DualPrimal.lean#L24728), [`critical_weight_cubic_upper`](../DualPrimal.lean#L24459), [`critical_weight_profile`](../DualPrimal.lean#L24815), [`metric_weight_profile`](../DualPrimal.lean#L28567) and [`metric_weight_ratio`](../DualPrimal.lean#L28603).

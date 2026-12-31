@@ -398,7 +398,7 @@ Use $2duy\le u^2+d^2y^2$ and $D_b\ge(13/17)y^2$ to bound this expression [from a
 ```math
 \begin{aligned}
  K(d)&=\frac{\kappa(s,t)-7/4-(7/23)d}{d^2},\\[8pt]
- 0&<K(d)-T_{\ast}\le\frac7{13}d .
+ 0&\lt K(d)-T_{\ast}\le\frac7{13}d .
 \end{aligned}
 ```
 
