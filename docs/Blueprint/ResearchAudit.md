@@ -7,9 +7,9 @@
 The snapshot of Lean-PF at commit 804130e and this library use Lean 4.36.0 and Mathlib fc4f59e. See its [toolchain](https://github.com/dazhizhao/Lean-PF/blob/804130edccf52b5306d0762dbcb2d9b6fa5af4ae/lean-toolchain), [dependency lock](https://github.com/dazhizhao/Lean-PF/blob/804130edccf52b5306d0762dbcb2d9b6fa5af4ae/lake-manifest.json) and our [snapshot](../../Verification/snapshot.json). We inspected the external source and published records without independently rebuilding Lean-PF.
 
 In the [Wu 2018 case study](https://github.com/dazhizhao/Lean-PF/blob/804130edccf52b5306d0762dbcb2d9b6fa5af4ae/README.md#L50-L71), $z$ is the remaining integrity at the center of a band, $H$ the normalized mesh spacing, and $W_n$ the reconstructed normalized opening. For $z_n\to0^+$, [joint_slope_iff](https://github.com/dazhizhao/Lean-PF/blob/804130edccf52b5306d0762dbcb2d9b6fa5af4ae/LeanPF/Wu2018/Joint.lean#L86-L113) establishes
-
-$$\begin{gathered} \big(W_n(z_n)\to1\ \land\ W_n'(z_n)\to-1\big)\\[7pt] \Longleftrightarrow\quad H_n^2/z_n^3\to0. \end{gathered}$$
-
+```math
+\begin{gathered} \big(W_n(z_n)\to1\ \land\ W_n'(z_n)\to-1\big)\\[7pt] \Longleftrightarrow\quad H_n^2/z_n^3\to0. \end{gathered}
+```
 The derivative is taken with respect to $z$ on a fixed mesh before evaluating along the sequence. The reconstruction and limiting path matter. In domain decomposition the corresponding issue is whether the constant relating an observable to the target error stays bounded as the geometry varies.
 
 | Observable | Quantity of interest | Test |
@@ -46,10 +46,10 @@ The numbers are approximately $5.2506\times10^{-5}$, $0.999737$ and $1.31268$. T
 ## Quantifiers in the iteration criterion
 
 [Budget.uniform_iff](../../DDM/Budget.lean#L88) concerns every sequence of half-widths $0<d_j<1$ tending to zero and every sequence of nonnegative integer indices $m_j$. Let $\mathcal R_j$ contain exactly the admissible data and exact runs with initial trace error at most one for half-width $d_j$. The order of the quantifiers matters.
-
-$$\begin{gathered} \forall\varepsilon>0,\\[7pt] \exists J,\quad \forall j\ge J,\\[7pt]
-\forall R\in\mathcal R_j,\\[7pt] E_{m_j}(R)<\varepsilon. \end{gathered}$$
-
+```math
+\begin{gathered} \forall\varepsilon>0,\\[7pt] \exists J,\quad \forall j\ge J,\\[7pt]
+\forall R\in\mathcal R_j,\\[7pt] E_{m_j}(R)<\varepsilon. \end{gathered}
+```
 Here $E$ is the larger uniform field error. The index $J$ can depend on the tolerance and on both sequences. It must work across all admissible data. The exact criterion is $m_jd_j\to+\infty$. For $d_j=1/(j+2)$, choosing $m_j=j+2$ fails this requirement. Taking $m_j=(j+2)^2$ succeeds. Quadratic growth is only one example. With an already exact trace no update is needed.
 
 [Layers.uniform_iff](../../DDM/Layers.lean#L123) has different quantifiers. For each fixed starting trace, both fields converge uniformly in space. The required number of iterations may depend on that starting trace.

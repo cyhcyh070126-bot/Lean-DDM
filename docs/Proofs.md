@@ -2753,9 +2753,9 @@ These are model checks on an explicit field. We have made no empirical inference
 
 Write $m_a(d,j)=ad+(1-a)j$ and $L_a(d,j)=a^2d^2+(1-a)^2j^2$. For the **same simultaneous pair** of traces, normals and matched samples the residuals are $r_1=m_a(d,j)$ and $r_2=m_b(-d,j)$. Expanding gives
 
-$$
+```math
 \begin{gathered} r_1^2+r_2^2-L_a(d,j)-L_b(-d,j)\\[7pt] =2(a-b)(1-a-b)dj. \end{gathered}
-$$
+```
 
 Thus equality for **every** $d,j$ holds exactly when $a=b$ or $a+b=1$ (`LearnedRobin.pair_iff`). A single side can cancel even when $L_a$ is positive. At $a=1/2,d=1,j=-1$, the mixed residual is zero and the split loss is $1/2$. The paired identity cannot be applied across two distinct lagged training pairs without checking the data.
 
@@ -2763,16 +2763,16 @@ Thus equality for **every** $d,j$ holds exactly when $a=b$ or $a+b=1$ (`LearnedR
 
 Let $\Delta=a(1-b)+b(1-a)$. Direct elimination yields
 
-$$
+```math
 \begin{aligned} \Delta d&=(1-b)r_1-(1-a)r_2,\\[7pt]
 \Delta j&=br_1+ar_2. \end{aligned}
-$$
+```
 
 For $0<e\le1/2$ and both weights in $[e,1-e]$, $\Delta\ge 2e(1-e)$ and
 
-$$
+```math
 \begin{gathered} \max(\lvert d\rvert,\lvert j\rvert)\\[7pt] \le\frac{\max(\lvert r_1\rvert,\lvert r_2\rvert)}{e}. \end{gathered}
-$$
+```
 
 For the first row use $\Delta\ge e(2-a-b)$, and for the second use $\Delta\ge e(a+b)$. The constant is attained at $a=b=e,j=0$. Mere positivity allows singular pairs outside the convex range, for example $(a,b)=(2,2/3)$ with $(d,j)=(1,2)$. See `det_margin`, `trace_bound`, `flux_bound`, `sharp_trace` and `positive_singular`.
 
@@ -2788,18 +2788,18 @@ The unique real minimizer is $a=j^2/(d^2+j^2)$. Taking $a_n=1/(n+2)$, $d=1,j=0$ 
 
 Let $u,v,q,p$ now denote **current** interface values and outward derivatives. For the first side the lagged residual uses old neighbor data $v^-,p^-$. The correction to the current pair is exactly
 
-$$
+```math
 \begin{aligned} r_1&=m_a(u-v^-,q+p^-)\\[7pt] &\quad+m_a(v^--v,p-p^-). \end{aligned}
-$$
+```
 
 Swap sides for the second residual. If both lagged residuals have magnitude at most $\rho$ and both corrections at most $\sigma$, then $\max(|d|,|j|)\le(\rho+\sigma)/e$ (`lagged_bound`). Each correction uses the same weight as the lagged condition it corrects.
 
 With exact local solves of $w''=f$ on $[-L,0]$ and $[0,R]$, $L,R>0$, matching exterior data and a global classical reference $w$, `InterfaceCheck.recover` gives
 
-$$
+```math
 \begin{aligned} u(0)-w(0)&=\frac{L(d+Rj)}{L+R},\\[7pt]
 v(0)-w(0)&=\frac{R(Lj-d)}{L+R}. \end{aligned}
-$$
+```
 
 For **inexact** solves take $L=R=1$ and assume twice differentiable local extensions on each closed interval with $|u''-f|,|v''-f|\le\eta$ on their respective sides. At each $x$ use the field $z$ from that side, testing both traces at zero. Then
 
@@ -2821,16 +2821,16 @@ Even with exact local solves, the interface residuals can vanish only at the cor
 
 Take unit diffusion on $[-1/s,0]$ and $[0,1/t]$, with $s,t>0$. Subtract the exact solution and prescribe zero exterior errors. The unique homogeneous local errors with traces $x_n,y_n$ are
 
-$$
+```math
 \begin{aligned} U_n(\xi)&=x_n(1+s\xi),\\[7pt] V_n(\xi)&=y_n(1-t\xi). \end{aligned}
-$$
+```
 
 Their outward derivatives are $sx_n,ty_n$. Both sides use old neighbor data. For weights $a_n,b_n\in(0,1)$, the first equation is $`\begin{gathered}a_n(x_{n+1}-y_n)\\+(1-a_n)(sx_{n+1}+ty_n)=0\end{gathered}`$. Solving both equations gives
 
-$$
+```math
 \begin{gathered} g(a;s,t)=\frac{a-(1-a)t}{a+(1-a)s},\\[7pt]
 x_{n+1}=g(a_n;s,t)y_n,\\[7pt] y_{n+1}=g(b_n;t,s)x_n. \end{gathered}
-$$
+```
 
 `ParallelRobin.identify`, `update_iff` and `lift_orbit` connect the recurrence to the two boundary value problems. Fixed weights converge for every initial pair exactly when $|g(a;s,t)g(b;t,s)|<1$. A fixed common weight always works, since each factor after regrouping has the form $(a-(1-a)s)/(a+(1-a)s)$ or its analogue for $t$. The two choices $a=t/(1+t)$ and $b=s/(1+s)$ together cancel both reflections. See `criterion`, `frozen` and `transparent`.
 
@@ -2862,11 +2862,11 @@ $$
 
 For the symmetric interval $[e,1-e]$ with $0<e\le1/2$, we have $P=10-11e$ and $Q=(1-2e)/(1+9e)$. The exact test proved in `threshold` is
 
-$$
+```math
 \begin{gathered} 22e^2-40e+9\lt0,\\[7pt]
 \text{equivalently}\\[7pt]
 e\gt \frac{20-\sqrt{202}}{22}\approx0.2630604 . \end{gathered}
-$$
+```
 
 | Shared schedule, starting at step zero | Signed $x_2$ | $x_4$ | $x_8$ | Outcome for this orbit |
 |---|---:|---:|---:|---|
@@ -2989,10 +2989,10 @@ plt.close(fig)
 
 For any proposed traces let both lagged equations evaluated with **true** impedances have absolute residual at most $\rho\ge0$. With weights in $[l,r]$, dividing by the two denominators bounds each additive trace error by $\rho/l$. Write $E_n=\max(|x_n|,|y_n|)$, $q=PQ$ and $C=(1+\max(P,Q))\rho/l$. Substitution and the triangle inequality give
 
-$$
+```math
 \begin{gathered} E_{n+2}\le qE_n+C,\\[7pt]
 E_{m+2k}\le q^k E_m+\frac{C}{1-q}(1-q^k)\\[7pt] (q<1). \end{gathered}
-$$
+```
 
 `physical_error`, `perturbed_stride` and `noisy_rate` prove the estimate for arbitrary trace sequences under the stated checks. The limiting upper bound is $C/(1-q)$. Replacing the true reaction by a prediction in the check requires a separate estimate on the prediction error.
 

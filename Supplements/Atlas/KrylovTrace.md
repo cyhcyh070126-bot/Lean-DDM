@@ -16,10 +16,10 @@ for all $m$, including zero. This is `restriction`. The proof applies to any rea
 
 A sufficient condition for the full minimizer to restrict to a reduced minimizer is the following relation on attainable residuals, for some $\alpha>0$ and $\beta\in\mathbb R$.
 
-$$
+```math
 \begin{gathered} F(r-Av)=\alpha G(R(r-Av))+\beta\\[7pt]
 (v\in\mathcal K_m(A,r)). \end{gathered}
-$$
+```
 
 Indeed each reduced competitor has a full preimage in the Krylov space. Compare the objectives and divide by $\alpha$. The Lean theorem `agreement` assumes the existence of a minimizing full correction and makes no uniqueness claim. With squared Euclidean norms this condition holds, for example, when the missing squared norm is constant throughout the search.
 
@@ -27,9 +27,9 @@ Indeed each reduced competitor has a full preimage in the Krylov space. Compare 
 
 Let $K=\mathrm{tridiag}(-1,2,-1)$ and $f=(2,-2/3,-2/3,2)^T$. Solve the principal triples $(1,2,3)$ and $(2,3,4)$ exactly. Keep rows 1 and 2 of the first patch and rows 3 and 4 in global numbering from the second. This defines $M^{-1}$, with $A=M^{-1}K$. The two-sided inverse of either local block is checked by `exact_local`.
 
-$$
+```math
 \begin{aligned} A x=\bigl(&x_1-x_4/4,\ x_2-x_4/2,\\[7pt] &x_3-x_1/2,\ x_4-x_1/4\bigr)^T. \end{aligned}
-$$
+```
 
 Transfer nodes 1 and 4 carry the data needed from outside each patch. With $Rx=(x_1,x_4)$ and $Py=(y_1,0,0,y_2)$, `intertwines` verifies $RA=RAPR$ for all $x$. The theorem `matched` proves the Krylov-space identity for every dimension. Starting at zero gives $r=M^{-1}f=(1,0,0,1)^T$. The first GMRES steps minimize the following squared residuals along $ar$ and $aRr$.
 
@@ -473,10 +473,10 @@ Reflect the formula for the right half. Choosing $x_j=r_j+j/3$ on the left and r
 
 Normalize the first step by setting $t=3a/(m+2)$ and put $H_m=\sum_{j=1}^m j^2-(m-1)^2$. The reduced and full squared residuals are
 
-$$
+```math
 \begin{aligned} G(t)&=2(1-t)^2,\\[7pt]
 F_m(t)&=2\left((1-t)^2+H_m(t/3)^2\right). \end{aligned}
-$$
+```
 
 **Lean result.** For these scalar objectives, `Family.squares` and `Family.cubic` establish the sum formula and $H_m\ge m^3/6$. Completing the square in `Family.excess` gives the unique minimizers in `Family.unique`. The ratio of the optimal full and reduced step lengths satisfies
 

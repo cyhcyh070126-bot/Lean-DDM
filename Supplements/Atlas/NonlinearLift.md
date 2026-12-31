@@ -14,10 +14,10 @@ A fixed nonlinear reaction law generally fails to commute with linear combinatio
 
 Use the inner product of a fixed positive definite reference stiffness $K_0$ after imposing exterior constraints. Identify forces with displacements by the Riesz map $K_0^{-1}$. Let $P$ be the orthogonal projection onto the reference harmonic lift of the trace, with $I-P$ projecting onto interior functions. Equivalently, transform the interior block and its trace Schur complement separately to Euclidean coordinates. Write
 
-$$
+```math
 \begin{aligned} R(u)&=u+T(u)-f,\\[7pt] T(u)&=cG^*\chi_d(Gu),\\[7pt]
 \chi_d(s)&=\frac{s^3}{d^2+s^2}. \end{aligned}
-$$
+```
 
 Here $c\ge0$, each $d_i>0$, $G$ maps to finitely many scaled strain components and has norm at most one. Its adjoint obeys the work identity and the same norm bound. The nonlinear term is confined to the left half. The right subdomain is linear. This is a scalar, componentwise strain-stiffening model.
 
@@ -25,9 +25,9 @@ Here $c\ge0$, each $d_i>0$, $G$ maps to finitely many scaled strain components a
 
 For two arguments $s,t$, set $D=(d^2+s^2)(d^2+t^2)$. The secant factor $m=1-d^2(d^2-st)/D$ satisfies $\chi_d(s)-\chi_d(t)=m(s-t)$, including equal arguments. Its numerator is nonnegative. The upper bound $m\le9/8$ follows from
 
-$$
+```math
 \begin{gathered} D+8d^2(d^2-st)\\[7pt] =(st-3d^2)^2+d^2(s-t)^2. \end{gathered}
-$$
+```
 
 Summing the component inequalities and applying the work identity gives monotonicity of $T$ and a Lipschitz constant $L=9c/8$. For an equilibrium $R(z)=0$, the squared norm expansion and the triangle inequality yield
 

@@ -10,11 +10,11 @@ Let $V$ be a real Hilbert space with fixed closed, orthogonally projectable subs
 
 For a current error $x_n$ relative to the target, define $y_0=x_n$, $y_r=J_r y_{r-1}+e_{n,r}$ and $x_{n+1}=y_m$. The empty product is the identity. Induction on the visit list gives `expansion`.
 
-$$
+```math
 \begin{gathered} S_n=J_m\cdots J_1,\\[7pt]
 D_n=\sum_{r=1}^m J_m\cdots J_{r+1}e_{n,r},\\[7pt]
 x_{n+1}=S_nx_n+D_n. \end{gathered}
-$$
+```
 
 The Lean statement uses two assumptions from `DDM.InexactXZ` in the [classical source](../../README.md).
 

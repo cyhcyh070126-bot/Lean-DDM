@@ -28,9 +28,9 @@ Omit `--check` to regenerate the records. Seed 617 determines the sampling. Retr
 Discretize scalar diffusion on $[0,2]\times[0,1]$ with homogeneous Dirichlet exterior values and a cut at $x=1$. Each half contains $8\times8$ squares split into 128 linear triangles. Evaluate $1.1+0.6xy$ at the left element centroids and use unit diffusivity on the right. Each half has 49 interior unknowns. Seven free nodes are shared. Condense to $D,N$, check harmonic extension balance and energy, and compare with the full 105-variable system.
 
 Learn the left nodal reaction $Dx$. The load is $f=(N+D)z$, where the script fixes a combination of seven discrete sine modes for $z$. Independent standard Gaussian coefficients generate 1,536 training and 512 test inputs. A fixed-grid [DeepONet architecture](https://arxiv.org/abs/1910.03193) gives
-
-$$\begin{gathered} \widehat r(x)=\tanh(FU+d)B^\top\tanh(W^\top x+b),\\[7pt] F_{ij}=\sqrt{2/8}\sin(\pi i j/8). \end{gathered}$$
-
+```math
+\begin{gathered} \widehat r(x)=\tanh(FU+d)B^\top\tanh(W^\top x+b),\\[7pt] F_{ij}=\sqrt{2/8}\sin(\pi i j/8). \end{gathered}
+```
 Use a 32-unit branch, 12 trunk channels, manual backpropagation and 3,000 Adam steps of batch size 128. Central differences check the directional derivative of the objective and the reaction Jacobian at the solution. The experiment uses one grid, distribution, load and seed. It does not use Cylinder or Transolver data.
 
 ### Four feedback loops

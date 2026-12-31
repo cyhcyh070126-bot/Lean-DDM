@@ -59,9 +59,9 @@ For orthogonal projections $P_A,P_B$, Babuška’s Theorem 1 and footnote 1 give
 Small successive increments alone would be insufficient. Here decreasing energy controls arbitrary pairs of later terms. The fixed limit and its preserved inner products identify the projection. [Full argument](../DDM/VonNeumann.lean#L127).
 
 Theorem 2 minimizes $`\|x+v\|`$ over $v\in U$. The Pythagorean identity forces the update $x-P_Ux$. Use $A=U^\perp$ and $B=W^\perp$ for [the limits of both half-steps](../DDM/VonNeumann.lean#L211). Taking orthogonal complements gives the [criterion](../DDM/VonNeumann.lean#L229)
-
-$$\begin{gathered} \left(\forall e,\ [(I-P_W)(I-P_U)]^ne\to0\right)\\[7pt] \Longleftrightarrow\quad \overline{U+W}=H. \end{gathered}$$
-
+```math
+\begin{gathered} \left(\forall e,\ [(I-P_W)(I-P_U)]^ne\to0\right)\\[7pt] \Longleftrightarrow\quad \overline{U+W}=H. \end{gathered}
+```
 ### A fixed cycle of any finite length
 
 Halperin's paper points back to von Neumann's 1933–34 lectures and gives two useful locators, *Functional Operators II* (1950), Theorem 13.7, p. 55, and *On rings of operators* (1949), Lemma 22, p. 475. These are secondary leads. We inspected Halperin's proof directly. The [local proof](../docs/Blueprint/ClassicalExtensions.md) bounds the distance across a sweep by the loss in squared norm, first obtains decay on the range of $I-T$, then extends by density. In Schwarz notation this yields [strong convergence to zero exactly for dense sums](../DDM/XZ.lean).

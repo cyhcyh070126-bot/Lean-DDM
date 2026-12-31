@@ -21,18 +21,18 @@ Use the [two-patch Poisson model](OverlapMap.lean#L62) with $2m$ interior nodes,
 
 Fix any solution $Ax=r$ and any trial pair $y$. No restriction on the support of $r$ is needed. The two local solves with input $y$ assemble to
 
-$$
+```math
 \begin{gathered} z(y)=r+Ey,\\[7pt]
 g=Rr-By=Rz(y)-y . \end{gathered}
-$$
+```
 
 Here $g$ is a displacement mismatch. It is distinct from the force residual $f-Kz$ and from $R(r-Az)=REg$. By substitution,
 
-$$
+```math
 \begin{gathered} r-Az(y)=Eg,\\[7pt]
 x-z(y)=E(Rx-y),\\[7pt]
 g=B(Rx-y). \end{gathered}
-$$
+```
 
 These are [`residual`](TraceRecovery.lean#L23) and [`exact_split`](TraceRecovery.lean#L55). Define $J=\sum_{j=1}^m j^2=m(m+1)(2m+1)/6$. Summing the squares of the two affine extensions gives
 
@@ -47,10 +47,10 @@ The sums use every retained interior coordinate once. Lean includes the zero ext
 
 Put $d=Rx-y$. Because $RE$ swaps coordinates and multiplies by $k/L$,
 
-$$
+```math
 \begin{aligned} g_1+g_2&=\frac{L-k}{L}(d_1+d_2),\\[7pt]
 g_1-g_2&=\frac{L+k}{L}(d_1-d_2). \end{aligned}
-$$
+```
 
 Both factors are positive. Expanding the two squares and using the extension identity proves [`exact_error`](TraceRecovery.lean#L113),
 

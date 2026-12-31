@@ -60,6 +60,11 @@ function check(file, source) {
     if (mode === "display" && /<[A-Za-z]/.test(value)) {
       fail(line, "use \\lt before a letter in display math");
     }
+    // A Markdown pass consumes one slash of a TeX row break in dollar displays.
+    // Even a well-formed MathML container can then hold a visibly broken formula.
+    if (mode === "display" && !fence && value.includes("\\\\")) {
+      fail(line, "use a fenced math block for a multiline display");
+    }
     // GitHub can add a backslash to a TeX row break at a Markdown line ending.
     if (body !== undefined && /\\[ \t]*\r?\n/.test(value)) {
       fail(line, "avoid a trailing backslash in GitHub math or specify row spacing");
@@ -110,6 +115,8 @@ function main() {
     }
   }
   assert.throws(() => check("chapter.md", "$$m<a$$"), /before a letter/);
+  const twoRows = "\\begin{gathered}a=b\\\\[7pt]c=d\\end{gathered}";
+  assert.throws(() => check("chapter.md", "$$" + twoRows + "$$"), /fenced math block/);
   const paths = execFileSync("git", ["ls-files","-z","--","*.md"], {cwd:root})
     .toString("utf8").split("\0").filter(Boolean);
   if (!paths.includes("README.md")) throw Error("No tracked README");

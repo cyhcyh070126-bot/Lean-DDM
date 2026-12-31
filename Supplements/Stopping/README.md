@@ -27,10 +27,10 @@ The threshold is a retrospective diagnostic. It uses the exact reference norm fo
 
 For $\widehat d(x)$ the learned reaction, define $p=(N+D)x-f$ and $\widehat p=Nx+\widehat d(x)-f$. Then
 
-$$
+```math
 \begin{aligned} \widehat p-p&=\widehat d(x)-Dx,\\[7pt]
 x^+-x&=-\omega N^{-1}\widehat p . \end{aligned}
-$$
+```
 
 A small update measures a scaled, preconditioned balance in the learned equation. Estimating the true balance also requires control of the reaction defect. At the first crossing of seed 617, $`\|\widehat p\|_2/\|f\|_2=6.13\times10^{-8}`$ and $`\|p\|_2/\|f\|_2=0.0144065`$. The relative reaction defect is $0.0144065$ to the same precision. Step 32 changes the learned balance to roundoff scale while the true imbalance persists.
 

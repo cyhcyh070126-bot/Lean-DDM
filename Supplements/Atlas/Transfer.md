@@ -88,12 +88,12 @@ The two trace entries contribute $S-2Gt+Dt^2$. Each retained off-trace row contr
 
 The proofs `bulk_split`, `positive` and `minimizers` show how the omitted rows change the curvature. The common numerator is positive. The step ratio has sharp endpoints,
 
-$$
+```math
 \boxed{\begin{gathered}
 \frac{(L-k)^2}{(L-k)^2+H}\\[7pt]
 {}\leq\rho=\frac{a_F}{a_R}=\frac{D}{D+HS}\\[7pt]
 {}\leq\frac{(L+k)^2}{(L+k)^2+H}. \end{gathered}}
-$$
+```
 
 Equal-sign equal loads attain the lower endpoint. Opposite equal loads attain the upper one. See `endpoints` and `attained`. Thus with two shared nodes the earlier $m^{-3}$ behavior belongs to the symmetric loading. Its antisymmetric counterpart has order $m^{-1}$. These orders follow by substituting $L-k=3$, $L+k=2m+1$ and $m^3/8\le H\le m^3$. The Lean statements give the explicit inequalities.
 

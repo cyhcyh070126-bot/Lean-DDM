@@ -8,9 +8,9 @@ For fixed data at a given iterate, the sharper linear test accepts whenever the 
 
 The test uses stored reactions to bound the residual of a fixed linear interface problem. After condensation, the system is
 
-$$
+```math
 \begin{gathered} (N+D)z=b+c,\quad N=N^T\succ0,\\[7pt] D=D^T\succeq0,\\[7pt] N+D\preceq\Lambda N. \end{gathered}
-$$
+```
 
 Here $b,c$ are condensed loads, $N$ is the receiving operator and $D$ is the reference operator being approximated. Write $Q_M(x)=x^T Mx$. Assume an offline bound $Q_N(N^{-1}(P-D)u)\le\beta^2 Q_N(u)$ for all $u$. The [block certificate](../../DDM/Refresh.lean) can verify this inequality. It constrains a fixed linear comparator $P$. The neural prediction can be arbitrary.
 
@@ -19,9 +19,9 @@ Here $b,c$ are condensed loads, $N$ is the receiving operator and $D$ is the ref
 1. Keep pairs $(w_i,y_i)$ with $y_i=D w_i$. For any finite coefficients form $a=\sum_i\theta_i w_i$ and $s=\sum_i\theta_i y_i-c$. Then $s=Da-c$. Subtract the load once, after combining the linear responses. Rank and coefficient signs do not affect this identity.
 2. Let $h$ predict the reaction increment from $a$ to $x$. Form $v=N^{-1}(Nx-b+s+h)$. The true defect is $\delta=h-D(x-a)$. Use the two-term estimate from the one-anchor proof to test
 
-$$
+```math
 \begin{aligned} B&=2\bigl[Q_N(N^{-1}(h-P(x-a)))\\[7pt] &\qquad+\beta^2 Q_N(x-a)\bigr]\\[7pt] &\le\eta^2 Q_N(v). \end{aligned}
-$$
+```
 
 On rejection replace $v$ by the reference correction and set $\delta=0$. Either branch gives $Q_N(N^{-1}\delta)\le\eta^2Q_N(v)$. The accepted branch uses only stored responses. When $a=x$ and $h=0$ the bound vanishes.
 

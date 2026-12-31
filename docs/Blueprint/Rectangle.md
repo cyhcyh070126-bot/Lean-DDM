@@ -28,9 +28,9 @@ where $E$ is the larger field error. Thus $D_n\le(1-q)\tau$ certifies the curren
 ## A counterexample and a work criterion
 
 On $[0,2]\times[0,\pi]$ take zero exterior data, $0<d<1$, $a=1+d$, $b=1-d$ and initial trace $\sin y$. Let $S(x)=e^x-e^{-x}$ and $r=S(b)/S(a)$. The [exact orbit](../../DDM/Thin.lean#L45) is
-
-$$\begin{aligned} U_n(x,y)&=r^{2n}\frac{S(x)}{S(a)}\sin y,\\[7pt] V_n(x,y)&=r^{2n+1}\frac{S(2-x)}{S(a)}\sin y. \end{aligned}$$
-
+```math
+\begin{aligned} U_n(x,y)&=r^{2n}\frac{S(x)}{S(a)}\sin y,\\[7pt] V_n(x,y)&=r^{2n+1}\frac{S(2-x)}{S(a)}\sin y. \end{aligned}
+```
 Each fixed geometry converges to zero. At fixed $n$, $r\to1$ as $d\to0^+$. Both successive amplitudes approach one while the maximum update vanishes. [Thin.false_stop](../../DDM/Thin.lean#L89) makes this precise for every positive tolerance.
 
 Let $d_j\to0^+$ with $d_j<1$, and take sweep indices $m_j$ with the first pair indexed by zero. Require uniform field convergence over all compatible data with initial trace error at most one. Then [Budget.uniform_iff](../../DDM/Budget.lean#L88) gives the exact condition $m_jd_j\to+\infty$.

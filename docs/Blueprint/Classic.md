@@ -7,21 +7,21 @@ Consider $u''=f$ on $[0,L]$ with $u(0)=g_0$ and $u(L)=g_L$. Assume a continuous 
 ## A. Local Dirichlet problems
 
 Let $`p(x)=\int_0^x\int_0^s f(t)\,dt\,ds`$. For $l<r$ and data $y,z$, set
-
-$$\begin{gathered} U_{l,r}(y,z)(x)=p(x)+y-p(l)\\[7pt] {}+(x-l)\frac{z-p(r)-y+p(l)}{r-l}. \end{gathered}$$
-
+```math
+\begin{gathered} U_{l,r}(y,z)(x)=p(x)+y-p(l)\\[7pt] {}+(x-l)\frac{z-p(r)-y+p(l)}{r-l}. \end{gathered}
+```
 The fundamental theorem of calculus gives $p''=f$. Substitution verifies both endpoints. Two solutions of the same equation have a derivative gap with zero derivative. Apply the mean value theorem first to the derivative gap and then to the field gap. The field difference interpolates the two endpoint errors linearly. Equal endpoint data imply uniqueness on the interval. [Poisson](../../DDM/Poisson.lean).
 
 ## B. Alternating solves with overlap
 
 Let $0<b<a<L$, $u=U_{0,L}(g_0,g_L)$ and let $t_n$ be the incoming trace at $a$. Solve sequentially,
-
-$$\begin{gathered} v_n=U_{0,a}(g_0,t_n),\\[7pt] w_n=U_{b,L}(v_n(b),g_L),\\[7pt] t_{n+1}=w_n(a). \end{gathered}$$
-
+```math
+\begin{gathered} v_n=U_{0,a}(g_0,t_n),\\[7pt] w_n=U_{b,L}(v_n(b),g_L),\\[7pt] t_{n+1}=w_n(a). \end{gathered}
+```
 With $e_n=t_n-u(a)$, interpolation gives
-
-$$\begin{aligned} v_n(x)-u(x)&=\frac{x}{a}e_n,\\[7pt] w_n(x)-u(x)&=\frac{L-x}{L-b}\frac ba e_n. \end{aligned}$$
-
+```math
+\begin{aligned} v_n(x)-u(x)&=\frac{x}{a}e_n,\\[7pt] w_n(x)-u(x)&=\frac{L-x}{L-b}\frac ba e_n. \end{aligned}
+```
 Evaluate at $a$ to get $e_{n+1}=qe_n$ with $q=b(L-a)/(a(L-b))$. Hence $e_n=q^ne_0$. The two maximum errors occur at $a$ and $b$. Since $0<q<1$ both fields converge uniformly. With $a=b$, the factor is one and an incorrect initial trace persists. [Schwarz](../../DDM/Schwarz.lean).
 
 ## C. Dirichlet–Neumann without overlap
