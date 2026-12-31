@@ -117,7 +117,7 @@
     "Supplements/Acceleration/README.md": "8c94f10a1b32c8afae2e44fc9518c9245397b27f34ece931f8d335432baaaf1c",
     "Supplements/Atlas/HistoryGuard.lean": "ad02003a211b1c6af3dc1d87129e627f9a7acc642b3be07150b70e7bbbad5538",
     "Supplements/Atlas/IncrementTest.lean": "acc6b114e0d8eb0ef4db442916f1e276b0321ce78d22032a857bdf52082e0715",
-    "Supplements/Atlas/KrylovTrace.md": "13d4fb5cf0b09a96b21c8485d441e721c50246ccb092d6b6bf37e2811a1e9e42",
+    "Supplements/Atlas/KrylovTrace.md": "c50f4d6a0964a22f2d2ffb7318eef0782b4855e17b6c84f978771735da31f0e4",
     "Supplements/Atlas/NonlinearLift.lean": "7b373f9d4dd4d95911bc430d6196f5c4f06054f68c1c8b8d1717922577f1035a",
     "Supplements/Atlas/OverlapBounds.lean": "196fcbceefc5086ac8a9b39e14d07efd5f5f80b1ee557f9997813a2109706533",
     "Supplements/Atlas/OverlapFit.lean": "9505a3e98c43ed0c52ff18d2ddee89ac7db21d4e41bd73b73b893c9a95b9a302",
@@ -190,7 +190,7 @@
     "Supplements/SolverBridge/VanishingDefect.lean": "f521acb4d25dbc24f852ee121f4c345b217941593e78c6782f1ded05eeed9cd5",
     "Supplements/SolverBridge/VaryingTrace.lean": "e4cc59d5d5ddc862ea772f0ea23326484db56b47ecf21055ef1b5012942fc618",
     "Supplements/SolverBridge/WindowDN.lean": "12b7f500f777612b2fd573d10a29a2fc405ea46d9cd5cc7c9df1745373ece462",
-    "docs/Proofs.md": "d4d736496f0743c17ff8c90ca93302bced75a91cbb6e7428d88da6a617c9d8ff",
+    "docs/Proofs.md": "4ddd1d2b41c9606cd011f2463acbca1dc877f2db1f626f278a9c4c55940ad677",
     "lake-manifest.json": "87fb3c2542d8b3ab7fe7a98f76003f0e6dd8b9c7839d6e875be845ecedad8b02",
     "lakefile.toml": "ffac5abe836ee9cdf70cc5a8bc40f904601362908b749c0ce92ed97afbd10dd7",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
@@ -288,5 +288,5 @@
       "level": 17
     }
   ],
-  "source_revision": "077b3f4e88376c363cd2fca7906c7f7092ae9596"
+  "source_revision": "92430356a319de3cc391b6c4e31603c42751b9c2"
 }
