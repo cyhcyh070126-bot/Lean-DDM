@@ -66,8 +66,9 @@ function check(file, source) {
     }
     // GitHub can emit <math-renderer> and then reject the command in the client.
     // Local MathJax accepts both the ordinary and starred forms.
-    if (/\\operatorname(?![A-Za-z])/.test(value)) {
-      fail(line, "GitHub rejects operatorname. Use upright notation or define the optimizer explicitly.");
+    const rejected = value.match(/\\(operatorname|[hv]?phantom)(?![A-Za-z])/);
+    if (rejected) {
+      fail(line, "Unsupported on GitHub: "+rejected[1]+". Use upright notation or align at the relation.");
     }
     tex.reset();
     try {
@@ -100,6 +101,14 @@ function check(file, source) {
 }
 
 function main() {
+  // Exercise both input routes, including equations that parse in local MathJax.
+  const assert = require("node:assert/strict");
+  for (const cmd of ["operatorname", "operatorname*", "phantom"]) {
+    const term = "\\" + cmd + "{f}(x)";
+    for (const source of ["$" + term + "$", "\x60\x60\x60math\n" + term + "\n\x60\x60\x60"]) {
+      assert.throws(() => check("regression.md", source), /Unsupported on GitHub/);
+    }
+  }
   const paths = execFileSync("git", ["ls-files","-z","--","*.md"], {cwd:root})
     .toString("utf8").split("\0").filter(Boolean);
   if (!paths.includes("README.md")) throw Error("No tracked README");

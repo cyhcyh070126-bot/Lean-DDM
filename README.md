@@ -181,8 +181,8 @@ Let $R(z)=0$ define the FE solution. Write $M$ for the learned residual and set 
 
 ```math
 \begin{aligned}
-&m\lVert x-z\rVert\le \lVert M(x)-M(z)\rVert\\[8pt]
-&\phantom{m\lVert x-z\rVert}\le L\lVert x-z\rVert,\\[0pt]{}
+m\lVert x-z\rVert&\le \lVert M(x)-M(z)\rVert\\[8pt]
+&\le L\lVert x-z\rVert,\\[0pt]{}
 \end{aligned}
 ```
 
@@ -2555,9 +2555,9 @@ For $F(x)=x/2$ and $S(y)=-y/2$, the unperturbed composition fixes zero. Adding o
 
 ```math
 \begin{aligned}
-&x_{m+1}= S(F(x_m)+1)+\delta\\[8pt]
-&\phantom{x_{m+1}}= -\frac{x_m}{4}+\delta-\frac{1}{2},\\[8pt]
-&x_\infty = \frac{4}{5}\left(\delta-\frac{1}{2}\right).\\[0pt]{}
+x_{m+1}&=S(F(x_m)+1)+\delta\\[8pt]
+&=-\frac{x_m}{4}+\delta-\frac{1}{2},\\[8pt]
+x_\infty&=\frac{4}{5}\left(\delta-\frac{1}{2}\right).\\[0pt]{}
 \end{aligned}
 ```
 
