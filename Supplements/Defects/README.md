@@ -13,19 +13,19 @@ On the layered elasticity mesh, two initial patch iterations and one residual co
 Use the [same finite-dimensional model](../Inexact/README.md#a-bound-with-unfinished-patch-solves) with real coordinates. Write $Q_T(x)=x^TTx$ and let $K$ denote a symmetric positive semidefinite stiffness. Assume a solution and feasible fields,
 
 ```math
-Bu=g,\qquad Ku+B^T\lambda=f,\qquad Bw=g,\qquad Ba=0.
+\begin{aligned} Bu&=g,\quad Ku+B^T\lambda=f,\\[7pt] Bw&=g,\quad Ba=0. \end{aligned}
 ```
 
 The output is $J(u)=\ell^Tu$. The patch synthesis $P$, symmetric positive semidefinite matrix $M$ and $C>0$ satisfy the stable decomposition
 
 ```math
-Bx=0\ \Longrightarrow\ \exists k,\quad Pk=x,\quad Q_M(k)\le C Q_K(x).
+\begin{aligned} Bx&=0\ \Longrightarrow\ \exists k,\\[7pt] Pk&=x,\quad Q_M(k)\le C Q_K(x). \end{aligned}
 ```
 
 Use the corrected value $c=\ell^Tw+a^T(f-Kw)$, the current patch load $p=P^T(f-Kw)$ and the adjoint load $q=P^T(\ell-Ka)$. Testing equilibrium on the feasible error $u-w=Pk$ and on $a$ gives
 
 ```math
-E=Q_K(u-w)=k^Tp,\qquad J(u)-c=k^Tq,\qquad Q_M(k)\le C k^Tp.
+\begin{gathered} E=Q_K(u-w)=k^Tp,\\[7pt] J(u)-c=k^Tq,\\[7pt] Q_M(k)\le C k^Tp. \end{gathered}
 ```
 
 A force perturbation later changes the meaning of $p$ explicitly. The target throughout is the **discrete** solution.
@@ -47,7 +47,7 @@ This variational test makes the result composable. At $x=0$ it implies $G\succeq
 The discriminant argument includes $H=0$. It yields the interval checked in `bounds`,
 
 ```math
-J(u)\in[d-r,d+r],\qquad d=c+CF/2,\qquad r=C\sqrt{AH}/2.
+\begin{gathered} J(u)\in[d-r,d+r],\quad d=c+CF/2,\\[7pt] r=C\sqrt{AH}/2. \end{gathered}
 ```
 
 For a prediction $s_0$, accept if $|s_0-d|+r\le\mathrm{tol}$, reject if $|s_0-d|-r>\mathrm{tol}$, and otherwise leave the decision open. `chain_decision` instantiates this test for any admissible finite list of corrections.
@@ -57,13 +57,13 @@ For a prediction $s_0$, accept if $|s_0-d|+r\le\mathrm{tol}$, reject if $|s_0-d|
 For a trial pair $i,j$ define the matrix $D_M(p,q;i,j)$ by its three entries
 
 ```math
-\left(2i^Tp-Q_M(i),\quad i^Tq+j^Tp-i^TMj,\quad 2j^Tq-Q_M(j)\right).
+\begin{aligned} \bigl(&2i^Tp-Q_M(i),\\[7pt] &i^Tq+j^Tp-i^TMj,\\[7pt] &2j^Tq-Q_M(j)\bigr). \end{aligned}
 ```
 
 Pick a symmetric lower metric $0\preceq W\preceq M$ on the same patch space. Pass $p'=p-Mi$ and $q'=q-Mj$ to the next solve. If $G'$ is valid for $(W,p',q')$, set $G=D_M+G'$. To see why this works, define $T_M(p,x)=2x^Tp-Q_M(x)$. Direct expansion gives
 
 ```math
-T_M(p,x)+Q_{M-W}(x-i)=T_M(p,i)+T_W(p-Mi,x-i).
+\begin{gathered} T_M(p,x)+Q_{M-W}(x-i)\\[7pt] =T_M(p,i)+T_W(p-Mi,x-i). \end{gathered}
 ```
 
 Replace $p,i$ by $sp+tq,si+tj$ and use $G'$ on the residual term. The comparison term on the left is nonnegative. This proves `lift`. Induction in `sound` applies it at any finite depth. The empty list uses a positive definite terminal metric and its exact solve on both remaining loads. In the example that metric is diagonal. All comparisons are hypotheses to check. Every layer has the same coordinate space, so this construction alone gives no geometric multigrid result.
@@ -88,16 +88,16 @@ Wh=p-Mi,\qquad Wl=q-Mj.
 With $A(i)=2i^Tp-Q_M(i)+Q_W(h)$ and $H(j)$ defined analogously, let $F=i^Tq+j^Tp-i^TMj+h^TWl$. These are the entries of `recorded`. For a common candidate direction $v$ compute
 
 ```math
-Wb=Mv,\quad \Delta=M-W,\quad
-\gamma=Q_W(b)-Q_M(v),\quad
-g_p=v^T\Delta h,\qquad g_q=v^T\Delta l.
+\begin{aligned} Wb&=Mv,\quad \Delta=M-W,\\[7pt]
+\gamma&=Q_W(b)-Q_M(v),\\[7pt]
+g_p&=v^T\Delta h,\\[7pt] g_q&=v^T\Delta l. \end{aligned}
 ```
 
 The trial $i+\alpha v$ has correction $h-\alpha b$. Expanding gives
 
 ```math
-A(i+\alpha v)-A(i)=\gamma\alpha^2-2\alpha g_p,\qquad
-\gamma=Q_W(b-v)+Q_\Delta(v)\ge0.
+\begin{gathered} A(i+\alpha v)-A(i)=\gamma\alpha^2-2\alpha g_p,\\[7pt]
+\gamma=Q_W(b-v)+Q_\Delta(v)\ge0. \end{gathered}
 ```
 
 When $\gamma=0$, semidefinite Cauchy gives $g_p=g_q=0$. Take zero steps in that case. Otherwise take **two generally different lengths** $\alpha=g_p/\gamma$ and $\beta=g_q/\gamma$. These minimize the respective upper estimates along the line. Since the slope of every linear combination is $sg_p+tg_q$, the same calculation yields the exact decrease
@@ -125,9 +125,9 @@ The center and radius therefore tend to the exact patch center and radius (`inte
 A second strategy preserves earlier line minima. Put $b_v=W^{-1}Mv$ and define the symmetric bilinear form
 
 ```math
-T(r,v)=r^T\Delta b_v
-      =b_v^TW b_r-r^TMv
-      =r^T(MW^{-1}M-M)v .
+\begin{aligned} T(r,v)&=r^T\Delta b_v\\[7pt]
+&=b_v^TW b_r-r^TMv\\[7pt]
+&=r^T(MW^{-1}M-M)v . \end{aligned}
 ```
 
 Its diagonal equals $\gamma$. The slope on an earlier direction $r$ changes by $-\alpha T(r,v)$ in the primal step. The adjoint calculation uses $\beta$ in place of $\alpha$. If $T(r,v)=0$, both old minima persist.
@@ -145,8 +145,8 @@ forces $e_p=0$, and likewise $e_q=0$. The cross bound then recovers $F$ exactly.
 Let $p$ now denote the **available** primal load and $p+e$ the actual projected load. Keep $q$ exact. Suppose $G$ is valid for the available pair and
 
 ```math
-|x^Te|\le\delta\sqrt{Q_M(x)}\quad\text{for all }x,\qquad
-|c-c_0|\le\epsilon,\qquad \delta,\epsilon\ge0.
+\begin{gathered} |x^Te|\le\delta\sqrt{Q_M(x)}\\[7pt] \text{for all }x,\\[7pt]
+|c-c_0|\le\epsilon,\\[7pt] \delta,\epsilon\ge0. \end{gathered}
 ```
 
 The two budgets are separate. Uncertainty in the force can also change the adjoint correction $c$. If $Wz=e$ and $0\preceq W\preceq M$, `from_lower_metric` permits $\delta=\sqrt{Q_W(z)}$. In deployment an independent envelope can supply the budget when $e$ is unavailable. A model's point prediction alone supplies no such guarantee.
@@ -154,14 +154,14 @@ The two budgets are separate. Uncertainty in the force can also change the adjoi
 For stable error coordinates $k$, the variational inequality gives $|k^Tp|\le\sqrt{A Q_M(k)}$. Since $Q_M(k)\le Ck^T(p+e)$, we get
 
 ```math
-\sqrt{Q_M(k)}\le C(\sqrt A+\delta),\qquad E\le C(\sqrt A+\delta)^2 .
+\begin{gathered} \sqrt{Q_M(k)}\le C(\sqrt A+\delta),\\[7pt] E\le C(\sqrt A+\delta)^2 . \end{gathered}
 ```
 
 In the signed estimate replace the relaxed stability term by $Q_M(k)\le Ck^Tp+C^2\delta(\sqrt A+\delta)$. The constant coefficient in the discriminant argument now contains $A+4\delta(\sqrt A+\delta)=(\sqrt A+2\delta)^2$. Thus `robust_output` gives
 
 ```math
-\boxed{\left|J(u)-\left(c_0+\frac{CF}{2}\right)\right|
-\le \frac C2\sqrt{AH}+C\delta\sqrt H+\epsilon .}
+\boxed{\begin{gathered} \left|J(u)-\left(c_0+\frac{CF}{2}\right)\right|\\[7pt]
+\le\frac C2\sqrt{AH}+C\delta\sqrt H+\epsilon . \end{gathered}}
 ```
 
 The additional terms are sharp in this class. For $K=M=P=1$, $B=0$, $C=1$, $f=u=\delta$, $\ell=1$, $w=a=0$, take available load zero, $c_0=-\epsilon$, and $(A,F,H)=(0,0,1)$. The exact output is $\delta$, the nominal radius is zero and the added allowance is $\delta+\epsilon$. `unit_data` and `sharp` check the unit example and equalities.
@@ -169,8 +169,8 @@ The additional terms are sharp in this class. For $K=M=P=1$, $B=0$, $C=1$, $f=u=
 For an outer update require $BP=0$. Given patch increment $v$, the following is sufficient to preserve feasibility and reduce the squared energy error to at most $(1-\theta)E$ for $0<\theta\le1$,
 
 ```math
-2v^Tp-Q_K(Pv)-2\delta\sqrt{Q_M(v)}
-\ge \theta C(\sqrt A+\delta)^2.
+\begin{gathered} 2v^Tp-Q_K(Pv)-2\delta\sqrt{Q_M(v)}\\[7pt]
+\ge \theta C(\sqrt A+\delta)^2. \end{gathered}
 ```
 
 `robust_step` combines a lower bound on the true drop with the upper bound on $E$. Failure of this test leaves the proposed step uncertified. It gives no diagnosis of divergence.
@@ -216,8 +216,8 @@ The exact intermediate solve is a reference. The first two rows already exhibit 
 **Panel (b).** Hold the true problem and candidate fixed. Remove a prescribed vertical force $\rho t$ from the load supplied to the estimator, with $t$ the vertical tip coordinate vector. This is a controlled external nodal perturbation. Its projected component has the same algebraic role as an error in a supplied patch load. It is not a measured interface reaction from a neural operator. Run three PCG steps on the available primal load and the exact adjoint load with diagonal closure. Take
 
 ```math
-e=\rho P^Tt,\quad \delta^2=e^TN^{-1}e,\qquad
-c_0=c-\rho a^Tt,\quad \epsilon=|\rho a^Tt|.
+\begin{aligned} e&=\rho P^Tt,\\[7pt] \delta^2&=e^TN^{-1}e,\\[7pt]
+c_0&=c-\rho a^Tt,\\[7pt] \epsilon&=|\rho a^Tt|. \end{aligned}
 ```
 
 | Omitted force | Tip bound | Tip verdict | Stress bound | Stress verdict |

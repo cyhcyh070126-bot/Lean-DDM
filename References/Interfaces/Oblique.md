@@ -85,8 +85,8 @@ For an [attaining matrix](DualPrimal.lean#L19015), set $a=a(r)$ and take
 
 ```math
 \begin{aligned}
- p&=(a+r)/2,\qquad q=(a-r)/2,\\[6pt]
- u&=1-q,\qquad z=\sqrt{p^2-u^2},\\[6pt]
+ p&=(a+r)/2,\quad q=(a-r)/2,\\[6pt]
+ u&=1-q,\quad z=\sqrt{p^2-u^2},\\[6pt]
  (v,w)&=\frac{q}{p}(u,z).
 \end{aligned}
 ```

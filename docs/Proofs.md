@@ -15,7 +15,7 @@ The Poisson example compares three subdomain iterations on a common mesh. The de
 Solve $-\Delta u=f$ on $[0,2]\times[0,1]$ with zero Dirichlet data on every side. We choose $f=-\Delta u_{\mathrm{ex}}$ from the smooth solution
 
 ```math
-u_{\mathrm{ex}}(x,y)=\sin(\pi x/2)\big[\sin(\pi y)+0.22\sin(2\pi y)\big]+0.16\sin(\pi x)\sin(\pi y).
+\begin{aligned} u_{\mathrm{ex}}(x,y)&=\sin(\pi x/2)\big[\sin(\pi y)\\[7pt] &\qquad+0.22\sin(2\pi y)\big]\\[7pt] &\quad+0.16\sin(\pi x)\sin(\pi y). \end{aligned}
 ```
 
 The same mesh and load serve as the reference for all three decompositions.
@@ -49,8 +49,8 @@ Let $a=17/16$ and $b=15/16$. The left solve takes a trace at $a$ and passes its 
 **Fig. 3.** Read each column from top to bottom. The dashed lines in the local fields mark the outgoing traces. In the bottom row they bound the strip where we blend the two fields at the nodes. The colors give the field $u$ on each patch and on their union.
 
 ```math
-U^{(k)}=\chi U_L^{(k)}+(1-\chi)U_R^{(k)},\qquad
-\chi(x)=\min\!\left(1,\max\!\left(0,\frac{a-x}{a-b}\right)\right).
+\begin{gathered} U^{(k)}=\chi U_L^{(k)}+(1-\chi)U_R^{(k)},\\[7pt]
+\chi(x)=\min\!\left(1,\max\!\left(0,\frac{a-x}{a-b}\right)\right). \end{gathered}
 ```
 
 Outside the overlap we use the available field. Inside it the local solutions can still disagree. At sweep 24 the **unblended** maximum local error is $1.30\times10^{-8}$, slightly above the tolerance met by the reconstruction.
@@ -70,8 +70,8 @@ Cut at $x=1$. Each side receives half the interface load. After eliminating the 
 For both nonoverlapping methods we recover interior values with the original load. The difference of two such solutions with identical interior loads is a discrete harmonic extension. With $K$ the global free-node stiffness and $`\lambda_*`$ the reference trace, [Schur energy splitting](../DDM/Schur.lean#L38) and [harmonic extension](../DDM/Schur.lean#L46) give
 
 ```math
-(U^{(k)}-U_h)^\top K(U^{(k)}-U_h)
-=(\lambda_k-\lambda_*)^\top S(\lambda_k-\lambda_*).
+\begin{gathered} (U^{(k)}-U_h)^\top K(U^{(k)}-U_h)\\[7pt]
+=(\lambda_k-\lambda_*)^\top S(\lambda_k-\lambda_*). \end{gathered}
 ```
 
 ### Robin exchange and the decay of individual modes
@@ -242,8 +242,8 @@ For the Laplace equation on $[0,L]\times[0,H]$, let $0<b<a<L$ and prescribe cont
 Let $D_n$ be the maximum absolute change between successive incoming traces at $x=a$. Let $E_n$ be the larger of the two uniform field errors. For exact harmonic solves, linear barriers yield the [a posteriori bound](../DDM/Stopping.lean#L34)
 
 ```math
-q=\frac{b(L-a)}{a(L-b)},\qquad
-E_{n+k}\le\frac{q^k}{1-q}D_n,\qquad k\ge0.
+\begin{gathered} q=\frac{b(L-a)}{a(L-b)},\\[7pt]
+E_{n+k}\le\frac{q^k}{1-q}D_n,\\[7pt] k\ge0. \end{gathered}
 ```
 
 Thus **stop when $D_n\le(1-q)\tau$** to guarantee $E_n\le\tau$. As the overlap shrinks, $q$ approaches one. A fixed tolerance on $D_n$ alone loses its force.
@@ -256,7 +256,7 @@ Take $L=2$, $H=\pi$, $a=1+d$, $b=1-d$ and zero exterior values. With initial tra
 \begin{aligned}
 r_m&=\frac{\sinh(m(1-d))}{\sinh(m(1+d))},\\[0.95em]
 U_n(x,y)&=r_m^{2n}\frac{\sinh(mx)}{\sinh(ma)}\sin(my),\\[0.95em]
-V_n(x,y)&=r_m^{2n+1}\frac{\sinh(m(2-x))}{\sinh(ma)}\sin(my).
+V_n(x,y)&=r_m^{2n+1}\frac{\sinh(m(2-x))}{\sinh(ma)}\\[4pt]&\quad{}\times\sin(my).
 \end{aligned}
 ```
 
@@ -271,8 +271,8 @@ Hence $E_n=r_m^{2n}$ and $D_n=(1-r_m^2)E_n$. At $m=1$, $d=10^{-5}$ and $n=5$, th
 Let $0<d_j<1$ tend to zero and bound the initial trace error by one. The [necessary and sufficient condition](../DDM/Budget.lean#L88) holds uniformly over all compatible data on the symmetric rectangles of height $\pi$.
 
 ```math
-\sup_{\text{admissible data}} E_{n_j}(d_j)\longrightarrow0
-\quad\Longleftrightarrow\quad n_jd_j\longrightarrow+\infty .
+\begin{gathered} \sup_{\text{admissible data}} E_{n_j}(d_j)\longrightarrow0\\[7pt]
+\Longleftrightarrow\quad n_jd_j\longrightarrow+\infty . \end{gathered}
 ```
 
 The barrier estimate gives sufficiency. One sine mode gives necessity. [Derivation and numerical values](Blueprint/ResearchAudit.md).
@@ -329,8 +329,8 @@ For a common trace $t$, set $r=St-g$. With the interior equations solved exactly
 On **this mesh** an interior error is the average of its four neighbors and the outer boundary error is zero. The largest absolute nodal error is attained on the interface. Consequently,
 
 ```math
-E(t)=\max_i |U_i(t)-U_{h,i}|=\|S^{-1}r\|_\infty
-\le \underbrace{\|S^{-1}\|_\infty\|r\|_\infty}_{B(t)}.
+\begin{aligned} E(t)&=\max_i \lvert U_i(t)-U_{h,i}\rvert\\[7pt] &=\|S^{-1}r\|_\infty\\[7pt]
+&\le\underbrace{\|S^{-1}\|_\infty\|r\|_\infty}_{B(t)}. \end{aligned}
 ```
 
 Here $`\|S^{-1}\|_\infty\approx5.910154`$. We precompute it as the largest absolute row sum of the inverse of the 31 × 31 interface matrix. A stop at $B(t)\le10^{-8}$ uses the **true FE residual**, without access to $U_h$. The discrete maximum principle is specific to this stencil. A different mesh or an inexact interior solve requires a separate argument. The computed bound uses ordinary floating point. [The supplement derives the comparison principle and an inexact-field bound](#interior-errors-missed-by-the-interface-residual).
@@ -342,8 +342,8 @@ For the proposed reaction defect $d=\widehat r_L(t)-Dt$, the direct iteration us
 We test a second rule against the [Lean acceptance condition](../DDM/MatrixEnergy.lean#L141). Use the learned reaction only if
 
 ```math
-\|d\|_{N^{-1}}\le\tfrac14\|r+d\|_{N^{-1}},
-\qquad \|v\|_{N^{-1}}^2=v^\top N^{-1}v.
+\begin{gathered} \|d\|_{N^{-1}}\le\tfrac14\|r+d\|_{N^{-1}},\\[7pt]
+\|v\|_{N^{-1}}^2=v^\top N^{-1}v. \end{gathered}
 ```
 
 Otherwise, use $d=0$ for that update. Here $D=N$, so $S=2N$. With $\Lambda=2$ and $\eta=\omega=1/4$, the [conditional energy estimate](../DDM/MatrixEnergy.lean#L156) gives a squared energy factor at most 0.84. We checked that inequality at every guarded update. The bound also applies after fallback. The proof assumes the stated matrix conditions and the acceptance test at each step.
@@ -482,9 +482,9 @@ Split an interval at $0<c<L$ with positive coefficients $k_L,k_R$, fixed endpoin
 [Solving the transmission problem](../DDM/Layers.lean#L65) gives an exact scalar error recurrence. Both fields [converge uniformly from every start](../DDM/Layers.lean#L123) precisely in the range
 
 ```math
-\mu=\frac{k_L(L-c)}{k_Rc},\qquad
-e_{n+1}=[1-\omega(1+\mu)]e_n,\qquad
-0<\omega<\frac{2}{1+\mu}.
+\begin{gathered} \mu=\frac{k_L(L-c)}{k_Rc},\\[7pt]
+e_{n+1}=[1-\omega(1+\mu)]e_n,\\[7pt]
+0<\omega<\frac{2}{1+\mu}. \end{gathered}
 ```
 
 For two equal lengths with $k_L=3k_R$, $\omega=1/2$ produces a two-cycle. At $\omega=1/4$ the interface value is exact after one update. We then reconstruct both fields at that value. When only $0<\mu_-\le\mu\le\mu_+$ is known, [the unique minimax weight](../DDM/Contrast.lean) is $2/(2+\mu_-+\mu_+)$.
@@ -516,9 +516,9 @@ For closed subspaces $V_1,\ldots,V_s$ of a real Hilbert space $H$, let $P_i$ be 
 For a nonzero space in the second case, the [Xu–Zikatanov identity](../DDM/XZ.lean#L333) gives the exact factor. The [proof](Blueprint/XZ.md) constructs a minimizing splitting.
 
 ```math
-\|T\|^2=1-\frac{1}{1+c_0},\qquad
-c_0=\sup_{\|u\|=1}\min_{\sum_i v_i=u,\ v_i\in V_i}
-\sum_i\left\|P_i\sum_{j>i}v_j\right\|^2.
+\begin{gathered} \|T\|^2=1-\frac{1}{1+c_0},\\[7pt]
+c_0=\sup_{\|u\|=1}\min_{\substack{\sum_i v_i=u,\\v_i\in V_i}}\sum_i\left\|P_i\sum_{j>i}v_j\right\|^2.
+\end{gathered}
 ```
 
 ### Two fixed spaces admit arbitrarily slow orbits
@@ -540,10 +540,10 @@ Our [formal check](../DDM/Obstruction.lean#L144) exhibits the missing vector $3u
 The current DeepONet predicts a reaction. A model that also supplies the interior field changes what we have to check. Let $`K=\begin{pmatrix}A&B\\B^\top&D\end{pmatrix}`$ be a real symmetric positive definite stiffness matrix with exact solution $(u,v)$ for load $(f,g)$. Use a conforming trial field $(U,t)$. Define
 
 ```math
-\begin{aligned}
-S&=D-B^\top A^{-1}B, & p&=AU+Bt-f,\\[0.7em]
-q&=B^\top U+Dt-g, & r&=q-B^\top A^{-1}p=St-(g-B^\top A^{-1}f).
-\end{aligned}
+\begin{aligned} S&=D-B^\top A^{-1}B,\\[7pt] p&=AU+Bt-f,\\[7pt]
+q&=B^\top U+Dt-g,\\[7pt]
+r&=q-B^\top A^{-1}p\\[7pt]
+&=St-(g-B^\top A^{-1}f). \end{aligned}
 ```
 
 The complete energy error is
@@ -560,8 +560,8 @@ The complete energy error is
 Suppose $A$ has nonpositive off-diagonal entries, $B\le 0$ entrywise and $A\mathbf1+B\mathbf1\ge0$. Let the measured residual be $\widehat r=r+W x$, with $x$ the error of a predicted quantity and $W$ its linear assembly map. Let $a,s,w$ bound the maximum absolute row sums of $A^{-1}, S^{-1}, W$, respectively. With nonnegative budgets $`\|p\|_\infty\le e`$, $`\|\widehat r\|_\infty\le\rho`$ and $`\|x\|_\infty\le d`$,
 
 ```math
-\boxed{\max\{\|U-u\|_\infty,\|t-v\|_\infty\}
-\le a e+s(\rho+w d).}
+\boxed{\begin{gathered} \max\{\|U-u\|_\infty,\|t-v\|_\infty\}\\[7pt]
+\le a e+s(\rho+w d). \end{gathered}}
 ```
 
 To see why, take the negative part $z=(-y)_+$ when $Ay\ge0$. The off-diagonal signs give $z^\top A(y+z)\le0$ since $z$ and $y+z$ have disjoint supports. Positive definiteness forces $z=0$. Apply this comparison to the upper and lower constant barriers for $U-u-A^{-1}p$, whose trace is $t-v$. The remaining terms follow by row sums. Compare [Barrenechea, John and Knobloch, Theorem 3.12](https://arxiv.org/pdf/2204.07480#page=12) on monotonicity and the discrete maximum principle. The proof here derives a sufficient matrix condition directly.
@@ -584,8 +584,8 @@ x_n-aR(x_n) & \text{otherwise}.
 The proposal $y_n$ may come from a network, a domain decomposition sweep or an accelerated update. The fallback is **one damped FE residual step**. Its residual is $(I-aK)R(x_n)$. The weighted row test therefore gives
 
 ```math
-s(x_n)\le\max(q,\theta)^n s(x_0),\qquad
-\max_i \frac{|x_i-z_i|}{w_i}\le\frac{a}{1-q}s(x),\qquad Kz=f.
+\begin{gathered} s(x_n)\le\max(q,\theta)^n s(x_0),\\[7pt]
+\max_i \frac{|x_i-z_i|}{w_i}\le\frac{a}{1-q}s(x),\\[7pt] Kz=f. \end{gathered}
 ```
 
 The second inequality follows by splitting $x-z=(I-aK)(x-z)+aR(x)$ and absorbing the first term. Together these prove convergence to $z$ for any proposal sequence. The theorem concerns the guarded iteration. The bare proposal may diverge. Compare [Heaton et al. (2023), Safe-L2O, Algorithm 2](https://ojs.aaai.org/index.php/AAAI/article/download/25950/25722#page=3) for the residual check and fallback idea. Here the row condition supplies an explicit factor.
@@ -658,8 +658,8 @@ The finite row enumeration and the two synthetic proposals are Python checks. Le
 Let $A,B$ be closed subspaces of a real Hilbert space, $C=A\cap B$, and $P,Q,R$ their orthogonal projections, respectively. Define $c$ as the least nonnegative constant satisfying
 
 ```math
-|\langle x,y\rangle|\le c\|x\|\|y\|,\quad
-x\in A\cap C^\perp,\quad y\in B\cap C^\perp .
+\begin{gathered} |\langle x,y\rangle|\le c\|x\|\|y\|,\\[7pt]
+x\in A\cap C^\perp,\\[7pt] y\in B\cap C^\perp . \end{gathered}
 ```
 
 This is the Friedrichs cosine. The definition also gives $c=0$ if a reduced space vanishes. For every integer $k\ge1$,
@@ -693,18 +693,18 @@ S_i=D_i-B_i^\top A_i^{-1}B_i,\quad c_i=g_i-B_i^\top A_i^{-1}f_i .\end{gathered}
 Here $f_i,g_i$ are interior and trace loads. For any trial interiors $v_i$ and common trace $y$, the uncondensed equilibrium residuals are
 
 ```math
-p_i=A_i v_i+B_iR_i y-f_i,\qquad
-q=\sum_i R_i^\top(B_i^\top v_i+D_iR_i y-g_i).
+\begin{aligned} p_i&=A_i v_i+B_iR_i y-f_i,\\[7pt]
+q&=\sum_i R_i^\top(B_i^\top v_i+D_iR_i y-g_i). \end{aligned}
 ```
 
 Solve the first row for $v_i$ while retaining $p_i$. Substitution into the second gives the **corrected** residual
 
 ```math
-\begin{aligned}
-S&=\sum_i R_i^\top S_i R_i,\quad c=\sum_i R_i^\top c_i,\quad H_i=B_iR_i,\\[0.95em]
-d(p)&=\sum_i H_i^\top A_i^{-1}p_i,\qquad
-\boxed{q-d(p)=Sy-c.}
-\end{aligned}
+\begin{gathered}
+S=\sum_i R_i^\top S_i R_i,\\[7pt]
+c=\sum_i R_i^\top c_i,\quad H_i=B_iR_i,\\[7pt]
+d(p)=\sum_i H_i^\top A_i^{-1}p_i,\\[7pt]
+\boxed{q-d(p)=Sy-c.} \end{gathered}
 ```
 
 Thus $p=0$ and $q=0$ hold exactly when $Sy=c$ and $v_i=A_i^{-1}(f_i-H_i y)$ for every piece. The equivalence only uses $A_i\succ0$. Positivity of the full local blocks enters in the next step.
@@ -714,8 +714,8 @@ Thus $p=0$ and $q=0$ hold exactly when $Sy=c$ and $v_i=A_i^{-1}(f_i-H_i y)$ for 
 Minimizing the local quadratic form over the interior gives $S_i\succeq0$. Since $z^\top S z$ is a sum of nonnegative terms, its vanishing forces **each** local energy to vanish. Define $h_i(z)=-A_i^{-1}H_i z$. Then
 
 ```math
-Sz=0\ \Longleftrightarrow\ \forall i,\ S_iR_i z=0
-\ \Longleftrightarrow\ \forall i,\ K_i\binom{h_i(z)}{R_i z}=0.
+\begin{gathered} Sz=0\\[7pt] \Longleftrightarrow\quad\forall i,\ S_i R_i z=0\\[7pt]
+\Longleftrightarrow\quad\forall i,\ K_i\binom{h_i(z)}{R_i z}=0. \end{gathered}
 ```
 
 * **Uniqueness.** There is exactly one full equilibrium if and only if the only such $z$ is zero. No individual contribution needs to control the whole trace.
@@ -726,7 +726,7 @@ With $Q_M(w)=w^\top M w$, define $E^2$ as the sum of the local $K_i$ quadratic f
 
 ```math
 \begin{gathered}a(p)=\sum_i Q_{A_i^{-1}}(p_i),\\[0.95em]
-\boxed{E^2=a(p)+Q_S(y-x)=a(p)+w^\top(q-d(p))}
+\boxed{\begin{aligned}E^2&=a(p)+Q_S(y-x)\\[6pt]&=a(p)+w^\top(q-d(p))\end{aligned}}
 \\[0.95em]\text{for any }w\text{ satisfying }Sw=q-d(p).\end{gathered}
 ```
 
@@ -737,19 +737,19 @@ The last equality uses symmetry and $S(y-x)=q-d(p)$. It is independent of the ch
 For $S\succ0$, fix any equilibrium and positive numbers $r,s$. Put $C=\sum_i H_i^\top A_i^{-1}H_i$. The following two statements are **equivalent** ([Lean source and replay](#checking-the-assembled-schur-proofs), `sharp_budget`).
 
 ```math
-\begin{aligned}
-&\text{Before solving} && S-rC-sI\succeq0,\\[0.7em]
-&\text{For every trial field} && E^2\le (1+1/r)\,a(p)+\|q\|_2^2/s.
-\end{aligned}
+\begin{gathered} \text{Before solving}\\[7pt]
+S-rC-sI\succeq0,\\[7pt]
+\text{For every trial field}\\[7pt]
+E^2\le (1+1/r)\,a(p)+\|q\|_2^2/s. \end{gathered}
 ```
 
 **Why sufficiency holds.** Write $e=y-x$. Using $Se=q-d(p)$, expand the gap between the proposed bound and the error.
 
 ```math
 \begin{aligned}
-(1+1/r)a(p)+\|q\|_2^2/s-E^2
-&=\frac{1}{r}\sum_i Q_{A_i^{-1}}(p_i+rH_i e)\\[0.95em]
-&\quad+\frac{1}{s}\|q-se\|_2^2+Q_{S-rC-sI}(e).
+&(1+1/r)a(p)+\|q\|_2^2/s-E^2\\[7pt]
+&\quad=\frac{1}{r}\sum_i Q_{A_i^{-1}}(p_i+rH_i e)\\[7pt]
+&\qquad+\frac{1}{s}\|q-se\|_2^2+Q_{S-rC-sI}(e).
 \end{aligned}
 ```
 
@@ -769,15 +769,15 @@ Clamp both ends of six springs of stiffness two. Group consecutive pairs into th
 
 ```math
 \begin{gathered}K_i=\begin{pmatrix}4&-2&-2\\-2&2&0\\-2&0&2\end{pmatrix},
-\\[0.95em] R_1z=(0,a),\ R_2z=(a,b),\ R_3z=(b,0),\quad z=(a,b).\end{gathered}
+\\[0.95em] R_1z=(0,a),\ R_2z=(a,b),\\[6pt]R_3z=(b,0),\quad z=(a,b).\end{gathered}
 ```
 
 Every $K_i$ admits a translation. All three contributions to $S$ have rank one. Their sum has eigenvalues 1 and 3.
 
 ```math
-S=\begin{pmatrix}2&-1\\-1&2\end{pmatrix},
-\quad C=\begin{pmatrix}2&1\\1&2\end{pmatrix},
-\quad S-rC-sI\succeq0\ \Longleftrightarrow\ 3r+s\le1 .
+\begin{gathered} S=\begin{pmatrix}2&-1\\-1&2\end{pmatrix},\\[7pt]
+C=\begin{pmatrix}2&1\\1&2\end{pmatrix},\\[7pt]
+S-rC-sI\succeq0\ \Longleftrightarrow\ 3r+s\le1 . \end{gathered}
 ```
 
 The symmetric mode gives $1-3r-s$. The antisymmetric mode gives $3-r-s$, larger for $r>0$. For zero load, the exact field vanishes. If all five free values equal $t$, the two interface rows vanish, while $p=(2t,0,2t)$ and $E^2=4t^2$. Lean checks this full family in `hidden_error`.
@@ -884,7 +884,7 @@ For $r>0$ set $F_i=R_i^\top D_i R_i$. Work with the uncondensed blocks
 ```math
 \begin{gathered}
 G_i=\begin{pmatrix}(1+r)A_i&(1+r)H_i\\(1+r)H_i^\top&F_i\end{pmatrix},\\[0.95em]
-S-rC\succeq sI\quad\Longleftrightarrow\quad
+S-rC\succeq sI\\[7pt]\Longleftrightarrow\quad
 \sum_i Q_{G_i}\left(\binom{u_i}{z}\right)\ge s\|z\|_2^2\quad\forall u,z .
 \end{gathered}
 ```
@@ -918,9 +918,9 @@ Clamp both ends of eight springs of stiffness two. Group them in pairs with phys
 **Retain the curvature energy.** Extract $L=(1,-2,1)$ with $J_1=1$ and the other shares zero. Use trace scaling $(8,9,8)$ and interior averages $(4,17/2,17/2,4)$. The interior rows give zero and the trace sums give $w=(87/128,-1/72,87/128)$. At $s=43/100$ the final quadratic slack equals
 
 ```math
-\frac{799}{6400}(a-c)^2+
-\frac{(7199(a+c)-12800b)^2}{46073600}
-+\frac{799}{7199\cdot1800}b^2 .
+\begin{gathered} \frac{799}{6400}(a-c)^2\\[7pt] {}+
+\frac{(7199(a+c)-12800b)^2}{46073600}\\[7pt]
+{}+\frac{799}{7199\cdot1800}b^2 . \end{gathered}
 ```
 
 Hence the row check certifies $s=43/100$. The negative middle entry in $w$ would preclude any positive bound if we dropped the shared energy with this scaling.
@@ -928,8 +928,8 @@ Hence the row check certifies $s=43/100$. The negative middle entry in $w$ would
 For a trial field, let $p$ collect the four interior rows and $q$ the three raw trace rows. The sharp range for the uniform bound below is $0<s\le t$.
 
 ```math
-E^2\le\frac{17}{4}\|p\|_2^2+\frac1s\|q\|_2^2,\qquad
-s\le t=\frac{78-\sqrt{5058}}{16}.
+\begin{gathered} E^2\le\frac{17}{4}\|p\|_2^2+\frac1s\|q\|_2^2,\\[7pt]
+s\le t=\frac{78-\sqrt{5058}}{16}. \end{gathered}
 ```
 
 | Check | Coefficient on squared trace residual |
@@ -941,8 +941,8 @@ s\le t=\frac{78-\sqrt{5058}}{16}.
 The certified coefficient is within 0.006% of the optimum. For $d=47/8-t$, `bar_identity` completes the squares. At the minimizing interiors, $d$ times the slack in the sparse test at $t$ is
 
 ```math
-\frac{d(15/8-t)}{2}(a-c)^2+
-\left(db-\frac{49}{16}(a+c)\right)^2.
+\begin{gathered} \frac{d(15/8-t)}{2}(a-c)^2\\[7pt] {}+
+\left(db-\frac{49}{16}(a+c)\right)^2. \end{gathered}
 ```
 
 It vanishes at $z=(d,49/8,d)$. To saturate the **residual bound**, use that trace with interiors $-(1+r)A^{-1}Bz$, where $A,B$ are the stacked interior and coupling blocks. The next check verifies equality directly.
@@ -1019,9 +1019,9 @@ flowchart LR
 For a local test, replace off-diagonal entries of each tested block $K_i$ by their negative absolute values, keeping the diagonal. Call the result $P_i$. Let $E_i$ select the private nodes of piece $i$ and copy the common trace. For any vector of target trace bounds $w$, Lean proves
 
 ```math
-\exists\,h_i>0\ \text{passing the local row checks}
-\quad\Longleftrightarrow\quad
-\sum_i E_i^\top P_i E_i-\mathrm{diag}(0,w)\succeq0 .
+\begin{gathered} \exists\,h_i>0\ \text{passing the local row checks}\\[7pt]
+\Longleftrightarrow\quad \sum_i E_i^\top P_i E_i-\mathrm{diag}(0,w)\succeq0 .
+\end{gathered}
 ```
 
 Whenever independent scalings work, one positive vector on the assembled coordinates also works by restriction. This includes singular systems. [The construction and counterexample](../Supplements/Schur/README.md#one-set-of-trace-weights-is-enough) explain why comparing entries before assembly matters. For signed couplings, an impossible row check alone does not refute the underlying residual bound.
@@ -1048,8 +1048,8 @@ Translate the last free strip of a three-piece elastic body by one unit. Every s
 For a continuous field $w$ and a locally equilibrated field $z$, the discrete reference $u$ satisfies
 
 ```math
-\underbrace{Q(w-z)}_{\text{computable gap}}
-=Q(w-u)+Q(z-u),\qquad Q(x)=x^TKx.
+\begin{gathered} \underbrace{Q(w-z)}_{\text{computable gap}}
+=Q(w-u)+Q(z-u),\\[7pt] Q(x)=x^TKx. \end{gathered}
 ```
 
 This gives a stopping test in energy. To recover consistent positions, also check the distance to the affine jump constraint. The [proof and examples](../Supplements/Equilibration/README.md) derive the repair, the projected FETI stopping condition and a [convergence theorem for paired Schwarz corrections](../Supplements/Equilibration/README.md#a-computable-convergence-condition). The [replay](../Supplements/Equilibration/README.md#reproduce-the-checks) covers 82 named theorems in the new module. The comparisons concern discrete solver error.
@@ -1119,8 +1119,8 @@ This bound survives refinement whenever $K$ stays bounded. A fixed physical patc
 **Matching every node can still lose an entire mode in the limit.** Two P2 surface meshes can share the locations of every vertex and edge midpoint while using opposite diagonals. The [cell calculation and assembled proof](../Supplements/Refinement/README.md#opposite-diagonals-on-matching-nodes) give a two-sided estimate on an $N$ by $N$ rectangular array with zero traces at the two horizontal ends. Write $\beta_t$ for the smallest transmitted-to-original $L^2$ norm ratio when a fraction $t$ of the nodal copy is mixed with the variational projection.
 
 ```math
-\frac{t}{2}+\frac{1-t}{160N^2}\;\le\;\beta_t\;\le\;
-\sqrt{8t^2+\frac{576000(1-t)^2}{N^4}},\qquad N\ge3,\quad 0\le t\le1.
+\begin{gathered} \frac{t}{2}+\frac{1-t}{160N^2}\le\beta_t\\[7pt]
+\le\sqrt{8t^2+\frac{576000(1-t)^2}{N^4}},\\[7pt] N\ge3,\quad0\le t\le1. \end{gathered}
 ```
 
 The two contributions have different scales. The following comparison separates the effect of refinement from that of the fixed share.
@@ -1143,7 +1143,7 @@ For [centered material increments](../Supplements/Refinement/README.md#constitut
 \begin{gathered}\|e_{\mathrm{trace}}\|\le \|e_{\mathrm{strain}}\|\le \frac{\|v\|+\|g\|}{m-r},
 \\[0.95em]
 (m+c)\|g\|\le(c-r)\|v\|
-\ \Longrightarrow\enspace
+\ \\[7pt]\Longrightarrow\enspace
 \|e_{\mathrm{trace}}^{+}\|\le \frac{c}{m}\|e_{\mathrm{trace}}\|.\end{gathered}
 ```
 
@@ -1225,8 +1225,8 @@ M_D&=(Q^\top A Q)(B A^{-1}B^\top).
 Write $m_P,m_D$ for algebraic multiplicities. All real roots away from one have equal multiplicities. At one,
 
 ```math
-d+m_P(1)=p+m_D(1),\qquad
-\boxed{m_D(1)\le m_P(1)\ \Longleftrightarrow\ d\le p.}
+\begin{gathered} d+m_P(1)=p+m_D(1),\\[7pt]
+\boxed{m_D(1)\le m_P(1)\ \Longleftrightarrow\ d\le p.} \end{gathered}
 ```
 
 **A three-coordinate test.** Take $A=I_3$, $P=e_1$, $L=P^\top$, $Q=[e_2\ e_3]$, $B=Q^\top$. The assembled space is the first coordinate axis. The remaining coordinates are the two jumps. All three matrix identities hold, yet $M_P=I_1$ and $M_D=I_2$. The multiplicities are **1 and 2**, respectively. Lean checks both characteristic polynomials. The direction of the final inequality in Theorem 4.2(b) therefore needs a dimension condition in this abstract setting. The example makes no assertion about a particular FE partition, later versions, or priority.
@@ -2655,7 +2655,7 @@ On this geometry, the two local Dirichlet solvers construct a global solution wi
 [Schwarz's 1870 paper, pp. 277–280](https://doi.org/10.3931/e-rara-119443) illustrates the alternating procedure with a disk and a square. See the [searchable transcription](https://readthemasters.org/works/schwarz-1870-grenzuebergang-alternirendes-verfahren/) and [Gander (2008), §2](https://www.unige.ch/~gander/Preprints/SchwarzHistorical.pdf#page=2). We choose the following dimensions to make the transfer constant explicit. The historical sketch does not prescribe these dimensions.
 
 ```math
-D=\{(x,y):(x-2)^2+y^2<1\},\qquad Q=(0,4)^2,\qquad \Omega=D\cup Q.
+\begin{aligned} D&=\{(x,y):(x-2)^2+y^2<1\},\\[7pt] Q&=(0,4)^2,\quad \Omega=D\cup Q. \end{aligned}
 ```
 
 For any real continuous datum on $\partial\Omega$ there exists a harmonic function on $\Omega$, continuous on its closure, with that trace. It is unique on the closure. The final Lean statement, `DDM.DiskSquare.classical`, uses Mathlib's `HarmonicContOnCl` on the complex plane, translated so the disk center is $0$. The intermediate theorem `build` gives the convergent iterates.
@@ -2681,13 +2681,13 @@ The kernel is positive with mass one. For continuity at a rim point $b$, the har
 Here $g$ vanishes on the entire lower arc. At every boundary point at most one of $g(z)$ and $g(\bar z)$ can be nonzero. For real $w$ the two extensions have equal value by reflection. Thus
 
 ```math
-2|(Pg)(w)|=|P(g+g\circ\mathrm{conj})(w)|\le\|g\|_\infty,\qquad -1\le w\le1.
+\begin{gathered} 2\lvert(Pg)(w)\rvert\\[7pt] =\lvert P(g+g\circ\mathrm{conj})(w)\rvert\\[7pt] \le\|g\|_\infty,\qquad -1\le w\le1. \end{gathered}
 ```
 
 The endpoints follow from the contact values. Square stability preserves that bound. With $U_n$ the square iterate, $D_n$ the disk field computed from $U_n$ and $M$ any initial square error bound, `DiskSquare.rate` gives
 
 ```math
-\max\{\|U_n-U_*\|_{\infty,Q},\|D_n-D_*\|_{\infty,D}\}\le 2^{-n}M .
+\begin{gathered} \max\{\|U_n-U_*\|_{\infty,Q},\|D_n-D_*\|_{\infty,D}\}\\[7pt] \le 2^{-n}M . \end{gathered}
 ```
 
 This is a bound for a full serial sweep in this placement. No optimality claim is needed.
@@ -2707,14 +2707,14 @@ To see the constants, enclose the domain in a disk of squared radius $R^2$ about
 With $\delta=d_D+d_Q$, `inexact_step` and `inexact_stop` imply
 
 ```math
-\begin{aligned}
-\|W-U_*\|_\infty &\le \tfrac12\|U-U_*\|_\infty+\delta,\\[0.95em]
-\|U-W\|_\infty\le\tau\quad &\Longrightarrow\quad
-\begin{cases}
-\|W-U_*\|_\infty\le \tau+2\delta,\\[0.75em]
-\|T-D_*\|_\infty\le d_D+2(\tau+\delta).
-\end{cases}
-\end{aligned}
+\begin{gathered}
+\|W-U_*\|_\infty\le\tfrac12\|U-U_*\|_\infty+\delta,\\[7pt]
+\|U-W\|_\infty\le\tau
+\\[7pt]
+\Longrightarrow\quad
+\begin{cases}\|W-U_*\|_\infty\le\tau+2\delta,\\[7pt]\|T-D_*\|_\infty\le
+d_D+2(\tau+\delta).\end{cases}
+\end{gathered}
 ```
 
 The second line follows by applying the triangle inequality at a point attaining the old square error. For example, $\alpha=\beta=10^{-5}$, $\mu=4\cdot10^{-5}$, $\nu=5\cdot10^{-6}$ and $\tau=10^{-5}$ give square and disk bounds of $9\cdot10^{-5}$ and $1.2\cdot10^{-4}$. These are illustrative inputs.
@@ -2754,7 +2754,7 @@ These are model checks on an explicit field. We have made no empirical inference
 Write $m_a(d,j)=ad+(1-a)j$ and $L_a(d,j)=a^2d^2+(1-a)^2j^2$. For the **same simultaneous pair** of traces, normals and matched samples the residuals are $r_1=m_a(d,j)$ and $r_2=m_b(-d,j)$. Expanding gives
 
 $$
-r_1^2+r_2^2-L_a(d,j)-L_b(-d,j)=2(a-b)(1-a-b)dj.
+\begin{gathered} r_1^2+r_2^2-L_a(d,j)-L_b(-d,j)\\[7pt] =2(a-b)(1-a-b)dj. \end{gathered}
 $$
 
 Thus equality for **every** $d,j$ holds exactly when $a=b$ or $a+b=1$ (`LearnedRobin.pair_iff`). A single side can cancel even when $L_a$ is positive. At $a=1/2,d=1,j=-1$, the mixed residual is zero and the split loss is $1/2$. The paired identity cannot be applied across two distinct lagged training pairs without checking the data.
@@ -2764,14 +2764,14 @@ Thus equality for **every** $d,j$ holds exactly when $a=b$ or $a+b=1$ (`LearnedR
 Let $\Delta=a(1-b)+b(1-a)$. Direct elimination yields
 
 $$
-\Delta d=(1-b)r_1-(1-a)r_2,\qquad
-\Delta j=br_1+ar_2.
+\begin{aligned} \Delta d&=(1-b)r_1-(1-a)r_2,\\[7pt]
+\Delta j&=br_1+ar_2. \end{aligned}
 $$
 
 For $0<e\le1/2$ and both weights in $[e,1-e]$, $\Delta\ge 2e(1-e)$ and
 
 $$
-\max(|d|,|j|)\le \frac{\max(|r_1|,|r_2|)}{e}.
+\begin{gathered} \max(\lvert d\rvert,\lvert j\rvert)\\[7pt] \le\frac{\max(\lvert r_1\rvert,\lvert r_2\rvert)}{e}. \end{gathered}
 $$
 
 For the first row use $\Delta\ge e(2-a-b)$, and for the second use $\Delta\ge e(a+b)$. The constant is attained at $a=b=e,j=0$. Mere positivity allows singular pairs outside the convex range, for example $(a,b)=(2,2/3)$ with $(d,j)=(1,2)$. See `det_margin`, `trace_bound`, `flux_bound`, `sharp_trace` and `positive_singular`.
@@ -2789,7 +2789,7 @@ The unique real minimizer is $a=j^2/(d^2+j^2)$. Taking $a_n=1/(n+2)$, $d=1,j=0$ 
 Let $u,v,q,p$ now denote **current** interface values and outward derivatives. For the first side the lagged residual uses old neighbor data $v^-,p^-$. The correction to the current pair is exactly
 
 $$
-r_1=m_a(u-v^-,q+p^-)+m_a(v^--v,p-p^-).
+\begin{aligned} r_1&=m_a(u-v^-,q+p^-)\\[7pt] &\quad+m_a(v^--v,p-p^-). \end{aligned}
 $$
 
 Swap sides for the second residual. If both lagged residuals have magnitude at most $\rho$ and both corrections at most $\sigma$, then $\max(|d|,|j|)\le(\rho+\sigma)/e$ (`lagged_bound`). Each correction uses the same weight as the lagged condition it corrects.
@@ -2797,16 +2797,16 @@ Swap sides for the second residual. If both lagged residuals have magnitude at m
 With exact local solves of $w''=f$ on $[-L,0]$ and $[0,R]$, $L,R>0$, matching exterior data and a global classical reference $w$, `InterfaceCheck.recover` gives
 
 $$
-u(0)-w(0)=\frac{L(d+Rj)}{L+R},\qquad
-v(0)-w(0)=\frac{R(Lj-d)}{L+R}.
+\begin{aligned} u(0)-w(0)&=\frac{L(d+Rj)}{L+R},\\[7pt]
+v(0)-w(0)&=\frac{R(Lj-d)}{L+R}. \end{aligned}
 $$
 
 For **inexact** solves take $L=R=1$ and assume twice differentiable local extensions on each closed interval with $|u''-f|,|v''-f|\le\eta$ on their respective sides. At each $x$ use the field $z$ from that side, testing both traces at zero. Then
 
 ```math
-\boxed{\displaystyle
- |z(x)-w(x)|\le \frac{|d|+|j|+\eta(1-x^2)}2
- \le \frac{\rho+\sigma}{e}+\frac{\eta}{2}(1-x^2).}
+\boxed{\begin{gathered} \lvert z(x)-w(x)\rvert\\[7pt]
+\le\frac{\lvert d\rvert+\lvert j\rvert+\eta(1-x^2)}{2}\\[7pt]
+\le\frac{\rho+\sigma}{e}+\frac{\eta}{2}(1-x^2). \end{gathered}}
 ```
 
 **Proof.** For either sign $h=\pm1$, the fields $h(z-w)+\eta x^2/2$ have nonnegative second derivatives. Their supporting lines at zero, tested at the exterior endpoints, bound the sum of the two center values by $\eta+hj$. The center difference is $hd$. Hence each center value is at most $(\eta+|j|+|d|)/2$. The endpoint maximum property gives the same bound throughout. Subtract the quadratic and use both signs. The profile $\eta(1-x^2)/2$ with $f=0$ attains the residual contribution everywhere. See `PoissonCertificate.support`, `signed`, `pointwise`, `certificate` and `saturates`.
@@ -2822,14 +2822,14 @@ Even with exact local solves, the interface residuals can vanish only at the cor
 Take unit diffusion on $[-1/s,0]$ and $[0,1/t]$, with $s,t>0$. Subtract the exact solution and prescribe zero exterior errors. The unique homogeneous local errors with traces $x_n,y_n$ are
 
 $$
-U_n(\xi)=x_n(1+s\xi),\qquad V_n(\xi)=y_n(1-t\xi).
+\begin{aligned} U_n(\xi)&=x_n(1+s\xi),\\[7pt] V_n(\xi)&=y_n(1-t\xi). \end{aligned}
 $$
 
 Their outward derivatives are $sx_n,ty_n$. Both sides use old neighbor data. For weights $a_n,b_n\in(0,1)$, the first equation is $`\begin{gathered}a_n(x_{n+1}-y_n)\\+(1-a_n)(sx_{n+1}+ty_n)=0\end{gathered}`$. Solving both equations gives
 
 $$
-g(a;s,t)=\frac{a-(1-a)t}{a+(1-a)s},\qquad
-x_{n+1}=g(a_n;s,t)y_n,\qquad y_{n+1}=g(b_n;t,s)x_n.
+\begin{gathered} g(a;s,t)=\frac{a-(1-a)t}{a+(1-a)s},\\[7pt]
+x_{n+1}=g(a_n;s,t)y_n,\\[7pt] y_{n+1}=g(b_n;t,s)x_n. \end{gathered}
 $$
 
 `ParallelRobin.identify`, `update_iff` and `lift_orbit` connect the recurrence to the two boundary value problems. Fixed weights converge for every initial pair exactly when $|g(a;s,t)g(b;t,s)|<1$. A fixed common weight always works, since each factor after regrouping has the form $(a-(1-a)s)/(a+(1-a)s)$ or its analogue for $t$. The two choices $a=t/(1+t)$ and $b=s/(1+s)$ together cancel both reflections. See `criterion`, `frozen` and `transparent`.
@@ -2837,7 +2837,7 @@ $$
 **Sharp test for arbitrary schedules.** Fix $0<l\le r<1$. Define
 
 ```math
-P=\max_{a\in\{l,r\}} |g(a;s,t)|,\qquad Q=\max_{b\in\{l,r\}} |g(b;t,s)|.
+\begin{aligned} P&=\max_{a\in\{l,r\}} |g(a;s,t)|,\\[7pt] Q&=\max_{b\in\{l,r\}} |g(b;t,s)|. \end{aligned}
 ```
 
 The following three conditions are equivalent.
@@ -2863,9 +2863,9 @@ $$
 For the symmetric interval $[e,1-e]$ with $0<e\le1/2$, we have $P=10-11e$ and $Q=(1-2e)/(1+9e)$. The exact test proved in `threshold` is
 
 $$
-22e^2-40e+9<0,
-\qquad\text{equivalently}\qquad
-e>\frac{20-\sqrt{202}}{22}\approx0.2630604 .
+\begin{gathered} 22e^2-40e+9\lt0,\\[7pt]
+\text{equivalently}\\[7pt]
+e\gt \frac{20-\sqrt{202}}{22}\approx0.2630604 . \end{gathered}
 $$
 
 | Shared schedule, starting at step zero | Signed $x_2$ | $x_4$ | $x_8$ | Outcome for this orbit |
@@ -2990,8 +2990,8 @@ plt.close(fig)
 For any proposed traces let both lagged equations evaluated with **true** impedances have absolute residual at most $\rho\ge0$. With weights in $[l,r]$, dividing by the two denominators bounds each additive trace error by $\rho/l$. Write $E_n=\max(|x_n|,|y_n|)$, $q=PQ$ and $C=(1+\max(P,Q))\rho/l$. Substitution and the triangle inequality give
 
 $$
-E_{n+2}\le qE_n+C,\qquad
-E_{m+2k}\le q^k E_m+\frac{C}{1-q}(1-q^k)\quad(q<1).
+\begin{gathered} E_{n+2}\le qE_n+C,\\[7pt]
+E_{m+2k}\le q^k E_m+\frac{C}{1-q}(1-q^k)\\[7pt] (q<1). \end{gathered}
 $$
 
 `physical_error`, `perturbed_stride` and `noisy_rate` prove the estimate for arbitrary trace sequences under the stated checks. The limiting upper bound is $C/(1-q)$. Replacing the true reaction by a prediction in the check requires a separate estimate on the prediction error.
@@ -5738,8 +5738,8 @@ S_2x &= Sx+\frac{L-R}{2p}\,w,\\[0.95em]
 Cauchy–Schwarz gives $L^2+R^2\le p(E_A+E_B)$. For the second lower bound use $(L+R)^2\le kE_O$. Indeed the excess over $E$ is $`\begin{gathered}E_O-(L+R)^2/[2(p+k)]\\+k(L-R)^2/[2p(p+k)]\end{gathered}`$. The projection onto $w$ has energy at most $E_A+E_B$. Putting these together gives
 
 ```math
-\frac{\delta}{H}E(x)\le \langle x,Sx\rangle\le 2E(x),
-\qquad E(x)\le \langle x,S_2x\rangle\le 2E(x).
+\begin{gathered} \frac{\delta}{H}E(x)\le \langle x,Sx\rangle\le 2E(x),\\[7pt]
+E(x)\le \langle x,S_2x\rangle\le 2E(x). \end{gathered}
 ```
 
 The primitive of $w$ rises on the left, stays flat in the overlap and descends on the right. It satisfies $Sw=(\delta/H)w$. Two opposite increments in $A$ give eigenvalue 1 for $S_2$ when $p\ge 2$. Two opposite increments in $O$ give eigenvalue 2 for both methods when $k\ge 2$.
@@ -5751,9 +5751,9 @@ There is also a constructive stable splitting. Remove the projection $x_0$ onto 
 For $T=S$ set $a=\delta/H$. For $T=S_2$ set $a=1$. Polarization turns the quadratic bounds into an energy estimate. Testing both endpoints proves optimality whenever the modes above exist.
 
 ```math
-x^{n+1}=(I-\omega T)x^n,\qquad
-\omega_*=\frac{2}{2+a},\qquad
-E(x^n)\le \left(\frac{2-a}{2+a}\right)^{2n}E(x^0).
+\begin{gathered} x^{n+1}=(I-\omega T)x^n,\\[7pt]
+\omega_*=\frac{2}{2+a},\\[7pt]
+E(x^n)\le \left(\frac{2-a}{2+a}\right)^{2n}E(x^0). \end{gathered}
 ```
 
 The bound holds at $`\omega_*`$ for all positive $`p,k`$. The minimizer is unique for $`S`$ if $`k\ge2`$, and for $`S_2`$ if also $`p\ge 2`$. At $`\omega_*=2/3`$ the two-level bound gives $`|u^n_j|^2\le j\,9^{-n}E(x^0)`$ (`nodal_two`).
@@ -5761,7 +5761,7 @@ The bound holds at $`\omega_*`$ for all positive $`p,k`$. The minimizer is uniqu
 For a sequential sweep $M=(I-P_{O\cup B})(I-P_{A\cup O})$, write $r=p/(p+k)$. After one sweep the increments equal $-R/(p+k)$ on $A$ and $rR/(p+k)$ elsewhere on the chain. The right sum becomes $r^2 R$. Applying Cauchy–Schwarz to each part of the initial chain gives a sharp first-step norm bound $r$. Each further sweep contributes $r^2$.
 
 ```math
-\boxed{\Vert M^n\Vert_E = r^{2n-1}\quad (n\ge 1)},\qquad r=1-\delta/H .
+\begin{gathered} \boxed{\Vert M^n\Vert_E = r^{2n-1}\quad (n\ge 1)},\\[7pt] r=1-\delta/H . \end{gathered}
 ```
 
 The same initial increments attain equality for every $n$ (`worst_orbit`). Take 1 on $B$ and $-r$ on its complement. The first-step norm and the asymptotic rate differ.
@@ -6527,15 +6527,15 @@ The size of an inexact local correction matters even if every subspace is visite
 Let $V$ be a nonzero real Hilbert space and $W_i$ closed subspaces with orthogonal projections $P_i$. In a finite sweep visit $1,\ldots,m$ in order. Write $J_i$ for the bounded linear **error update**, $`K_i=J_i^*`$ and $T=J_m\cdots J_1$. Require, for all $x$, that $J_ix-x\in W_i$ and
 
 ```math
-\Vert J_i x-(I-P_i)x\Vert^2\le\theta_i\Vert P_i x\Vert^2,\qquad 0\le\theta_i<1.
+\begin{gathered} \Vert J_i x-(I-P_i)x\Vert^2\le\theta_i\Vert P_i x\Vert^2,\\[7pt] 0\le\theta_i<1. \end{gathered}
 ```
 
 Set $D_i=I-K_iJ_i$. Orthogonality gives
 
 ```math
-\langle D_i x,x\rangle
-=\Vert P_i x\Vert^2-\Vert J_i x-(I-P_i)x\Vert^2
-\ge (1-\theta_i)\Vert P_i x\Vert^2.
+\begin{aligned} &\langle D_i x,x\rangle\\[7pt] &\quad=\Vert P_i x\Vert^2\\[7pt]
+&\qquad-\Vert J_i x-(I-P_i)x\Vert^2\\[7pt]
+&\quad\ge (1-\theta_i)\Vert P_i x\Vert^2. \end{aligned}
 ```
 
 The restriction of $D_i$ to $W_i$ is invertible (`inverse_local`). Its kernel on $V$ is $W_i^\perp$. In particular $J_i=I-\omega_i P_i$ works for $0<\omega_i<2$, and $D_i$ acts on $W_i$ by the factor $\omega_i(2-\omega_i)$ (`damped`, `local_weight`).
@@ -6545,7 +6545,7 @@ The restriction of $D_i$ to $W_i$ is invertible (`inverse_local`). Its kernel on
 For $u=\sum_i v_i$ with $v_i\in W_i$ let $w_i=\sum_{j>i}v_j$. Choose the unique $z_i\in W_i$ satisfying
 
 ```math
-D_i z_i=v_i+(I-K_i)w_i,\qquad d=\sum_i\langle D_i z_i,z_i\rangle.
+\begin{aligned} D_i z_i&=v_i+(I-K_i)w_i,\\[7pt] d&=\sum_i\langle D_i z_i,z_i\rangle. \end{aligned}
 ```
 
 The right side is local because $J_i$ fixes $W_i^\perp$. The recursion `Cost` stores $v_i+w_i=D_i z_i+K_iw_i$ and the remaining cost. A finite cost exists exactly on the algebraic sum of the visited spaces.
@@ -6559,8 +6559,8 @@ Completing a square at each visit yields $2\langle x,u\rangle\le\Vert x\Vert^2-\
 Under this coverage condition let $C$ be the supremum over unit $u$ of the minimum cost. For $c\ge1$, the existence of decompositions costing at most $c\Vert u\Vert^2$ for all $u$ is equivalent to $\Vert T\Vert^2\le 1-1/c$. Taking the least such constant gives
 
 ```math
-C=\sup_{\Vert u\Vert=1}\min_{\sum_i v_i=u,\ v_i\in W_i}d,\qquad
-\boxed{\Vert T\Vert^2=1-\frac1C}.
+\begin{gathered} C=\sup_{\Vert u\Vert=1}\min_{\sum_i v_i=u,\ v_i\in W_i}d,\\[7pt]
+\boxed{\Vert T\Vert^2=1-\frac1C}. \end{gathered}
 ```
 
 This is a strict **operator norm** criterion. Density of the sum alone does not give the required algebraic coverage. The argument assumes linear local error maps with adjoints and a relative error bound. It does not certify a nonlinear surrogate from test-set accuracy.
@@ -8166,9 +8166,9 @@ Consider a left bar with stiffness $D=4$ and a right bar with stiffness $N=1$. U
 On one bar put $k_i=E_i A_i/h_i>0$ and prescribe a displacement difference $s$ between its ends. The minimizing element increments $y_i$ carry equal force. Write $K$ for the condensed stiffness. For every increment field $x$ with $\sum_i x_i=s$,
 
 ```math
-K=\left(\sum_i k_i^{-1}\right)^{-1},\qquad
-y_i=\frac{Ks}{k_i},\qquad
-\sum_i k_i x_i^2=Ks^2+\sum_i k_i(x_i-y_i)^2.
+\begin{gathered} K=\left(\sum_i k_i^{-1}\right)^{-1},\\[7pt]
+y_i=\frac{Ks}{k_i},\\[7pt]
+\sum_i k_i x_i^2=Ks^2+\sum_i k_i(x_i-y_i)^2. \end{gathered}
 ```
 
 Expanding the last sum cancels the cross term because $\sum_i(x_i-y_i)=0$. This gives the exact minimum and uniqueness on the elements. The proof uses the [nodal reconstruction](#from-element-differences-to-a-local-solve) to attain the minimum with the prescribed endpoints (`force`, `split`, `unique`, `nodal_min`).
@@ -8186,15 +8186,15 @@ L_H=(P^\top H P)^{-1}P^\top H,\qquad E=P L_H.
 Then $L_H P=I$ and $u=Ex$ satisfies $u^\top H(x-u)=0$. For $y=(a+b)x-2au$ and $z=(a+b)x-2bu$, expansion gives
 
 ```math
-b(A-aH)[y]+a(bH-A)[z]
-=(b-a)\big((a+b)^2 A[x]-4ab A[u]\big).
+\begin{gathered} b(A-aH)[y]+a(bH-A)[z]\\[7pt]
+=(b-a)\big((a+b)^2 A[x]-4ab A[u]\big). \end{gathered}
 ```
 
 The left side is nonnegative. If $a=b$, use $A=aH$ and orthogonality directly. The same argument applies to $x-u$, so both $E$ and $I-E$ satisfy the bound
 
 ```math
-\max\{A[Ex],A[(I-E)x]\}\le C A[x],
-\qquad C=\frac{(a+b)^2}{4ab}.
+\begin{gathered} \max\{A[Ex],A[(I-E)x]\}\le C A[x],\\[7pt]
+C=\frac{(a+b)^2}{4ab}. \end{gathered}
 ```
 
 For independent jump rows $B$ start with $L_0P=I$, $BR=I$, $BP=0$ and $PL_0+RB=I$. Set $Q=(I-E)R$. Direct multiplication gives $BQ=I$ and $QB=I-E$. Lean applies the two projection bounds to show that every real eigenpair of each preconditioned matrix has eigenvalue in $[1,C]$ (`primal_bound`, `dual_bound`). Computing the full reference inverse can be expensive. This construction leaves the efficient approximation of that inverse open.
@@ -8210,7 +8210,7 @@ Take $A=\mathrm{diag}(D,N)$ with $D,N>0$, $P=(1,1)^\top$, $B=(1,-1)$, $L=(t,1-t)
 m &= 1-(1-t)(D+N)/N,\\[0.95em]
 \lambda_P=\lambda_D
  &= 1+\frac{((D+N)t-D)^2}{DN}
-  = 1+\frac ND m^2.
+  \\[7pt]&= 1+\frac ND m^2.
 \end{aligned}
 ```
 
@@ -8223,8 +8223,8 @@ m &= 1-(1-t)(D+N)/N,\\[0.95em]
 Suppose $ad\le D\le bd$ and $an\le N\le bn$. The smallest and largest values of $1+D/N$ occur at opposite corners. For any nonnegative fixed $\omega$, the worst absolute multiplier is $\max(1-\omega l,\omega h-1)$. Equalizing those terms gives
 
 ```math
-l=1+\frac{ad}{bn},\qquad h=1+\frac{bd}{an},\qquad
-\boxed{\omega_*=\frac2{l+h},\quad q_*=\frac{h-l}{h+l}<1}.
+\begin{gathered} l=1+\frac{ad}{bn},\qquad h=1+\frac{bd}{an},\\[7pt]
+\boxed{\omega_*=\frac2{l+h},\quad q_*=\frac{h-l}{h+l}\lt1}. \end{gathered}
 ```
 
 For $d=n=a=1$ and $b=4$ we get $`\omega_*=8/25`$ and $`q_*=3/5`$. This solves the minimax problem over the entire scalar box (`corner_test`, `minimax`, `contrast`). Tighter information on a particular pair can improve the rate.
@@ -8232,8 +8232,8 @@ For $d=n=a=1$ and $b=4$ we get $`\omega_*=8/25`$ and $`q_*=3/5`$. This solves th
 For matrix Schur complements assume a **common** SPD reference $H$ with $adH\preceq D\preceq bdH$ and $anH\preceq N\preceq bnH$. Apply the scalar result to $D[v]/H[v]$ and $N[v]/H[v]$ for each nonzero $v$. The [polarization proof](../DDM/SharpDN.lean) converts this quadratic bound into a norm estimate. For the affine D–N iteration with the exact equilibrium subtracted,
 
 ```math
-e_{j+1}=e_j-\omega_* N^{-1}(N+D)e_j,\qquad
-N[e_j]\le q_*^{2j} N[e_0].
+\begin{gathered} e_{j+1}=e_j-\omega_* N^{-1}(N+D)e_j,\\[7pt]
+N[e_j]\le q_*^{2j} N[e_0]. \end{gathered}
 ```
 
 `matrix_step` and `many_steps` require no commutation of $D$ and $N$. They give a uniform rate, without asserting equality for a given mesh.

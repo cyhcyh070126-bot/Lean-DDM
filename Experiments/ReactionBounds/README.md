@@ -15,15 +15,15 @@ Consider a dimensionless scalar diffusion problem on two unit squares with homog
 In zero-based left-cell coordinates $(i,j)$ the coefficient is 2 on the two patches described below. Elsewhere it is $1/2$ if $i\ge4$ or $j\le1$ and $3/2$ otherwise. The right and nominal left coefficients are both 1.
 
 ```math
-(i\ge5\ \text{and}\ j\le3)\quad\text{or}\quad
-(1\le i\le3\ \text{and}\ j\ge4).
+\begin{gathered} (i\ge5\ \text{and}\ j\le3)\\[7pt]
+\text{or}\quad (1\le i\le3\ \text{and}\ j\ge4). \end{gathered}
 ```
 
 Let $D_0,D,E$ denote the nominal left, target left and right Schur matrices. With $N=R^\top E R$ and $j=1,\ldots,7$, set
 
 ```math
-L=N+D_0/2,\quad A=N+D,\quad U=N+2D_0,\qquad
-f_j=\frac{j(8-j)+3(j\bmod 2)}{128}.
+\begin{aligned} L&=N+D_0/2,\quad A=N+D,\\[7pt] U&=N+2D_0,\\[7pt]
+f_j&=\frac{j(8-j)+3(j\bmod 2)}{128}. \end{aligned}
 ```
 
 Element energy comparison and Schur monotonicity give $L\preceq A\preceq U\preceq4L$. The script also checks strict positive pivots of the three gaps and $L$, and verifies $LU\ne UL$ in rational arithmetic. It compares both constant-coefficient Schur matrices against an independent triangle assembly. A monolithic binary64 solve with the same interpolation constraint agrees with the two reconstructed fields to absolute tolerance $3\times10^{-13}$.
@@ -56,8 +56,8 @@ The table reports squared energy losses. The held-out column gives the relative 
 For the trial $x$, use one left target response $Dx$ and the known right contribution $Nx$. Update the endpoints to $L',U'$ using $Ax$. The exact loss interval is
 
 ```math
-\left[U'[x-b'],\ L'[x-a']\right],
-\qquad a'=(L')^{-1}f,\quad b'=(U')^{-1}f.
+\begin{gathered} \left[U'[x-b'],\ L'[x-a']\right],\\[7pt]
+a'=(L')^{-1}f,\\[7pt] b'=(U')^{-1}f. \end{gathered}
 ```
 
 Here $K[w]=w^\top K w$. Its lower endpoint above tolerance proves failure. When the upper endpoint meets tolerance the trial is safe. A straddling interval leaves the actual outcome undecided. For the same two endpoint solves, the replacement $(a'+2b')/3$ has certified squared loss at most $f^\top(a'-b')/3$. This follows from the inherited cap $U'\preceq4L'$. No additional target column is used for this correction. The cost includes both endpoint solves, the original surrogate fit and the target query. There is no speed comparison.

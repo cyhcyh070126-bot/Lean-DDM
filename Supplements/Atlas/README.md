@@ -58,8 +58,8 @@ The general local-map convention in [`InexactXZ.identity`](../../docs/Proofs.md?
 **A direct connection to changing solvers.** [The variable-sweep theorem](VariableSweep.md) allows different visit lists, linear reference propagators and realized local errors on successive sweeps. With one common inexact cost bound $C$, the errors satisfy
 
 ```math
-x_{n+1}=S_nx_n+D_n,\quad \|S_n\|^2\leq1-1/C,\qquad
-x_n\to0\ \Longleftrightarrow\ D_n\to0.
+\begin{gathered} x_{n+1}=S_nx_n+D_n,\\[7pt] \|S_n\|^2\leq1-1/C,\\[7pt]
+x_n\to0\ \Longleftrightarrow\ D_n\to0. \end{gathered}
 ```
 
 Here $D_n$ sums local errors after transport by the remaining corrections. Run the query below to trace [`VariableSweep.limit_iff`](../../Supplements/Atlas/VariableSweep.lean#L54) through the inexact cost proof to the original energy identity. This proof uses [`InexactXZ.norm_iff`](../../docs/Proofs.md?plain=1#L7926) directly. The exact XZ norm formula is a related result.
@@ -77,9 +77,9 @@ $$
 For Dirichlet–Neumann iteration let $N$ be positive definite and $D$ positive semidefinite. Let $a,b$ be the attained extreme quotients of $N+D$ relative to $N$. In this orientation, [`SharpDN.convergence_iff`](../../DDM/SharpDN.lean#L198) and [`SharpDN.optimal`](../../DDM/SharpDN.lean#L160) give
 
 ```math
-0<\omega<\frac{2}{b},\qquad
-\omega_*=\frac{2}{a+b},\qquad
-q_*=\frac{b-a}{b+a}.
+\begin{gathered} 0<\omega<\frac{2}{b},\\[7pt]
+\omega_*=\frac{2}{a+b},\\[7pt]
+q_*=\frac{b-a}{b+a}. \end{gathered}
 ```
 
 For a different exchange law, compare [`Transmission.nn_range`](../../DDM/Transmission.lean#L189) and [`Modes.robin_optimum`](../../DDM/Modes.lean#L83). The model hypotheses change with the transmission conditions. [FETI](https://doi.org/10.1002/nme.1620320604) and [BDDC](https://doi.org/10.1137/S1064827502412887) motivate different constraints and coarse solves. [`Averaging.schur_transfer`](../../docs/Proofs.md?plain=1#L8979) and [`Scaling.certified`](../../Supplements/Schur/README.md?plain=1#L1827) treat particular component estimates. For [two reflected P1 grids](../../References/Interfaces/Mesh.md), the vertex-constrained solve has a condition number independent of the number of intervals at fixed coefficients and weights.

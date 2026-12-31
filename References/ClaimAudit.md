@@ -45,9 +45,9 @@ For a finite ordered cover with exact orthogonal corrections the [Xu–Zikatanov
 For positive scalar interface stiffnesses $D,N$, load $f$ and current trace $x$, the raw return is $(f-Dx)/N$. The equilibrium $z=f/(D+N)$ is fixed. Weight the **new** trace by $\omega$ and subtract $z$ to obtain
 
 ```math
-e^+=\bigl(1-\omega(1+D/N)\bigr)e,\qquad
-|e^+|<|e|\ \ (e\ne0)\quad\Longleftrightarrow\quad
-0<\omega<\frac{2N}{D+N}.
+\begin{gathered} e^+=\bigl(1-\omega(1+D/N)\bigr)e,\\[7pt]
+|e^+|<|e|\ \ (e\ne0)\\[7pt]
+\Longleftrightarrow\quad 0<\omega<\frac{2N}{D+N}. \end{gathered}
 ```
 
 At the lower endpoint the multiplier is one. At the upper endpoint it is minus one. With a unit-coefficient bar cut at $c$ in an interval of length $L$, the two stiffnesses are $1/c$ and $1/(L-c)$. Substitution gives $N/(D+N)=c/L$, as in [the interval proof](../DDM/Transmission.lean). A convention weighting the **old** trace uses $1-\omega$. See [the two conventions](../docs/Blueprint/Origins.md#one-interval-and-two-weight-conventions). The [block elimination proof](../DDM/Schur.lean#L101) justifies the linear interface equation. The matrix rate depends on spectral bounds.
@@ -59,8 +59,8 @@ With singular local stiffness $S$, jump map $J$ and multiplier $\mu$, a load $`f
 A different issue arises in the BDDC and FETI-DP comparison. With $p$ assembled coordinates and $d$ independent jumps, the shifted products are $XY$ and $YX$. Comparing their characteristic polynomials gives
 
 ```math
-(z-1)^d\chi_P(z)=(z-1)^p\chi_D(z)
-\quad\Longrightarrow\quad m_D(1)-m_P(1)=d-p.
+\begin{gathered} (z-1)^d\chi_P(z)=(z-1)^p\chi_D(z)\\[7pt]
+\Longrightarrow\quad m_D(1)-m_P(1)=d-p. \end{gathered}
 ```
 
 [The three-coordinate example](../docs/Proofs.md?plain=1#L2268) takes $p=1,d=2$ and identity stiffness. The unit multiplicities are one and two respectively. This tests the second part of Theorem 4.2(b) in **arXiv:0708.4031v1**, restricted to the stated finite matrix model. It leaves the equality away from one intact. The comparison applies to the cited preprint version.

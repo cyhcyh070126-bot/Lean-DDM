@@ -38,8 +38,8 @@ An equality case for a single update does not imply sharpness for several update
 Normalize the load to $g=Bd$ with $B[d]=1$. Use the interval with endpoints
 
 ```math
-L[x]=B[x]+(\ell-1)g(x)^2,\qquad
-U[x]=q^2B[x]+(u-q^2)g(x)^2 .
+\begin{aligned} L[x]&=B[x]+(\ell-1)g(x)^2,\\[7pt]
+U[x]&=q^2B[x]+(u-q^2)g(x)^2 . \end{aligned}
 ```
 
 Its compliance width for $g$ is $s(\ell,u)=1/\ell-1/u$. At the root $(\ell,u)=(1,q^2)$. At every lower level use $(\alpha,\beta)=((q+1)/2,q(q+1)/2)$. The proof [rescales the load](GameOptimal.lean#L29) after constructing the adversarial pair. This is legitimate even when the original strategy uses the prescribed load, because the lower bound ranges over every strategy.
@@ -57,7 +57,7 @@ is positive semidefinite and annihilates both $d$ and the range of $J$. See [the
 For a child system $D$ in the lower-level interval on $W$ with load $j$, set
 
 ```math
-\mathcal A(D)[x]=C[x]+m\big(g(x)+h\,j(Rx)\big)^2+D[Rx].
+\begin{aligned} \mathcal A(D)[x]&=C[x]\\[7pt] &\quad+m\big(g(x)+h\,j(Rx)\big)^2\\[7pt] &\quad+D[Rx]. \end{aligned}
 ```
 
 The choices are
@@ -70,9 +70,9 @@ The choices are
 The proof uses $h^2$ and chooses the positive square root at the root. The [scalar identities](GameStep.lean#L21) are
 
 ```math
-(m-\ell)(\alpha-1)=m\ell h^2,\qquad
-(u-m)(q^2-\beta)=mu h^2,\qquad
-h^2 s(\alpha,\beta)=t^2s(\ell,u).
+\begin{gathered} (m-\ell)(\alpha-1)=m\ell h^2,\\[7pt]
+(u-m)(q^2-\beta)=mu h^2,\\[7pt]
+h^2 s(\alpha,\beta)=t^2s(\ell,u). \end{gathered}
 ```
 
 The first two make the scalar comparison forms perfect squares. For example, multiply the lower gap on $X=g(x)$ and $Y=j(Rx)$ by $m-\ell$. It reduces to $((m-\ell)X+mhY)^2$. The upper comparison uses $((u-m)X-mhY)^2$ and the extra positive term $(q^2-1)C[x]$. The [lift preserves the bounds](GameLift.lean#L31).

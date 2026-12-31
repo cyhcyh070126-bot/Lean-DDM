@@ -13,8 +13,8 @@ Use the [same seven-dimensional interface and transpose transfer](../Experiments
 Compute $a=L^{-1}f$ once for the given load. At a proposed trace $x$ obtain one target response $z=Ax$, including the known right contribution. Write
 
 ```math
-r=f-z,\qquad p=z-Lx,\qquad w=q^2Lx-z,\qquad
-\eta=p^\top x,\qquad \beta=w^\top x.
+\begin{aligned} r&=f-z,\quad p=z-Lx,\\[7pt]
+w&=q^2Lx-z,\quad \eta=p^\top x,\\[7pt] \beta&=w^\top x. \end{aligned}
 ```
 
 The [conditioned endpoints](../Supplements/Probes/ReactionData.lean) for this enlarged prior are
@@ -30,14 +30,14 @@ These quotient formulas require positive pivots. All seven trials in the first t
 Let $t=L^{-1}r$ be the one additional solve. The two inverse products needed for the changes in stiffness are already known.
 
 ```math
-v=L^{-1}p=a-t-x,\qquad b=L^{-1}w=q^2x-a+t.
+\begin{aligned} v&=L^{-1}p=a-t-x,\\[7pt] b&=L^{-1}w=q^2x-a+t. \end{aligned}
 ```
 
 The rank-one inverse identity gives the following two corrections. See [Hager, SIAM Review 31 (1989), p. 221, Eq. (2)](https://people.clas.ufl.edu/hager/files/update-1.pdf#page=1).
 
 ```math
-d=G^{-1}r=t-v\frac{p^\top t}{\eta+p^\top v},\qquad
-e=H^{-1}r=\frac{1}{q^2}\left(t+b\frac{w^\top t}{q^2\beta-w^\top b}\right).
+\begin{aligned} d&=G^{-1}r=t-v\frac{p^\top t}{\eta+p^\top v},\\[7pt]
+e&=H^{-1}r=\frac{1}{q^2}\left(t+b\frac{w^\top t}{q^2\beta-w^\top b}\right). \end{aligned}
 ```
 
 Multiplying by $G$ and $H$ respectively gives $Gd=He=r$. For the strict branch the first denominator is positive. If the lower update vanishes, use $G=L$ and $d=t$. For the second, $w\ne0$ and positive definiteness imply $H[b]=(w^\top b)(q^2\beta-w^\top b)/\beta>0$ with $w^\top b>0$.
@@ -215,8 +215,8 @@ for name, x in trials.items():
 **Proposition.** Write $D=A_{0010}-A_{1000}$, with subscripts interpreted as bit strings. Then
 
 ```math
-s_*=\lVert D\rVert_2,\qquad
-0.0022034742923574319242 < s_* < 0.0022034742923574319243 .
+\begin{gathered} s_*=\lVert D\rVert_2,\\[7pt] 0.0022034742923574319242\\[7pt]
+{}\lt s_*\lt 0.0022034742923574319243 . \end{gathered}
 ```
 
 In particular the seven existing inputs all attain more than **99.3%** of the best worst-pair separation, including the two controls. Maximizing separation is a different objective from minimizing the solution error.
@@ -228,8 +228,8 @@ Let $J$ reverse the nodes and $P=(I+J)/2$. The tests give $D=D^\top$, $JDJ=-D$ a
 On the even subspace the trace is less than $1.01\ell^2$. Since $\lambda>\ell^2$ and $T$ is positive semidefinite, each remaining even eigenvalue is below $0.01\ell^2$. Choose an even unit top eigenvector $w$ with $w^\top v\ge0$. Expanding $v$ in this eigenbasis yields
 
 ```math
-0.99\ell^2(1-(w^\top v)^2)
-\le \lambda-v^\top T v < u^2-\ell^2 < 10^{-19}\ell^2 .
+\begin{gathered} 0.99\ell^2(1-(w^\top v)^2)\\[7pt]
+\le\lambda-v^\top T v\\[7pt] \lt u^2-\ell^2\lt 10^{-19}\ell^2 . \end{gathered}
 ```
 
 Consequently $\lVert w-v\rVert_2^2=2(1-w^\top v)$, which is at most $2(1-(w^\top v)^2)$, and $\lVert w-v\rVert_2<2\cdot10^{-9}$. All other pairs satisfy $\lVert Cv\rVert_2>0.004$ and $\lVert C\rVert_F<8$. By the triangle inequality their responses at $w$ exceed $0.004-8(2\cdot10^{-9})>u$. Thus the minimizing pair at $w$ is exactly the one defining $D$, which proves the claim.
@@ -289,9 +289,9 @@ In the transverse direction use the orthonormal sine modes proportional to $\sin
 Orthogonality removes the cross terms between modes. The interior equations give $r_{i+1}+r_{i-1}=2\cosh(\theta)r_i$. Thus $r_i=\alpha_{m-i}r_0+\alpha_i r_m$ with $\alpha_j=\sinh(j\theta)/\sinh(m\theta)$. Substitution into the left reaction $\cosh(\theta)r_0-r_1$ and its reflection gives the two-end matrix
 
 ```math
-\begin{pmatrix}c&-p\\-p&c\end{pmatrix},
-\qquad c=\sinh\theta\coth(m\theta),\qquad
-p=\frac{\sinh\theta}{\sinh(m\theta)}.
+\begin{gathered} \begin{pmatrix}c&-p\\-p&c\end{pmatrix},\\[7pt]
+c=\sinh\theta\coth(m\theta),\\[7pt]
+p=\frac{\sinh\theta}{\sinh(m\theta)}. \end{gathered}
 ```
 
 With far coefficient $a$ and near coefficient $b=1/2$, the middle stiffness is $(a+b)c$ and the coupling to the trace is $-bp$. Eliminating the middle gives $bc-b^2p^2/((a+b)c)$. Subtract the value for $a=b$ from the value for $a=2$ to obtain the eigenvalue of $S_1-S_0$,

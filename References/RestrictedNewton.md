@@ -21,10 +21,10 @@ Use subtractive corrections $u^+=u-s$ and $v^+=v-t$ starting from $v=Ru$. If $As
 For arbitrary linearizations and states with the same initial trace, define the true solve residuals and the two model discrepancies by
 
 ```math
-\begin{aligned}
-r_F&=As-F(u), & r_G&=Bt-G(Ru),\\[0.7em]
-d_0&=RF(u)-G(Ru), & D&=BR-RA.
-\end{aligned}
+\begin{aligned} r_F&=As-F(u),\\[7pt]
+r_G&=Bt-G(Ru),\\[0.7em]
+d_0&=RF(u)-G(Ru),\\[7pt]
+D&=BR-RA. \end{aligned}
 ```
 
 The mismatch has the exact signed decomposition
@@ -36,9 +36,9 @@ B(v^+-Ru^+)=d_0+Ds+Rr_F-r_G.
 Thus cancellation can preserve agreement even when neither linear solve is exact. If $\beta\lVert w\rVert\le\lVert Bw\rVert$ for all $w$ with $\beta>0$, a sufficient bound is
 
 ```math
-\lVert v^+-Ru^+\rVert
-\le\frac{\lVert d_0\rVert+\lVert D\rVert\lVert s\rVert+
-\lVert R\rVert\lVert r_F\rVert+\lVert r_G\rVert}{\beta}.
+\begin{gathered} \lVert v^+-Ru^+\rVert\\[7pt]
+\le\frac{\begin{gathered}\lVert d_0\rVert+\lVert D\rVert\lVert s\rVert\\[5pt]{}+\lVert R\rVert\lVert r_F\rVert+\lVert r_G\rVert\end{gathered}}{\beta}.
+\end{gathered}
 ```
 
 The identity is local to a common starting trace. A bound valid from different starting traces requires control of the propagation of the prior mismatch. A scalar test isolates the derivative term. At zero let $F(x)=1+x$, $G(x)=1+2x$ and $R=I$. Then both residuals equal one. The exact Newton updates give $-1$ and $-1/2$. Their separation is $1/2$ even with zero solve errors. A lower stability bound on $B$ and a norm bound on $D$ are mathematical inputs. The present calculation does not estimate them from a trained network.

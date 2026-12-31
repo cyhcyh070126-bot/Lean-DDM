@@ -7,7 +7,7 @@ Use [the preconditioned iteration on p. 546 of the domain decomposition chapter]
 Let the receiving Schur block $N$ be real symmetric positive definite and the other block $D$ be symmetric positive semidefinite on a finite nonempty index set. Put $A=N+D$, $Q_B(x)=x^\top Bx$. The exact interface step and its error satisfy
 
 ```math
-x^+=x-\omega N^{-1}(Ax-f),\qquad N e^+=(N-\omega A)e.
+\begin{aligned} x^+&=x-\omega N^{-1}(Ax-f),\\[7pt] N e^+&=(N-\omega A)e. \end{aligned}
 ```
 
 The quotient $Q_A/Q_N$ is continuous on the unit sphere and invariant under nonzero rescaling. Its extrema $1\le a\le b$ bound the quotient on the entire space. At the upper endpoint the positive semidefinite matrix $bN-A$ has zero quadratic form on a maximizing vector. This vector is a true generalized eigenvector. The same reasoning applies at the lower endpoint.
@@ -27,9 +27,9 @@ The optimal weight is $2/(a+b)$ with factor $(b-a)/(b+a)$. Strict contraction im
 The optimal weight need not decrease the Euclidean error at every step. Consider zero loads and the following blocks.
 
 ```math
-N=\begin{pmatrix}2&1\\1&1\end{pmatrix},\quad
-D=\begin{pmatrix}4&4\\4&4\end{pmatrix},\quad
-Q_N(s,t)=s^2+(s+t)^2,\quad Q_D(s,t)=4(s+t)^2.
+\begin{aligned} N&=\begin{pmatrix}2&1\\1&1\end{pmatrix},\\[7pt]
+D&=\begin{pmatrix}4&4\\4&4\end{pmatrix},\\[7pt]
+Q_N(s,t)&=s^2+(s+t)^2,\\[7pt] Q_D(s,t)&=4(s+t)^2. \end{aligned}
 ```
 
 The blocks do not commute. The ratios attain one along $(1,-1)$ and five along $(0,1)$. At the optimal weight $1/3$ the true update maps $(1,0)$ to $(2/3,-4/3)$. Thus the ordinary squared norm increases from one to $20/9$. The receiving energy falls from two to $8/9$ and the iteration converges for every starting trace. The question here concerns monotonicity in a specified norm. The counterexample is consistent with the convergence theorem.

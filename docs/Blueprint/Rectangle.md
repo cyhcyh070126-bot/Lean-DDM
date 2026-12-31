@@ -17,7 +17,7 @@ Let $0<b<a<L$ and $H>0$. Give continuous traces on the left, right, bottom and t
 
 Let $u$ be the unique solution and $M=\max_{0\le y\le H}|t(y)-u(a,y)|$. Compare the left error of either sign with $Mx/a$. At $x=b$ this gives $Mb/a$. The corresponding right barrier is $Mb(L-x)/(a(L-b))$. At $x=a$ the next input error is at most $Mq$, where $q=b(L-a)/(a(L-b))$. Induction yields
 ```math
-\max\{\|U_n-u\|_{\infty,\mathrm{left}},\|V_n-u\|_{\infty,\mathrm{right}}\}\le M q^n.
+\begin{gathered} \max\{\|U_n-u\|_{\infty,\mathrm{left}},\|V_n-u\|_{\infty,\mathrm{right}}\}\\[7pt] \le M q^n. \end{gathered}
 ```
 Let $e_n$ be the maximum incoming trace error and $D_n$ the largest change from input $n$ to $n+1$. At a maximizer of the current error, the triangle inequality gives $e_n\le D_n+q e_n$. Restart the field estimate at $n$ to obtain
 
@@ -29,7 +29,7 @@ where $E$ is the larger field error. Thus $D_n\le(1-q)\tau$ certifies the curren
 
 On $[0,2]\times[0,\pi]$ take zero exterior data, $0<d<1$, $a=1+d$, $b=1-d$ and initial trace $\sin y$. Let $S(x)=e^x-e^{-x}$ and $r=S(b)/S(a)$. The [exact orbit](../../DDM/Thin.lean#L45) is
 
-$$U_n(x,y)=r^{2n}\frac{S(x)}{S(a)}\sin y,\qquad V_n(x,y)=r^{2n+1}\frac{S(2-x)}{S(a)}\sin y.$$
+$$\begin{aligned} U_n(x,y)&=r^{2n}\frac{S(x)}{S(a)}\sin y,\\[7pt] V_n(x,y)&=r^{2n+1}\frac{S(2-x)}{S(a)}\sin y. \end{aligned}$$
 
 Each fixed geometry converges to zero. At fixed $n$, $r\to1$ as $d\to0^+$. Both successive amplitudes approach one while the maximum update vanishes. [Thin.false_stop](../../DDM/Thin.lean#L89) makes this precise for every positive tolerance.
 

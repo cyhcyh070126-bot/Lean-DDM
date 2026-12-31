@@ -36,8 +36,8 @@ We reuse the same five trained maps throughout. The FE baseline runs once per lo
 The ranges cover all five fits. Each method starts at zero and uses $\omega=1/4$. The code stops when $B\le 10^{-8}$ or after 64 updates. The reference trace $z$ is available for diagnostics. Write $r=2Dx-g$ and $d=\widehat D(x)-Dx$.
 
 ```math
-B=\|(2D)^{-1}\|_\infty\,\|r\|_\infty,\qquad
-x^+-x=-\tfrac14 D^{-1}(r+d).
+\begin{aligned} B&=\|(2D)^{-1}\|_\infty\,\|r\|_\infty,\\[7pt]
+x^+-x&=-\tfrac14 D^{-1}(r+d). \end{aligned}
 ```
 
 A small step controls the sum $r+d$. At a learned fixed point the FE residual equals $-d$ by [the fixed-point identity](../../DDM/Interface.lean). The [guard](../../DDM/MatrixEnergy.lean#L141) accepts a proposal only if $`\|d\|_{D^{-1}}\le\frac14\|r+d\|_{D^{-1}}`$. It sets $d=0$ otherwise. The [single-step theorem](../../DDM/MatrixEnergy.lean#L156) applies with $\Lambda=2$ and gives a squared energy factor of at most 0.84. We test this contraction numerically. Exact FE evaluation is needed to measure $d$.

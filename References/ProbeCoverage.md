@@ -7,9 +7,9 @@
 Take unit inputs $x_0,\ldots,x_m$ in a real Hilbert space. Use a positive number $c$. Define
 
 ```math
-M_m(A)=\max_{0\le j\le m}\lVert Ax_j\rVert,\qquad
-C(c)\iff\ \forall\,\lVert u\rVert=1,\quad
-\max_{0\le j\le m}|\langle u,x_j\rangle|\ge c .
+\begin{gathered} M_m(A)=\max_{0\le j\le m}\lVert Ax_j\rVert,\\[7pt]
+C(c)\iff\ \forall\,\lVert u\rVert=1,\\[7pt]
+\max_{0\le j\le m}|\langle u,x_j\rangle|\ge c . \end{gathered}
 ```
 
 Then $C(c)$ is equivalent to $c\lVert A\rVert\le M_m(A)$ **for every bounded linear endomorphism** $A$. Thus a certified set of directions gives the same inequality for a map selected using those directions. For sufficiency, take any unit vector $y$. If $`A^*y`$ is nonzero, normalize it and use the covering hypothesis. Moving the adjoint to the other side of the inner product gives

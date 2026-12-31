@@ -60,16 +60,16 @@ Set $d=1/s$ with $s=32,16,8,4$. The vertical cuts have grid indices $A=M+M/s$ an
 The assembled interior stencil has central coefficient four and neighbor coefficients minus one. Subtract $xy$ and insert the vertical mode $\sin(m\pi j/M)$. The horizontal recurrence for its amplitude is
 
 ```math
-v_{i+1}-2\cosh(\gamma_m)v_i+v_{i-1}=0,\qquad
-\gamma_m=2\mathrm{arsinh}\!\left(\sin\frac{m\pi}{2M}\right).
+\begin{gathered} v_{i+1}-2\cosh(\gamma_m)v_i+v_{i-1}=0,\\[7pt]
+\gamma_m=2\mathrm{arsinh}\!\left(\sin\frac{m\pi}{2M}\right). \end{gathered}
 ```
 
 Zero error at the exterior end gives the solution proportional to $\sinh(i\gamma_m)$. A full sweep multiplies the mode by
 
 ```math
-\rho_{m,h}=\left[\frac{\sinh(B\gamma_m)}{\sinh(A\gamma_m)}\right]^2,\qquad
-\rho_m=\left[\frac{\sinh(m\pi(1-d))}{\sinh(m\pi(1+d))}\right]^2
-\quad\text{in the continuum}.
+\begin{gathered} \rho_{m,h}=\left[\frac{\sinh(B\gamma_m)}{\sinh(A\gamma_m)}\right]^2,\\[7pt]
+\rho_m=\left[\frac{\sinh(m\pi(1-d))}{\sinh(m\pi(1+d))}\right]^2\\[7pt]
+\text{in the continuum}. \end{gathered}
 ```
 
 For every returned trace, the program checks its difference from $ay$ against

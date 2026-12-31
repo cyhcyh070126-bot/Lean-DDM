@@ -55,8 +55,8 @@ An update, a residual and a field error answer different questions. An implement
 On a real finite trace space put $A=N+D$, $r=Ax-(b+c)$ and $Az=b+c$. The outward residuals are $Nx-b$ and $Dx-c$. Write $\delta$ for the error **added** to the second reaction. With $N$ positive definite and $\omega\ne 0$,
 
 ```math
-v=N^{-1}(r+\delta),\qquad x^+=x-\omega v,\qquad
-x^+=x\ \Longleftrightarrow\ r=-\delta.
+\begin{aligned} v&=N^{-1}(r+\delta),\\[7pt] x^+&=x-\omega v,\\[7pt]
+x^+&=x\ \Longleftrightarrow\ r=-\delta. \end{aligned}
 ```
 
 A learned fixed point can therefore be exactly stationary and unbalanced. For instance, in [the scalar example](../DDM/Bar.lean#L193), the exact root is $1/4$, the biased point is $1/5$ and its true residual is $-1/5$. An exact secant solve of a biased affine problem also retains the bias [in the original residual](../DDM/Acceleration.lean#L79).
@@ -64,12 +64,12 @@ A learned fixed point can therefore be exactly stationary and unbalanced. For in
 Let $D\succeq 0$, $A\preceq\Lambda N$, $\Lambda\ge1$, $\eta\ge0$ and $\omega>0$. Write $Q_M(y)=y^\top M y$, $e=x-z$ and $t=N^{-1}\delta$. The [acceptance test](../DDM/MatrixEnergy.lean#L141) is $Q_N(t)\le\eta^2Q_N(v)$. Its right side uses the **proposed** correction. With $N(v-t)=Ae$, one obtains
 
 ```math
-\begin{aligned}
-Q_A(e-\omega v)
- &=Q_A(e)-2\omega v^\top N(v-t)+\omega^2 Q_A(v)\\[0.7em]
- &\le Q_A(e)-\omega[2(1-\eta)-\omega\Lambda]Q_N(v),\\[0.7em]
-Q_A(e)&\le Q_N(v-t)\le(1+\eta)^2Q_N(v).
-\end{aligned}
+\begin{aligned} &Q_A(e-\omega v)\\[7pt]
+&\quad=Q_A(e)-2\omega v^\top N(v-t)\\[7pt]
+&\qquad+\omega^2 Q_A(v)\\[7pt]
+&\quad\le Q_A(e)\\[7pt]
+&\qquad-\omega[2(1-\eta)-\omega\Lambda]Q_N(v),\\[7pt]
+&Q_A(e)\le Q_N(v-t)\\[7pt] &\qquad\le(1+\eta)^2Q_N(v). \end{aligned}
 ```
 
 For $\omega\Lambda<2(1-\eta)$ the resulting squared-energy factor is at most

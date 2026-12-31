@@ -101,9 +101,9 @@ For the full interval, E01 gives a route to order preservation. The reverse incl
 **Independent rate check.** For $I\preceq A\preceq q^2I$, $n$ consecutive Krylov products starting at $f$ give the moments through degree $2n$ via inner products. If two candidate operators share these products they integrate every such polynomial identically against their respective spectral measures at $f$. Subtract the same best polynomial from the reciprocal in both integrals. By K02 the resulting difference is at most
 
 ```math
-2\lVert f\rVert^2 E_{2n}(1/x;[1,q^2])
+\begin{gathered} 2\lVert f\rVert^2 E_{2n}(1/x;[1,q^2])\\[7pt]
 =(1-q^{-2})\lVert f\rVert^2
-\left(\frac{q-1}{q+1}\right)^{2n}.
+\left(\frac{q-1}{q+1}\right)^{2n}. \end{gathered}
 ```
 
 This is a paper-and-pencil comparison for $q>1$. It explains why the factor itself is familiar. The Lean proof uses the actual width of a possibly noncommuting pair, a response at its weighted center and a residual identity. It neither assumes nor proves that every selected displacement is a Krylov vector. The cost of solving with the endpoints remains part of the algorithm.

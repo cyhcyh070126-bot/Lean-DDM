@@ -31,26 +31,26 @@ Count consecutive reversed cells from row $j$ upward until the first matching ce
 Write $a,b$ for the lower and upper left vertex values on a cell and $m,z$ for its target mass and same-coefficient interaction. The [earlier estimates](../Refinement/README.md#anchored-graph) give, on a reversal,
 
 ```math
-3m+(b-a)^2\le 240z+a^2,\qquad (b-a)^2\le240z.
+\begin{gathered} 3m+(b-a)^2\le 240z+a^2,\\[7pt] (b-a)^2\le240z. \end{gathered}
 ```
 
 On a match, $z=m$ and $b^2\le180m$. The difficulty is that the term $a^2$ on one reversal may come from another reversal. Set
 
 ```math
-w(r)=\frac{Kr}{K-r+1},\qquad P_j=w(r_j)a^2,\qquad 0\le w(r)\le K^2.
+\begin{gathered} w(r)=\frac{Kr}{K-r+1},\\[7pt] P_j=w(r_j)a^2,\\[7pt] 0\le w(r)\le K^2. \end{gathered}
 ```
 
 If the current row is reversed, set $r=r_{j+1}$ and $s=K-r>0$. Completing a square gives
 
 ```math
-\frac{b^2}{s+1}\le\frac{a^2}{s}+(b-a)^2,\qquad
-w(r+1)-1=\frac{r(K+1)}{K-r}.
+\begin{gathered} \frac{b^2}{s+1}\le\frac{a^2}{s}+(b-a)^2,\\[7pt]
+w(r+1)-1=\frac{r(K+1)}{K-r}. \end{gathered}
 ```
 
 Multiply the first inequality by $rK$. Since $rK\le K^2$, this bounds $w(r)b^2-(w(r+1)-1)a^2$ by $K^2(b-a)^2$. Combining with the cell estimates yields
 
 ```math
-3m+P_{j+1}-P_j\le240z+(K^2-1)(b-a)^2\le240K^2z.
+\begin{gathered} 3m+P_{j+1}-P_j\\[7pt] \le240z+(K^2-1)(b-a)^2\\[7pt] \le240K^2z. \end{gathered}
 ```
 
 A matching row satisfies the same final inequality because $P_j=0$ and $3+180K^2\le240K^2$. The boundary terms vanish at the bottom by clamping and at the top by the zero remaining count. Sum vertically and then over columns to obtain $M(Q)\le80K^2 Z(Q,Q)$. The earlier mass comparison $T(Q)\le4M(Q)$ finishes the proof.
@@ -90,9 +90,9 @@ Indeed, the projection $u=A^{-1}Cx$ satisfies $y^\top Cx=y^\top Au$. Mass Cauchy
 Order the exterior indices $X$ before the retained indices $Y$. On every row **and** column touching $X$, require both $B$ and $C$ to equal $A$. In block notation, for $T=A,B,C$,
 
 ```math
-T=\begin{pmatrix}D&E\\E^\top&T_{YY}\end{pmatrix},
-\quad S_T=T_{YY}-E^\top D^{-1}E,
-\quad P=\begin{pmatrix}I&-D^{-1}E\\0&I\end{pmatrix}.
+\begin{aligned} T&=\begin{pmatrix}D&E\\E^\top&T_{YY}\end{pmatrix},\\[7pt]
+S_T&=T_{YY}-E^\top D^{-1}E,\\[7pt]
+P&=\begin{pmatrix}I&-D^{-1}E\\0&I\end{pmatrix}. \end{aligned}
 ```
 
 The same shear gives $P^\top T P=\mathrm{diag}(D,S_T)$ for all three forms. The leading block is positive definite. Both reduced masses are positive definite by the Schur complement theorem. In the transformed coordinates the Gram matrix becomes $\mathrm{diag}(D,S_C^\top S_A^{-1}S_C)$. The matrix inequality therefore splits into two independent bounds. Test each component separately for necessity, then add the inequalities for sufficiency.
@@ -110,7 +110,7 @@ An empty exterior removes the minimum with one. An empty patch leaves only unit 
 [MassFactor.exists_factor](#massfactor-graph) constructs an abstract real square factor for any positive definite mass. Cholesky is one possible implementation. Normalize the determinant of $tB-G$ by $\det B$ and use congruence invariance. Splitting the determinant gives, for every real $t$,
 
 ```math
-\det(tI-W^\top W)=(t-1)^{|X|}\det(tI-W_p^\top W_p).
+\begin{gathered} \det(tI-W^\top W)\\[7pt] =(t-1)^{|X|}\det(tI-W_p^\top W_p). \end{gathered}
 ```
 
 The formal statement is the equality of these real-valued expressions at all $t$. Its polynomial interpretation adds one unit singular value per exterior degree of freedom. The patch itself may also have unit modes. [LeastMode](#leastmode-graph) obtains an extremal vector using the earlier theorem on $I+W^\top W$. Subtract the identity contribution and use the positive semidefinite zero-energy criterion to recover the eigenvector equation. This proves attainment and the least-root characterization independently of numerical singular value routines.

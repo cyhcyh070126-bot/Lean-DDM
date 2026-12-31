@@ -6,7 +6,7 @@
 
 On a real Hilbert space let $a$ be continuous with bound $M$ and coercive with constant $\alpha>0$. Represent the load by a vector. Lax–Milgram gives the unique weak solution. Given a Galerkin solution $u_h$, subtract the equations to obtain $a(e,v_h)=0$ for $e=u-u_h$. For any competitor $w_h$,
 ```math
-\alpha\|e\|^2\le a(e,e)=a(e,u-w_h)\le M\|e\|\|u-w_h\|.
+\begin{aligned} \alpha\|e\|^2&\le a(e,e)\\[7pt] &=a(e,u-w_h)\\[7pt] &\le M\|e\|\|u-w_h\|. \end{aligned}
 ```
 Separate the zero case before dividing. This proves the [abstract Céa estimate](../../DDM/Projection.lean). Mesh approximation rates require additional information about the trial space.
 
@@ -20,7 +20,7 @@ K\binom{u}{v}=\begin{pmatrix}A&B\\B^\top&H\end{pmatrix}\binom{u}{v}=\binom{f}{g}
 
 Testing $(u,0)$ shows $A\succ0$. The first row gives $u=A^{-1}(f-Bv)$. Substitution and reconstruction give equivalence with
 
-$$S=H-B^\top A^{-1}B,\qquad b=g-B^\top A^{-1}f,\qquad Sv=b.$$
+$$\begin{aligned} S&=H-B^\top A^{-1}B,\\[7pt] b&=g-B^\top A^{-1}f,\quad Sv=b. \end{aligned}$$
 
 For the unloaded energy,
 
@@ -32,13 +32,13 @@ The harmonic extension $-A^{-1}Bv$ is the unique minimizer at fixed $v$. With no
 
 With a common trace $x$, use outward reactions $Nx-b$ and $Dx-c$. The physical residual and a relaxed step with defect $\delta$ are
 
-$$F(x)=(N+D)x-(b+c),\qquad x^+=x-\omega N^{-1}(F(x)+\delta).$$
+$$\begin{aligned} F(x)&=(N+D)x-(b+c),\\[7pt] x^+&=x-\omega N^{-1}(F(x)+\delta). \end{aligned}$$
 
 For invertible $N$ and $\omega\ne0$, stagnation is equivalent to $F(x)=-\delta$. Only a zero defect at that point enforces true balance.
 
 For scalar stiffnesses $D,N>0$ write $K=D+N$, $z=f/K$ and $e=x-z$. Without a defect,
 
-$$e_{k+1}=q e_k,\qquad q=1-\omega K/N,\qquad e_k=q^k e_0.$$
+$$\begin{gathered} e_{k+1}=q e_k,\\[7pt] q=1-\omega K/N,\quad e_k=q^k e_0. \end{gathered}$$
 
 For nonzero initial error, convergence holds exactly when $0<\omega<2N/K$. Taking $\omega=N/K$ solves the trace in one update. With $D=3,N=f=1,\omega=1/4$ a constant defect $1/5$ sends every input to $1/5$ while the exact root is $1/4$. The residual then equals $-1/5$. A defect $8(x-1/4)$ instead preserves the root and doubles the magnitude of the error. [Exact examples](../../DDM/Bar.lean).
 
@@ -46,7 +46,7 @@ For nonzero initial error, convergence holds exactly when $0<\omega<2N/K$. Takin
 
 Write $G_b(x)=qx+c-gb(x)$ with $L$-Lipschitz error $b$. For all inputs,
 
-$$|G_b(x)-G_b(y)|\le(|q|+|g|L)|x-y|.$$
+$$\begin{gathered} \lvert G_b(x)-G_b(y)\rvert\\[7pt] \le(\lvert q\rvert+\lvert g\rvert L)\lvert x-y\rvert. \end{gathered}$$
 
 A linear bias with an adverse slope attains the worst sign. For D–N, $g=\omega/N>0$. Solving $|1-gK|+gL<1$ gives the exact uniform contraction conditions
 
@@ -54,7 +54,7 @@ $$L\lt K,\qquad \omega(K+L)\lt 2N.$$
 
 The best worst-case gain is $1/K$ when $L<K$. Separately require $b(z)=0$ to preserve the true root. With a contraction factor $r$ and a nonzero defect at $z$, the bound is
 
-$$|x_n-z|\le r^n|x_0-z|+|g b(z)|\frac{1-r^n}{1-r}.$$
+$$\begin{aligned} \lvert x_n-z\rvert&\le r^n\lvert x_0-z\rvert\\[7pt] &\quad+\lvert g b(z)\rvert\frac{1-r^n}{1-r}. \end{aligned}$$
 
 A bounded time-dependent perturbation can produce a two-cycle. See [Error](../../DDM/Error.lean), [Robust](../../DDM/Robust.lean) and [Sensitivity](Sensitivity.md).
 

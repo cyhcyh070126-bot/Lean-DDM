@@ -15,8 +15,8 @@ A fixed nonlinear reaction law generally fails to commute with linear combinatio
 Use the inner product of a fixed positive definite reference stiffness $K_0$ after imposing exterior constraints. Identify forces with displacements by the Riesz map $K_0^{-1}$. Let $P$ be the orthogonal projection onto the reference harmonic lift of the trace, with $I-P$ projecting onto interior functions. Equivalently, transform the interior block and its trace Schur complement separately to Euclidean coordinates. Write
 
 $$
-R(u)=u+T(u)-f,\qquad T(u)=cG^*\chi_d(Gu),\qquad
-\chi_d(s)=\frac{s^3}{d^2+s^2}.
+\begin{aligned} R(u)&=u+T(u)-f,\\[7pt] T(u)&=cG^*\chi_d(Gu),\\[7pt]
+\chi_d(s)&=\frac{s^3}{d^2+s^2}. \end{aligned}
 $$
 
 Here $c\ge0$, each $d_i>0$, $G$ maps to finitely many scaled strain components and has norm at most one. Its adjoint obeys the work identity and the same norm bound. The nonlinear term is confined to the left half. The right subdomain is linear. This is a scalar, componentwise strain-stiffening model.
@@ -26,7 +26,7 @@ Here $c\ge0$, each $d_i>0$, $G$ maps to finitely many scaled strain components a
 For two arguments $s,t$, set $D=(d^2+s^2)(d^2+t^2)$. The secant factor $m=1-d^2(d^2-st)/D$ satisfies $\chi_d(s)-\chi_d(t)=m(s-t)$, including equal arguments. Its numerator is nonnegative. The upper bound $m\le9/8$ follows from
 
 $$
-D+8d^2(d^2-st)=(st-3d^2)^2+d^2(s-t)^2.
+\begin{gathered} D+8d^2(d^2-st)\\[7pt] =(st-3d^2)^2+d^2(s-t)^2. \end{gathered}
 $$
 
 Summing the component inequalities and applying the work identity gives monotonicity of $T$ and a Lipschitz constant $L=9c/8$. For an equilibrium $R(z)=0$, the squared norm expansion and the triangle inequality yield
@@ -38,13 +38,13 @@ Summing the component inequalities and applying the work identity gives monotoni
 Accept any field satisfying $`\|(I-P)R(u)\|\le\eta\|R(u)\|`$, with $\eta\ge0$. Otherwise refresh the local Dirichlet solution at the same trace and check it again. Exact interior equilibrium automatically passes. Stop when $`\|R(u)\|\le\varepsilon`$. Otherwise choose the next trace by $Pu^+=Pu-PR(u)$. Set $q=L+\eta(1+L)<1$. For $e=u-z$, the vector $w=e-PR(u)$ satisfies
 
 ```math
-w=-(T(u)-T(z))+(I-P)R(u),\qquad \|w\|\le q\|e\|.
+\begin{gathered} w=-(T(u)-T(z))+(I-P)R(u),\\[7pt] \|w\|\le q\|e\|. \end{gathered}
 ```
 
 The interior part of $w$ equals that of $e$, and its trace part equals $P(u^+-z)$. Orthogonality therefore gives
 
 ```math
-\|P(u^+-z)\|^2 + (1-q^2)\|u-z\|^2 \le \|P(u-z)\|^2.
+\begin{gathered} \|P(u^+-z)\|^2 + (1-q^2)\|u-z\|^2\\[7pt] \le \|P(u-z)\|^2. \end{gathered}
 ```
 
 Thus the next squared trace error is at most $q^2$ times the current one. The same estimate forces the accepted full-field error and residual to vanish. Every positive tolerance has a finite first hit. This argument permits a different predictor or local solve at every step. The [combined theorem](NonlinearLift.lean#L261) retains the step and admissibility conditions explicitly.
@@ -62,8 +62,8 @@ The proof uses the [scalar secant identity](NonlinearLift.lean#L14), [work and n
 The harmonic extension accounts for the first-order response. If $d_i\ge d_0>0$, the remaining terms satisfy
 
 ```math
-|\chi_{d_i}(s)|\le |s|^3/d_0^2,\qquad
-\|T(v)\|\le (c/d_0^2)\|v\|^3.
+\begin{gathered} |\chi_{d_i}(s)|\le |s|^3/d_0^2,\\[7pt]
+\|T(v)\|\le (c/d_0^2)\|v\|^3. \end{gathered}
 ```
 
 The second inequality follows by bounding each $|(Gv)_i|^2$ by the squared field norm, summing squares of the components and using the assembly bound. Take a harmonic field $x=Px$ and an equilibrated field $w$ at the same trace and with no interior load. Then $w-x=-(I-P)T(w)$. By nonexpansiveness,

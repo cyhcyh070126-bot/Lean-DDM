@@ -9,9 +9,9 @@ The classical equal-parameter optimum assumes exact scalar reflections. Here let
 Choose a target amplitude $0\le c<1$, so the target Lipschitz bound for a **full return** is $c^2$. The [one-mode proof](RobinBand.lean) allows linear perturbations attaining the bound. Hence one needs $`|r_i|+\varepsilon_i\le c`$ for each $i$. Set $d_i=c-\varepsilon_i$. If any $d_i$ is negative the target is impossible. Otherwise $0\le d_i<1$ and clearing denominators gives the exact interval
 
 ```math
-L_i=\frac{1-d_i}{1+d_i}t_i,\qquad
-U_i=\frac{1+d_i}{1-d_i}t_i,\qquad
-L_i\le p\le U_i.
+\begin{gathered} L_i=\frac{1-d_i}{1+d_i}t_i,\\[7pt]
+U_i=\frac{1+d_i}{1-d_i}t_i,\\[7pt]
+L_i\le p\le U_i. \end{gathered}
 ```
 
 **Criterion.** A common parameter exists precisely if every budget is at most $c$ and $L_i\le U_j$ for all ordered pairs. Necessity follows by inserting $p$. For sufficiency select one upper endpoint to bound all lower endpoints, take $p=\sup_i L_i$, and use every upper endpoint as an upper bound. Nonemptiness supplies a strictly positive lower endpoint. This is the interval case of the finite and compact infinite [Helly theorems, 1.3.2–1.3.3](https://homepages.math.uic.edu/~suk/helly.pdf#page=2). The proof uses order completeness directly.

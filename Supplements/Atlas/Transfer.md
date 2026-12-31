@@ -21,8 +21,8 @@ Write $A=M^{-1}K$ for a left-preconditioned operator, $R$ for restriction, $P$ f
 In the [proof of Theorem 3, equation (23)](https://doi.org/10.1007/s11075-022-01255-5), the authors describe the columns of the restricted full Arnoldi basis as orthonormal. This does not follow from the span identity. Consider the [four-node system](KrylovTrace.md#exact-restricted-additive-schwarz-on-four-unknowns), now with physical load $f=(2/5,4/5,-2/5,0)^T$ and zero initial iterate. The local solves give
 
 ```math
-r=M^{-1}f=(3/5,4/5,0,0)^T,\qquad
-\|r\|_2^2=1,\qquad \|Rr\|_2^2=9/25.
+\begin{aligned} r&=M^{-1}f=(3/5,4/5,0,0)^T,\\[7pt]
+\|r\|_2^2&=1,\\[7pt] \|Rr\|_2^2&=9/25. \end{aligned}
 ```
 
 Thus $r$ itself is the first full Arnoldi vector and $Rr$ has length $3/5$. Both first Arnoldi steps avoid breakdown. `restricted_column` checks these properties and the span identity at every order. The load in the original four-node comparison has zero omitted entries at the first step and would miss this issue.
@@ -40,13 +40,13 @@ $$
 For any $\delta\geq 0$, `TraceMetric.transfer` gives the equivalence
 
 ```math
-\begin{aligned}
-\|Re\|^2 &\leq \|Rr-Bz\|^2+\delta^2
-\quad\text{for every } z\in\mathcal K_j(B,Rr)\\[0.7em]
-&\Longleftrightarrow\quad
-|\langle Ce,Cw\rangle|\leq\delta\|Rw\|
-\quad\text{for every }w\in W.
-\end{aligned}
+\begin{gathered}
+\|Re\|^2\leq\|Rr-Bz\|^2+\delta^2\\[7pt]
+\text{for every }z\in\mathcal K_j(B,Rr)\\[7pt]
+\Longleftrightarrow\\[7pt]
+|\langle Ce,Cw\rangle|\leq\delta\|Rw\|\\[7pt]
+\text{for every }w\in W.
+\end{gathered}
 ```
 
 For $\delta=0$ this tests exact optimality. For $\delta>0$ it bounds the excess of the **squared** residual, with no division by a potentially vanishing $`\|Rw\|`$.
@@ -62,8 +62,8 @@ Take $2m$ interior nodes, $m\geq2$, unit element stiffness, homogeneous exterior
 In local coordinates, solving with the three-point stencil subtracts the line $j x_L/L$ from the original field on the left. The other patch subtracts its mirror. `side` and `assemble` derive this result from the earlier uniqueness proof. If $E$ extends two transfer values onto the retained rows by these slopes and $R$ picks the two trace entries, then
 
 ```math
-A=I-ER,\qquad B=I-RE,\qquad RE=\frac{k}{L}
-\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\begin{aligned} A&=I-ER,\quad B=I-RE,\\[7pt] RE&=\frac{k}{L}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}. \end{aligned}
 ```
 
 The Lean fields use two sequences indexed from the two exterior boundaries. The physical norms below sum only the retained rows. The zero boundary row adds nothing. `lifting` produces a homogeneous-boundary field realizing each trace-supported preconditioned load. The results start from the discrete stiffness stencil.
@@ -73,10 +73,10 @@ The Lean fields use two sequences indexed from the two exterior boundaries. The 
 Choose any nonzero pair $b=(u,v)$ and put $r=Pb$. The load restriction applies to $r$ rather than the original physical force vector. Write the trial step as $a=Lt$ and define
 
 ```math
-\begin{aligned}
-S&=u^2+v^2,& H&=\sum_{j=1}^{m}j^2-k^2,\\[0.95em]
-G&=LS-2kuv,& D&=(Lu-kv)^2+(Lv-ku)^2.
-\end{aligned}
+\begin{aligned} S&=u^2+v^2,\\[7pt]
+H&=\sum_{j=1}^{m}j^2-k^2,\\[0.95em]
+G&=LS-2kuv,\\[7pt]
+D&=(Lu-kv)^2+(Lv-ku)^2. \end{aligned}
 ```
 
 The two trace entries contribute $S-2Gt+Dt^2$. Each retained off-trace row contributes a term $j^2 S t^2$ for its pair of orientations. The resulting objectives and minimizers are
@@ -89,10 +89,10 @@ The two trace entries contribute $S-2Gt+Dt^2$. Each retained off-trace row contr
 The proofs `bulk_split`, `positive` and `minimizers` show how the omitted rows change the curvature. The common numerator is positive. The step ratio has sharp endpoints,
 
 $$
-\boxed{\quad
-\frac{(L-k)^2}{(L-k)^2+H}
-\leq \rho=\frac{a_F}{a_R}=\frac{D}{D+HS}
-\leq \frac{(L+k)^2}{(L+k)^2+H}.\quad}
+\boxed{\begin{gathered}
+\frac{(L-k)^2}{(L-k)^2+H}\\[7pt]
+{}\leq\rho=\frac{a_F}{a_R}=\frac{D}{D+HS}\\[7pt]
+{}\leq\frac{(L+k)^2}{(L+k)^2+H}. \end{gathered}}
 $$
 
 Equal-sign equal loads attain the lower endpoint. Opposite equal loads attain the upper one. See `endpoints` and `attained`. Thus with two shared nodes the earlier $m^{-3}$ behavior belongs to the symmetric loading. Its antisymmetric counterpart has order $m^{-1}$. These orders follow by substituting $L-k=3$, $L+k=2m+1$ and $m^3/8\le H\le m^3$. The Lean statements give the explicit inequalities.
@@ -102,8 +102,8 @@ Equal-sign equal loads attain the lower endpoint. Opposite equal loads attain th
 Because $L+k\leq3m$ and $H\ge m^3/8$, the ratio is bounded by $72/m$ independently of overlap and of the nonzero load pair. Cauchy–Schwarz gives $G^2\le DS$. Consequently,
 
 ```math
-0\le 1-\frac{\|r-a_FAr\|_2^2}{\|r\|_2^2}
-=\frac{G^2}{(D+HS)S}\le \rho\le \frac{72}{m}.
+\begin{gathered} 0\le 1-\frac{\|r-a_FAr\|_2^2}{\|r\|_2^2}\\[7pt]
+=\frac{G^2}{(D+HS)S}\le \rho\le \frac{72}{m}. \end{gathered}
 ```
 
 The upper bound is useful asymptotically. For small grids use the sharp endpoints. `any_schedule` proves that for **every** admissible sequence of transfer indices and load pairs the step ratio tends to zero while the optimal full squared residual divided by the initial squared residual tends to one. The test loads remain supported on two transfer nodes. This restriction precludes an inference for arbitrary full loads or smooth continuum data.

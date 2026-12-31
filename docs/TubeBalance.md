@@ -13,8 +13,8 @@ In the static P2 test, a small displacement increment coexists with a large forc
 For an imposed interface displacement $x$, let $T(x)$ be the outer trace obtained from the network traction and the outer Neumann solve. Compute
 
 ```math
-d(x)=\frac{\|T(x)-x\|_2}{\|x\|_2},\qquad
-b(x)=\frac{\|f_i(x)+f_o(x)\|_2}{\|f_i(x)\|_2+\|f_o(x)\|_2}.
+\begin{aligned} d(x)&=\frac{\|T(x)-x\|_2}{\|x\|_2},\\[7pt]
+b(x)&=\frac{\|f_i(x)+f_o(x)\|_2}{\|f_i(x)\|_2+\|f_o(x)\|_2}. \end{aligned}
 ```
 
 The two FE Dirichlet solves impose the **same** $x$ and use zero interior initial guesses. Map the inner and outer reactions to a common coordinate order, zero the constrained components and take Euclidean norms over the remaining entries. The diagnostic needs no reference displacement, stored FE reaction or joined solve. Each force check costs two additional FE solves.

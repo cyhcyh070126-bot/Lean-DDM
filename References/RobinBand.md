@@ -13,15 +13,15 @@ The specific source result is [Theorem 4.4, equation (4.15), p. 708](https://acc
 Assume $0\le k_0\le k_1$ and $\eta>0$. Write $a=t(k_0)$ and $b=t(k_1)$. Define
 
 ```math
-r(p,t)=\frac{p-t}{p+t},\qquad
-R(p)=\max\{r(p,a),-r(p,b)\}.
+\begin{aligned} r(p,t)&=\frac{p-t}{p+t},\\[7pt]
+R(p)&=\max\{r(p,a),-r(p,b)\}. \end{aligned}
 ```
 
 For $p>0$, $r$ decreases with $t$. Its absolute value attains its maximum at an endpoint, including when the band consists of one frequency. Thus the exact largest return factor on the frequency band is $R(p)^2$. In particular the maximum exists without replacing an attained value by an unsupported supremum. The two terms in the maximum are strictly increasing and strictly decreasing in $p$, respectively. Equating them and clearing the positive denominators gives $p^2=ab$. Therefore the unique minimizing positive parameter and optimal factor are
 
 ```math
-p_*=\sqrt{ab}=\big((\eta+k_0^2)(\eta+k_1^2)\big)^{1/4},\qquad
-R(p_*)^2=\left(\frac{\sqrt b-\sqrt a}{\sqrt b+\sqrt a}\right)^2.
+\begin{gathered} p_*=\sqrt{ab}\\[7pt] =\big((\eta+k_0^2)(\eta+k_1^2)\big)^{1/4},\\[7pt]
+R(p_*)^2=\left(\frac{\sqrt b-\sqrt a}{\sqrt b+\sqrt a}\right)^2. \end{gathered}
 ```
 
 ### Dependence on the impedance range

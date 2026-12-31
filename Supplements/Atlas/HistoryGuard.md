@@ -9,7 +9,7 @@ For fixed data at a given iterate, the sharper linear test accepts whenever the 
 The test uses stored reactions to bound the residual of a fixed linear interface problem. After condensation, the system is
 
 $$
-(N+D)z=b+c,\quad N=N^T\succ0,\quad D=D^T\succeq0,\quad N+D\preceq\Lambda N.
+\begin{gathered} (N+D)z=b+c,\quad N=N^T\succ0,\\[7pt] D=D^T\succeq0,\\[7pt] N+D\preceq\Lambda N. \end{gathered}
 $$
 
 Here $b,c$ are condensed loads, $N$ is the receiving operator and $D$ is the reference operator being approximated. Write $Q_M(x)=x^T Mx$. Assume an offline bound $Q_N(N^{-1}(P-D)u)\le\beta^2 Q_N(u)$ for all $u$. The [block certificate](../../DDM/Refresh.lean) can verify this inequality. It constrains a fixed linear comparator $P$. The neural prediction can be arbitrary.
@@ -20,7 +20,7 @@ Here $b,c$ are condensed loads, $N$ is the receiving operator and $D$ is the ref
 2. Let $h$ predict the reaction increment from $a$ to $x$. Form $v=N^{-1}(Nx-b+s+h)$. The true defect is $\delta=h-D(x-a)$. Use the two-term estimate from the one-anchor proof to test
 
 $$
-B=2\left[Q_N(N^{-1}(h-P(x-a)))+\beta^2 Q_N(x-a)\right]\le\eta^2 Q_N(v).
+\begin{aligned} B&=2\bigl[Q_N(N^{-1}(h-P(x-a)))\\[7pt] &\qquad+\beta^2 Q_N(x-a)\bigr]\\[7pt] &\le\eta^2 Q_N(v). \end{aligned}
 $$
 
 On rejection replace $v$ by the reference correction and set $\delta=0$. Either branch gives $Q_N(N^{-1}\delta)\le\eta^2Q_N(v)$. The accepted branch uses only stored responses. When $a=x$ and $h=0$ the bound vanishes.
@@ -37,8 +37,8 @@ The estimate concerns the fixed discrete interface energy. Changing the material
 At a fixed trace and fixed sample combination, put $r=N^{-1}(Nx-b+h_0)$ with $h_0=Da-c+P(x-a)$, $u=N^{-1}(h-P(x-a))$, $B_0=\beta^2 Q_N(x-a)$ and $t=\eta^2<2$. Now $v=r+u$. Completing the square gives
 
 ```math
-\begin{gathered}(2-t)\big[2(Q_N(u)+B_0)-t Q_N(r+u)\big]\\[0.7em]
-=Q_N((2-t)u-tr)+2(2-t)B_0-2tQ_N(r).\end{gathered}
+\begin{gathered} (2-t)\big[2(Q_N(u)+B_0)-t Q_N(r+u)\big]\\[7pt]
+=Q_N((2-t)u-tr)\\[7pt] {}+2(2-t)B_0-2tQ_N(r). \end{gathered}
 ```
 
 Since $N$ is invertible, every $u$ is realizable by some increment. In particular $u=tr/(2-t)$ attains the minimum. Existence of any passing increment is therefore equivalent to $(2-t)B_0\le t Q_N(r)$. The linear prediction has the sharper sufficient test $B_0\le t Q_N(r)$ by the offline bound alone. For $t\le 1$, the original two-term test can never admit a learned increment at a state where that sharper linear test fails. The two updates may lead to different subsequent states.

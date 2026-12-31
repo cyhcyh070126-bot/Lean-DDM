@@ -9,9 +9,9 @@ An interface can conserve discrete work while losing almost all of a displacemen
 Use the [quadratic cell construction](../Localization/README.md). The two triangle meshes have identical nodal positions, with zero values prescribed along the horizontal boundaries. The target uses rising diagonals. The source reverses selected diagonals. Let $A$ and $B$ be the target and source mass matrices and let $C$ contain the mixed products with target tests on the left. Set
 
 ```math
-T=A^{-1}C,\qquad R=B^{-1}C^\top,\qquad
-\beta=\min_{x\ne0}\frac{\|Tx\|_A}{\|x\|_B},\qquad
-\|x\|_B^2=x^\top Bx.
+\begin{aligned} T&=A^{-1}C,\quad R=B^{-1}C^\top,\\[7pt]
+\beta&=\min_{x\ne0}\frac{\|Tx\|_A}{\|x\|_B},\\[7pt]
+\|x\|_B^2&=x^\top Bx. \end{aligned}
 ```
 
 The two mass matrices must be real symmetric positive definite on the same finite, nonempty index set. The algebra below permits any real square $C$, including a singular one. In the projection example $\beta\le1$. For arbitrary $C$ that upper bound need not hold.
@@ -43,12 +43,12 @@ Suppose the only observation is $y=Tx+e$, with $`\|x\|_B\le1`$ and $`\|e\|_A\le\
 **Proposition 2.** The smallest possible uniform bound on the source error is
 
 ```math
+\begin{aligned}
 \min_D\ \sup_{\|x\|_B\le1,\ \|e\|_A\le\delta}
-  \|D(Tx+e)-x\|_B
+  \|D(Tx+e)-x\|_B\\[7pt]
 =\begin{cases}
 1 & \beta\le\delta,\\[0.55em]
-\delta/\beta & \beta>\delta.
-\end{cases}
+\delta/\beta & \beta>\delta. \end{cases} \end{aligned}
 ```
 
 This includes $\delta=\beta=0$. The unit ball is a substantive assumption. With an unbounded source and a nontrivial nullspace no finite guarantee of this kind is possible.

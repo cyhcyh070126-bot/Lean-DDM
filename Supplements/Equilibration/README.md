@@ -50,8 +50,8 @@ Choose $w$ as the nearest feasible field to $v$. Add $`\beta\|v-w\|_2^2`$ to all
 Project $Bz-g$ orthogonally onto $\ker C^T$, obtaining $d$. Then $`d^T(Bz-g)=\|d\|_2^2`$. Adding any local rigid mode leaves $d$ unchanged. The part removed is $Ct$, so subtract $Zt$ from $z$ to leave precisely the jump $d$. For balanced $z$ and a solution $u$,
 
 ```math
-d=0 \ \Longleftrightarrow\ \exists x\in\ker K:\ z-x\text{ solves the saddle problem}
-\ \Longleftrightarrow\ Q(z-u)=0 .
+\begin{gathered} d=0\\[7pt] \Longleftrightarrow\quad \exists x\in\ker K:\\[7pt]
+z-x\text{ solves the saddle problem}\\[7pt] \Longleftrightarrow\quad Q(z-u)=0 . \end{gathered}
 ```
 
 This is `projected_stop` and `projected_exact`. Report the rigid correction before exporting positions. A local Neumann representative may have a large raw jump at projected convergence.
@@ -61,8 +61,8 @@ This is `projected_stop` and `projected_exact`. Report the rigid correction befo
 Take a primal direction $x$ with $Bx=0$ and a dual direction $d$ with response $Ky=B^Td$. The projected direction above always admits such a response. The works and gains are
 
 ```math
-p=x^T(Kw-f),\qquad r=d^T(Bz-g),\qquad
-P=\frac{p^2}{Q(x)},\qquad D=\frac{r^2}{Q(y)} .
+\begin{aligned} p&=x^T(Kw-f),\quad r=d^T(Bz-g),\\[7pt]
+P&=\frac{p^2}{Q(x)},\\[7pt] D&=\frac{r^2}{Q(y)} . \end{aligned}
 ```
 
 Set the step and gain to zero for a zero curvature. In this case the corresponding work must vanish by the two pairing identities. The code uses Lean's total real division. For the projected direction, nonzero $d$ forces positive curvature by `projected_pos`.
@@ -90,15 +90,15 @@ Take a nonempty list of $m$ pairs $(x_i,y_i)$ with $Bx_i=0$ and $Ky_i=B^Td_i$. A
 The stability hypothesis is a decomposition of every $e$ modulo $\ker K$,
 
 ```math
-Ke=K\sum_i(a_i x_i+b_i y_i),\qquad
-\sum_i(a_i^2 Q(x_i)+b_i^2 Q(y_i))\le C_s Q(e),\quad C_s\ge1 .
+\begin{gathered} Ke=K\sum_i(a_i x_i+b_i y_i),\\[7pt]
+\sum_i(a_i^2 Q(x_i)+b_i^2 Q(y_i))\le C_s Q(e),\\[7pt] C_s\ge1 . \end{gathered}
 ```
 
 Use $e=w-z$. Its works against $Kx_i,Ky_i$ are $p_i,-r_i$. Apply $2C_s a p\le a^2 k + C_s^2 p^2/k$ to each work with its signed coefficient and curvature. Summation gives $Q(e)\le C_s\sum_i(P_i+D_i)$. The maximum dominates the average, so `pair_convergence` proves
 
 ```math
-G_n\le\left(1-\frac{1}{m C_s}\right)^nG_0,\qquad
-E_{p,n}\to0,\qquad E_{d,n}\to0 .
+\begin{gathered} G_n\le\left(1-\frac{1}{m C_s}\right)^nG_0,\\[7pt]
+E_{p,n}\to0,\quad E_{d,n}\to0 . \end{gathered}
 ```
 
 These are energy limits. The dual representatives still require the rigid adjustment described above. Searching the whole list may cost more than one update.
@@ -106,9 +106,9 @@ These are energy limits. The dual representatives still require the rigid adjust
 **How to supply the constant.** Check the following finite matrix equality using trial columns $a_i^\star,b_i^\star$. It implies the stability hypothesis for every $e$, without running the iteration.
 
 ```math
-\begin{gathered}K=\sum_i\left[(Kx_i)(Ka_i^\star)^T+(Ky_i)(Kb_i^\star)^T\right],
-\\[0.95em]
-C_s=\max\left\{1,\sum_i[Q(a_i^\star)Q(x_i)+Q(b_i^\star)Q(y_i)]\right\}.\end{gathered}
+\begin{gathered} K=\sum_i\left[(Kx_i)(Ka_i^\star)^T+(Ky_i)(Kb_i^\star)^T\right],\\[7pt]
+C_s=\max\left\{1,\sum_i\left[\begin{gathered} Q(a_i^\star)Q(x_i)\\[3pt]{}+Q(b_i^\star)Q(y_i)\end{gathered}\right]\right\}.
+\end{gathered}
 ```
 
 Indeed, multiply by $e$ and choose its pairings with the two starred columns as coefficients. Cauchy–Schwarz bounds each squared coefficient, proving `frame_bound`. The combined result is `frame_convergence`. This sufficient constant can be very conservative. It need not be independent of the mesh or the material contrast.
@@ -118,9 +118,9 @@ Indeed, multiply by $e$ and choose its pairings with the two starred columns as 
 Each body has three strips of unit width. The plane strain rectangle is $[0,3]\times[0,2]$ with 12 linear triangles. The solid is $[0,3]\times[0,1]^2$ with 18 linear tetrahedra. Split each unit cell along the coordinate permutations. Clamp $x=0$, apply constant traction $(1,1/3)$ or $(1,1/3,-1/5)$ at $x=3$ and leave the remaining faces free. Coordinates and loads use dimensionless units. In each strip both Lamé coefficients equal the listed modulus. The element bilinear form is the volume times
 
 ```math
-m_j\big[\mathrm{tr}\,\varepsilon(v)\mathrm{tr}\,\varepsilon(w)
-       +2\varepsilon(v):\varepsilon(w)\big],\qquad
-\varepsilon(v)=(\nabla v+\nabla v^T)/2 .
+\begin{gathered} m_j\big[\mathrm{tr}\,\varepsilon(v)\mathrm{tr}\,\varepsilon(w)
+       +2\varepsilon(v):\varepsilon(w)\big],\\[7pt]
+\varepsilon(v)=(\nabla v+\nabla v^T)/2 . \end{gathered}
 ```
 
 The program assembles the whole mesh and the three independent pieces separately using the same element routine. It checks $R^TKR=A$, $R^Tf=b$, $BR=0$, positive pivots in the global factorization and the equilibrium of the lifted reference $u=RA^{-1}b$. The two floating strips supply 6 rigid degrees of freedom in 2D and 12 in 3D. The assembled and broken dimensions are 18 and 30 in 2D, 36 and 60 in 3D. For these meshes $B$ has independent rows and $C=BZ$ has independent columns. The program uses ordinary inverses only for invertible matrices. The theory permits rank deficiencies.

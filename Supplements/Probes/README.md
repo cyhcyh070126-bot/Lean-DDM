@@ -31,8 +31,8 @@ For a posterior interval $[L,U]$ let $a=L^{-1}f$, $b=U^{-1}f$ and $\Delta=f(a-b)
 Given $y=Av$, put $p=y-Lv$, $s=Uv-y$ and define the update for a functional $p$ by
 
 ```math
-R_v(p)(x,g)=\frac{p(x)p(g)}{p(v)},\qquad
-L'=L+R_v(p),\qquad U'=U-R_v(s).
+\begin{gathered} R_v(p)(x,g)=\frac{p(x)p(g)}{p(v)},\\[7pt]
+L'=L+R_v(p),\\[7pt] U'=U-R_v(s). \end{gathered}
 ```
 
 The zero functional contributes zero. A negative pivot or a zero pivot with a nonzero column is infeasible. Both pivots must pass and $U'-L'$ must be positive semidefinite. These conditions are also sufficient. For a true column, the Cauchy–Schwarz inequality for $A-L$ gives $R_v(p)\preceq A-L$. The upper gap gives the other inequality. Conversely both updated endpoints have the measured column. Every intermediate form must have that column because a positive form with zero energy in one direction annihilates that direction.
@@ -55,8 +55,8 @@ The upper and lower ends are both attained. Cauchy–Schwarz bounds the contribu
 For a positive form $D$ define its short along $v$ by $D_{/v}=D-R_v(Dv)$. It is the greatest positive form below $D$ that kills $v$. If $P=A-L$, $Q=U-A$, $\alpha=P[v]$, $\beta=Q[v]$, the measured width matrix is the sum of the shorts of $P$ and $Q$. The difference from the worst possible width in direction $w$ is
 
 ```math
-D_{/v}[w]-(U'-L')[w]
-=\frac{(\beta P(v,w)-\alpha Q(v,w))^2}{\alpha\beta(\alpha+\beta)}.
+\begin{gathered} D_{/v}[w]-(U'-L')[w]\\[7pt]
+=\frac{(\beta P(v,w)-\alpha Q(v,w))^2}{\alpha\beta(\alpha+\beta)}. \end{gathered}
 ```
 
 For a zero pivot the difference is zero. The midpoint column realizes the worst remaining gap in every direction. Shorting preserves order, so subsequent fixed probes preserve this domination. Follow a successful adaptive policy down the midpoint branch and freeze that sequence of probes. It meets the same simultaneous tolerances for all prescribed mixed works. See [`short_greatest`](ReactionForms.lean#L114), [`Fits.observed_gain`](ProbeGain.lean#L109) and [`no_adaptive_gain`](ProbePolicy.lean#L120).
@@ -86,13 +86,13 @@ In particular $c$ is the unique minimax solution. The witness may depend on $x$.
 Define $K=(1+t)^2L-(1-t)^2U$, $y_0=((1+t)a+(1-t)b)/2$, $z=y-y_0$ and
 
 ```math
-p=2ta+(1+t)z,\qquad s=2tb+(t-1)z.
+\begin{gathered} p=2ta+(1+t)z,\\[7pt] s=2tb+(t-1)z. \end{gathered}
 ```
 
 Expanding the three forms and using $La=Ub=Ay=f$ gives [`energy_identity`](EnergyBalance.lean#L72).
 
 ```math
-4t\big(B_0-E_A(c)\big)=K[z]+(A-L)[p]+(U-A)[s].
+\begin{gathered} 4t\big(B_0-E_A(c)\big)\\[7pt] =K[z]+(A-L)[p]+(U-A)[s]. \end{gathered}
 ```
 
 Each term is nonnegative because $K=(1-t)^2(q^2L-U)$. The proof uses no commutation assumption.
@@ -108,9 +108,9 @@ Let $A=L+R_s(Ds)$. Then $(A-L)p=0$ and $(U-A)s=0$. The two equalities give $A(y_
 With $L=I$, $U=\mathrm{diag}(3,9)$ and $f=e_1$, the center is $c=(1/2,0)$. The endpoint losses are $1/4$ and $1/12$. An admissible coupled stiffness and its equilibrium are
 
 ```math
-A=\begin{pmatrix}2&-2\\-2&5\end{pmatrix},
-\qquad y=\begin{pmatrix}5/6\\1/3\end{pmatrix},
-\qquad E_A(c)=1/3.
+\begin{aligned} A&=\begin{pmatrix}2&-2\\-2&5\end{pmatrix},\\[7pt]
+y&=\begin{pmatrix}5/6\\1/3\end{pmatrix},\\[7pt]
+E_A(c)&=1/3. \end{aligned}
 ```
 
 A squared tolerance of $1/4$ passes at both endpoints and fails at $A$. The true worst case is $1/3$. Measuring the **unloaded** second coordinate at this $A$ collapses the whole interval. These fractions are checked by [`Pair.optimal`](CoupledExample.lean#L70), [`Pair.endpoint_trap`](CoupledExample.lean#L90) and [`Pair.one_column`](CoupledExample.lean#L99).
@@ -138,13 +138,13 @@ An iterate from a Schwarz sweep, a quasi-Newton update or a neural operator will
 For any equilibrium $Ay=f$ and any test $v$, expand the difference of the two energies.
 
 ```math
-A(x+v,x-v)-2f(x-v)=E_A(x)-E_A(v).
+\begin{gathered} A(x+v,x-v)-2f(x-v)\\[7pt] =E_A(x)-E_A(v). \end{gathered}
 ```
 
 The right side has maximum $E_A(x)$, attained at $v=y$. Thus to certify $E_A(x)\le \varepsilon$ for **all** compatible operators, it is necessary and sufficient to have
 
 ```math
-m(x+v,x-v)+\rho(x+v,x-v)-2f(x-v)\le\varepsilon\quad\text{for every }v.
+\begin{aligned} &m(x+v,x-v)+\rho(x+v,x-v)\\[7pt] &\quad-2f(x-v)\le\varepsilon\quad\text{for every }v. \end{aligned}
 ```
 
 Here $m,\rho$ use the mixed work formula above. The maximizing completion can depend on the test. The quantifiers commute because both are universal. Existence of equilibria is needed for the converse. See [`potential_gap`](TrialEnergy.lean#L17), [`trial_iff`](TrialEnergy.lean#L41) and [`finite_trial`](LocalAssembly.lean#L16).
@@ -162,7 +162,7 @@ P_r(x)=\frac{H[x]+K[z]}{1-r^2}-2f(x).
 The following identity gives a sufficient bound, including singular $K$ when the equation is consistent.
 
 ```math
-(1-r^2)(P_r(x)-E_A(x))=K[z-y]+(A-L)[y-rx]+(U-A)[x-ry].
+\begin{aligned} &(1-r^2)(P_r(x)-E_A(x))\\[7pt] &\quad=K[z-y]+(A-L)[y-rx]\\[7pt] &\qquad+(U-A)[x-ry]. \end{aligned}
 ```
 
 If $D(z-rx,x-rz)=0$, splitting the gap by a rank-one form makes the last two terms vanish at $y=z$. The auxiliary equation implies equilibrium for this completion. See [`certificate_identity`](TrialBound.lean#L38), [`certified_trial`](TrialBound.lean#L49) and [`matched_trial`](TrialBound.lean#L69). The matching condition is a hypothesis. Existence of a matching pair for every trial is left open here.
@@ -172,7 +172,7 @@ If $D(z-rx,x-rz)=0$, splitting the gap by a rank-one form makes the last two ter
 Measure $Ax$ and update both bounds. Reuse $L,U$ for the new endpoints. Now $Lx=Ux=Ax$, so only the compliance term in $E_A(x)=A[x]-2f(x)+C_A$ varies. By inverse order,
 
 ```math
-E_U(x)\le E_A(x)\le E_L(x),\qquad E_L(x)-E_U(x)=\Delta .
+\begin{gathered} E_U(x)\le E_A(x)\le E_L(x),\\[7pt] E_L(x)-E_U(x)=\Delta . \end{gathered}
 ```
 
 Both bounds are attained. **Accept** if $E_L(x)\le\varepsilon$. **Reject** if $E_U(x)>\varepsilon$. Otherwise, admissible completions give opposite decisions. Checking the upper error needs only the lower stiffness solve. See [`stopped_band`](StoppingBand.lean#L23) and [`stop_iff`](StoppingBand.lean#L37). The [nonmatching FE experiment](../../Experiments/ReactionBounds/README.md) tests a frozen neural trace and a corrected trace separately. Only the frozen trace has been queried.
@@ -188,7 +188,7 @@ d\le t^2\Delta,\qquad t=\frac{q-1}{q+1}.
 To see the source of the square, let $r=f-Gc=f-Hc$, $g=G^{-1}[r]$, $h=H^{-1}[r]$. Expanding at $c$ gives $d=g-h$. The positive inverse differences $J_1=L^{-1}-G^{-1}$ and $J_2=H^{-1}-U^{-1}$ remove width $s=J_1[f]+J_2[f]=\Delta-d$. The formula for $c$ implies $g+qh=-J_1(f,r)+qJ_2(f,r)$. Cauchy–Schwarz on the direct sum followed by $L^{-1}\preceq q^2 U^{-1}$ gives
 
 ```math
-(g+qh)^2\le s(J_1[r]+q^2J_2[r])\le s(q^2h-g).
+\begin{aligned} (g+qh)^2&\le s(J_1[r]+q^2J_2[r])\\[7pt] &\le s(q^2h-g). \end{aligned}
 ```
 
 The difference between $(q-1)^2(g+qh)^2$ and $4q(q^2h-g)(g-h)$ equals $(q+1)^2(g-qh)^2$. For $d>0$ this yields $4qd\le (q-1)^2s$, as required. The case $d=0$ is immediate. No common eigenbasis is needed.
@@ -206,8 +206,8 @@ These are bounds on uncertainty after obtaining exact columns. They include neit
 For $L=I$, $U=q^2I$, $f=e_1$, put $z=\sqrt{q/2}$ and $d_0=(q-1)z$. At $c=e_1/q$ the following two matrices return the same reaction.
 
 ```math
-G_2=\begin{pmatrix}q&d_0\\d_0&1+q(q-1)/2\end{pmatrix},\qquad
-H_2=\begin{pmatrix}q&d_0\\d_0&q^2-(q-1)/2\end{pmatrix}.
+\begin{aligned} G_2&=\begin{pmatrix}q&d_0\\d_0&1+q(q-1)/2\end{pmatrix},\\[7pt]
+H_2&=\begin{pmatrix}q&d_0\\d_0&q^2-(q-1)/2\end{pmatrix}. \end{aligned}
 ```
 
 The changes from the outer endpoints are rank one. The remaining gap is diagonal with second entry $(q^2-1)/2$. Solving the two systems gives exactly $t^2(1-q^{-2})$. See [`Pair.cuts`](RateExample.lean#L75) and [`Pair.sharp_rate`](RateExample.lean#L136). This proves one-step sharpness for every $q>1$. A [separate adversarial construction](Adaptive.md#separation-in-compliance) addresses the successive steps.
@@ -219,12 +219,12 @@ Fix $B\succ0$, $f=Ba$, $q>1$, and the entire prior $[B,q^2B]$ in real finite dim
 [`One.one_query`](OneQuery.lean#L81) gives the exact threshold and [`One.optimal_iff`](OneQuery.lean#L92) identifies all optimizers.
 
 ```math
-\begin{aligned}
-\exists w\ \text{resolving }\delta
-&\iff t^2(1-q^{-2})f(a)\le\delta,\\[0.7em]
-w\ \text{resolves }t^2(1-q^{-2})f(a)
-&\iff a\in\mathrm{span}\{w\}.
-\end{aligned}
+\begin{gathered}
+\exists w\ \text{resolving }\delta\\[7pt]
+\iff t^2(1-q^{-2})f(a)\le\delta,\\[7pt]
+w\ \text{resolves }t^2(1-q^{-2})f(a)\\[7pt]
+\iff a\in\mathrm{span}\{w\}.
+\end{gathered}
 ```
 
 For the upper bound, $c=a/q$. Any two systems giving the same response lie between the same updated bounds. Apply the one-step theorem to these bounds. Nonzero rescaling preserves the information. See [`One.resolves_center`](OneQuery.lean#L15) and [`One.on_ray`](OneQuery.lean#L29).
@@ -238,8 +238,8 @@ G=C+J^\top G_2J,\qquad H=q^2 C+J^\top H_2J .
 Both lie in the prior and their columns at $w$ coincide. Write $s=f(d)$ and $p=a-sd$. On the plane the load is $(s,0)$. Off the plane the two solutions are $p$ and $q^{-2}p$. Therefore
 
 ```math
-C_G-C_H=(1-q^{-2})\big(t^2s^2+B[p]\big)
-=t^2(1-q^{-2})f(a)+(1-q^{-2})(1-t^2)B[p].
+\begin{aligned} C_G-C_H&=(1-q^{-2})\big(t^2s^2+B[p]\big)\\[7pt]
+&=t^2(1-q^{-2})f(a)\\[7pt] &\quad+(1-q^{-2})(1-t^2)B[p]. \end{aligned}
 ```
 
 A nonzero transverse component makes the guarantee strictly worse. The zero query leaves the whole prior width. If $f=0$, every query is optimal. See [`One.hidden`](ProbePlane.lean#L32), [`One.plane_order`](HiddenPair.lean#L47), [`One.exact_separation`](OneLower.lean#L42), [`One.plane_lower`](OneLower.lean#L55) and [`One.idle`](OneLower.lean#L79). For $q=2$ the optimal fraction of the original width is $1/9$. With $B=I$ and unit load, the lower bound on this fraction rises to $5/9$ for a query making a $45^\circ$ angle with the load.

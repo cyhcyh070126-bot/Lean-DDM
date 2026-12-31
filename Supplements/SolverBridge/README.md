@@ -23,7 +23,7 @@ The first question has a negative answer with only a uniform absolute error boun
 **Exact sweep.** For a patch solver $P$ and step $w$, add the two zero-extended corrections. With $w=1/2$ the resulting map is
 
 $$
-F_P(x,y,z)=\left(\frac{x+P_1(z)}2,\frac{P_2(z)+P_2(x)}2,\frac{z+P_1(x)}2\right).
+\begin{aligned} F_P(x,y,z)=\biggl(&\frac{x+P_1(z)}2,\\[7pt] &\frac{P_2(z)+P_2(x)}2,\\[7pt] &\frac{z+P_1(x)}2\biggr). \end{aligned}
 $$
 
 For $P=S$, the maximum absolute row sum is $8/15$. In the maximum norm the exact map is a contraction and preserves zero.
@@ -31,7 +31,7 @@ For $P=S$, the maximum absolute row sum is $8/15$. In the maximum norm the exact
 **Shared replacement.** Given any error budget $c>0$, set $h=c/2$ and $H(t)=\max(0,t)-\max(0,t-h)$. Define
 
 $$
-\widetilde S(t)=S(t)+\left(2h-\frac{46}{15}H(t),-\frac4{15}H(t)\right).
+\begin{gathered} \widetilde S(t)\\[7pt] =S(t)+\left(2h-\frac{46}{15}H(t),-\frac4{15}H(t)\right). \end{gathered}
 $$
 
 The perturbation uses two ReLU terms and a bias. Its maximum norm is at most $2h$ for **every** real datum. The update is stationary and continuous. For every $0\le s\le h$,
@@ -70,8 +70,8 @@ $$
 Eliminating the two interiors gives $(N+D)z=f$, with $N$ positive definite and $D$ positive semidefinite. Write $Q_N(v)=v^\top Nv$, $T=N^{-1}(N+D)$ and $r=N^{-1}((N+D)x-f)$. Let $a,b$ be the extreme generalized eigenvalues of $(N+D,N)$, so $1\le a\le b$. Set
 
 ```math
-\omega=\frac2{a+b},\quad B=\omega T,\quad
-\rho=\frac{b-a}{b+a},\qquad Q_N(r-p)\le d\,Q_N(r).
+\begin{gathered} \omega=\frac2{a+b},\\[7pt] B=\omega T,\\[7pt]
+\rho=\frac{b-a}{b+a},\\[7pt] Q_N(r-p)\le d\,Q_N(r). \end{gathered}
 ```
 
 The proposal $p$ can depend on the current iterate. A trial update $x-t\omega p$ has preconditioned residual $r-tBp$. [LineFit.sharp](LineFit.lean) proves the following equivalence for fixed $a,b$ and nonnegative $d$.
@@ -85,7 +85,7 @@ This is a worst-case statement about one search direction. For the relative **no
 **Sufficiency.** The [D–N endpoint estimate](../../DDM/SharpDN.lean) gives $Q_N(r-Br)\le\rho^2 Q_N(r)$. Use self-adjointness in the $N$ product and expand $Q_N(r-p-Br)\ge0$. For $m=1-\rho^2-d>0$ this gives
 
 $$
-2\langle r,Bp\rangle_N\ge mQ_N(r),\qquad Q_N(Bp)\le16Q_N(r).
+\begin{gathered} 2\langle r,Bp\rangle_N\ge mQ_N(r),\\[7pt] Q_N(Bp)\le16Q_N(r). \end{gathered}
 $$
 
 The second bound follows by applying $Q_N(y)\le 2Q_N(x)+2Q_N(x-y)$ twice. The trial $t=m/32$ yields $`q_*=1-m^2/64`$. This conservative factor establishes strict progress. Only the cutoff is sharp. The [line minimizer](LineFit.lean) is at least as good and also handles zero search images.

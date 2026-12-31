@@ -10,8 +10,8 @@ Let $E,F$ be the two spaces of retained unknowns, $U,V$ the two interface spaces
 
 ```math
 \begin{aligned}
-A&=\widetilde B_3^{(1)},&
-C&=(I+D_1 B_{33})^{-1}[D_1,\,-A_{34}],\\[0.7em] B&=\widetilde B_1^{(2)},&
+A&=\widetilde B_3^{(1)},\\[7pt]
+C&=(I+D_1 B_{33})^{-1}[D_1,\,-A_{34}],\\[0.7em] B&=\widetilde B_1^{(2)},\\[7pt]
 D&=(I+D_2 B_{11})^{-1}[-A_{21},\,D_2].
 \end{aligned}
 ```
@@ -19,7 +19,7 @@ D&=(I+D_2 B_{11})^{-1}[-A_{21},\,D_2].
 Here $A:U\to E$, $B:V\to F$, $C:F\to U$ and $D:E\to V$. Our $A$ denotes a lift. The global linear system will be denoted by $H$. The interface factors in (3.16) are exactly $CB$ and $DA$ in this notation. For any four such maps, let
 
 ```math
-T(x,y)=(ACy,BDx),\qquad P=\lVert CB\rVert\lVert DA\rVert .
+\begin{aligned} T(x,y)&=(ACy,BDx),\\[7pt] P&=\lVert CB\rVert\lVert DA\rVert . \end{aligned}
 ```
 
 Take a nonzero eigenvalue $\lambda$ and an eigenvector $(x,y)$. Set $u=Cy$ and $v=Dx$. Then $\lambda u=CBv$ and $\lambda v=DAu$. Neither interface vector vanishes, since otherwise both retained components vanish. Multiply the two norm inequalities and cancel their positive norms. This gives
@@ -38,9 +38,9 @@ The zero eigenvalue satisfies the same bound. In finite dimensions $\rho(T^2)=\r
 For the one-dimensional Poisson equation use $L$ for **total length**, with subdomains $[0,a]$ and $[b,L]$, where $0<b<a<L$. Take a continuous load and prescribed exterior values. Subtracting the global solution cancels the load, so the local errors are affine. Order the two incoming errors by their locations $(a,b)$. Evaluating the left error at $b$ and the right error at $a$ gives
 
 ```math
-\alpha=\frac{L-a}{L-b},\qquad \beta=\frac{b}{a},\qquad
-J=\begin{pmatrix}0&\alpha\\ \beta&0\end{pmatrix},\qquad
-J^2=\alpha\beta I.
+\begin{aligned} \alpha&=\frac{L-a}{L-b},\\[7pt] \beta&=\frac{b}{a},\\[7pt]
+J&=\begin{pmatrix}0&\alpha\\ \beta&0\end{pmatrix},\\[7pt]
+J^2&=\alpha\beta I. \end{aligned}
 ```
 
 | What is counted | Effect on the error | Lean derivation |
@@ -88,8 +88,8 @@ Keep the two solves and the exchange sites fixed. Only the choice of retained va
 **Proposition.** Write $q=b(L-a)/(a(L-b))$. The induced maximum norm is
 
 ```math
-G(m)=\lVert T_m^2\rVert_\infty
-=q\max\left\{\frac{m}{b},\frac{L-1-m}{L-a}\right\}.
+\begin{aligned} G(m)&=\lVert T_m^2\rVert_\infty\\[7pt]
+&=q\max\left\{\frac{m}{b},\frac{L-1-m}{L-a}\right\}. \end{aligned}
 ```
 
 An optimal integer cut belongs to the two candidates immediately below and above the crossing, including the crossing itself if integral.
@@ -115,8 +115,8 @@ q\frac{j}{b} e_b & 1\le j\le m,\\[0.75em] q\frac{L-j}{L-a} e_a & m\lt j\lt L.
 For unit maximum norm the largest possible absolute entries on the two sides occur at $m$ and $m+1$. Taking $e_a=e_b=1$ and zero elsewhere attains both bounds. The first term in the maximum increases and the second decreases. They agree at $x$. Both candidates are admissible since
 
 ```math
-x-b=\frac{b(a-b-1)}{L-a+b}\ge 0,\qquad
-a-1-x=\frac{(L-a)(a-b-1)}{L-a+b}\ge 0.
+\begin{aligned} x-b&=\frac{b(a-b-1)}{L-a+b}\ge 0,\\[7pt]
+a-1-x&=\frac{(L-a)(a-b-1)}{L-a+b}\ge 0. \end{aligned}
 ```
 
 On either side, moving toward the crossing reduces the larger term. Comparing the two candidates proves the claim.
@@ -311,7 +311,7 @@ Te=(e_4/4,e_4/2,e_1/2,e_1/4)^\top .
 Here $C$ selects the last point of the right pair, $D$ the first point of the left pair. The lifts are $A=(1/4,1/2)^\top$ and $B=(1/2,1/4)^\top$. Both interface factors equal multiplication by $1/4$. Thus the product of their norms is $1/16$. Yet $T(1,2,2,1)^\top=(1,2,2,1)^\top/4$. The upper bound is attained, so
 
 ```math
-\rho(T)=1/4>1/16=P,\qquad \rho(T^2)=1/16.
+\begin{aligned} \rho(T)&=1/4>1/16=P,\\[7pt] \rho(T^2)&=1/16. \end{aligned}
 ```
 
 This rules out a general one-update bound by the product in (3.16). The estimate in the proof works for a pair of updates. The example makes no claim about the authors' intent, parameter selection or speedups elsewhere in the paper.

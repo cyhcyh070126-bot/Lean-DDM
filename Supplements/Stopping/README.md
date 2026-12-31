@@ -28,8 +28,8 @@ The threshold is a retrospective diagnostic. It uses the exact reference norm fo
 For $\widehat d(x)$ the learned reaction, define $p=(N+D)x-f$ and $\widehat p=Nx+\widehat d(x)-f$. Then
 
 $$
-\widehat p-p=\widehat d(x)-Dx,\qquad
-x^+-x=-\omega N^{-1}\widehat p .
+\begin{aligned} \widehat p-p&=\widehat d(x)-Dx,\\[7pt]
+x^+-x&=-\omega N^{-1}\widehat p . \end{aligned}
 $$
 
 A small update measures a scaled, preconditioned balance in the learned equation. Estimating the true balance also requires control of the reaction defect. At the first crossing of seed 617, $`\|\widehat p\|_2/\|f\|_2=6.13\times10^{-8}`$ and $`\|p\|_2/\|f\|_2=0.0144065`$. The relative reaction defect is $0.0144065$ to the same precision. Step 32 changes the learned balance to roundoff scale while the true imbalance persists.
@@ -37,8 +37,8 @@ A small update measures a scaled, preconditioned balance in the learned equation
 For a quantitative cross-check, recover both interior fields using the **exact FE harmonic extensions** at $x$. Let these fields, with the common trace included, be $u_i(x)$ and write $K_i$ for each stiffness matrix. With symmetric positive definite blocks as in [`DDM.FieldsDN.full_error`](../../Supplements/SolverBridge/FieldsDN.lean#L49), the two energy contributions obey
 
 ```math
-\sum_i \|u_i(x)-u_i(z)\|_{K_i}^2
-= (x-z)^\top(N+D)(x-z)\le p^\top N^{-1}p.
+\begin{gathered} \sum_i\|u_i(x)-u_i(z)\|_{K_i}^2\\[7pt]
+=(x-z)^\top(N+D)(x-z)\\[7pt] \le p^\top N^{-1}p. \end{gathered}
 ```
 
 [The numerical audit](study.py) independently evaluates the left side on both local stiffness matrices and the right side by solving with $N$. At the first crossing for seed 617 they are $0.00101858$ and $0.00248670$ respectively. These are unnormalized squared quantities. The same inequality is checked at every recorded raw step for all ten fits. The Lean theorem covers the conditional linear algebra. The floating-point arrays and training runs are numerical evidence.

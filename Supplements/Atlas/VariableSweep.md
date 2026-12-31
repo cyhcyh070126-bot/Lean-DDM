@@ -11,9 +11,9 @@ Let $V$ be a real Hilbert space with fixed closed, orthogonally projectable subs
 For a current error $x_n$ relative to the target, define $y_0=x_n$, $y_r=J_r y_{r-1}+e_{n,r}$ and $x_{n+1}=y_m$. The empty product is the identity. Induction on the visit list gives `expansion`.
 
 $$
-S_n=J_m\cdots J_1,\qquad
-D_n=\sum_{r=1}^m J_m\cdots J_{r+1}e_{n,r},\qquad
-x_{n+1}=S_nx_n+D_n.
+\begin{gathered} S_n=J_m\cdots J_1,\\[7pt]
+D_n=\sum_{r=1}^m J_m\cdots J_{r+1}e_{n,r},\\[7pt]
+x_{n+1}=S_nx_n+D_n. \end{gathered}
 $$
 
 The Lean statement uses two assumptions from `DDM.InexactXZ` in the [classical source](../../README.md).
@@ -22,8 +22,8 @@ The Lean statement uses two assumptions from `DDM.InexactXZ` in the [classical s
 2. `Budget` supplies **one finite $C\geq1$ for all sweeps**. For each $u$ one can choose $z_r\in W_{i_r}$ and states $u_1=u$, $u_{m+1}=0$ such that
 
 ```math
-u_r=(I-K_rJ_r)z_r+K_ru_{r+1},\qquad
-\sum_{r=1}^m(\|z_r\|^2-\|J_rz_r\|^2)\leq C\|u\|^2.
+\begin{gathered} u_r=(I-K_rJ_r)z_r+K_ru_{r+1},\\[7pt]
+\sum_{r=1}^m(\|z_r\|^2-\|J_rz_r\|^2)\leq C\|u\|^2. \end{gathered}
 ```
 
 By `InexactXZ.norm_iff` the budget bounds $`\|S_n\|`$ by $q=\sqrt{1-1/C}<1$. Under these hypotheses `limit_iff` proves

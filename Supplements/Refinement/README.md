@@ -60,7 +60,7 @@ For ordered triangle values $(a,b,c,ab,bc,ca)$, the mean product uses the matrix
 At adjacent rows of a given cell take amplitudes $x,y$. Assign source nodal coefficients
 
 ```math
-w(x,y)=(x,x,y,y,-x/2,-(x+y)/4,-y/2,-(x+y)/4,(x+y)/2).
+\begin{aligned} w(x,y)=\bigl(&x,x,y,y,-x/2,\\[7pt] &-(x+y)/4,-y/2,\\[7pt] &-(x+y)/4,\\[7pt] &(x+y)/2\bigr). \end{aligned}
 ```
 
 For the local mass matrices $A_0,B_0,C_0$, [the cell split](#crossedcell-graph) gives the following exact identities with $`32p^\top=(-12,0,12,0,7,-11,-7,11,0)`$.
@@ -68,7 +68,7 @@ For the local mass matrices $A_0,B_0,C_0$, [the cell split](#crossedcell-graph) 
 ```math
 \begin{aligned}
 v^\top C_0 w &= \frac{y(v_d-v_c)-x(v_a-v_b)}{60}
-             +(y-x)v^\top A_0 p,\\[0.95em]
+             \\[5pt]&\quad+(y-x)v^\top A_0 p,\\[0.95em]
 p^\top A_0 p &=17/960,\\[0.95em]
 w^\top B_0 w &=x^2/12+xy/30+y^2/12 .
 \end{aligned}
@@ -77,8 +77,8 @@ w^\top B_0 w &=x^2/12+xy/30+y^2/12 .
 Set $a_j=j(N-j)$ and put $w(a_j,a_{j+1})$ in every cell of row $j$. Neighbouring cells agree along shared edges. Both end traces vanish, including edge midpoints. The first term telescopes up each column for any continuous target test because the top vertices of one cell are the bottom vertices of the next. By [AxialWave](#axialwave-graph),
 
 ```math
-\sum_{j=0}^{N-1}(a_{j+1}-a_j)^2=\frac{N(N^2-1)}3,\qquad
-q^\top Bq=\frac{LN(N^2-1)(6N^2+1)}{900}.
+\begin{gathered} \sum_{j=0}^{N-1}(a_{j+1}-a_j)^2=\frac{N(N^2-1)}3,\\[7pt]
+q^\top Bq=\frac{LN(N^2-1)(6N^2+1)}{900}. \end{gathered}
 ```
 
 Sum the nonnegative target masses of $v-s(a_{j+1}-a_j)p$ cell by cell for arbitrary real $s$. Continuity of the shifted local test is unnecessary. This gives a nonnegative quadratic in $s$ with coefficients $v^\top Av$, $-2v^\top Cq$ and $17LN(N^2-1)/2880$. Minimize the quadratic and divide by the positive trial mass to obtain the displayed upper bound. [CrossedTrace.no_uniform](#crossedtrace-graph) rules out **every** fixed positive lower bound for all sufficiently many rows, independently of the number of columns.
@@ -88,10 +88,10 @@ Sum the nonnegative target masses of $v-s(a_{j+1}-a_j)p$ cell by cell for arbitr
 The previous bound works for arbitrary aspect ratios of the **array**. On an $N$ by $N$ array the axial witness is more strongly attenuated than that estimate suggests. Let $v_{ij}$ be vertex test values and $h_{ij}$ the midpoint values on vertical edges. Put $\delta_j=a_{j+1}-a_j$ and $D=\sum_j\delta_j^2=N(N^2-1)/3$. When both tests and trials vanish at the two horizontal ends, [Cancellation.twice](#cancellation-graph) gives
 
 ```math
-120v^\top Cq =
-2\sum_{i,j=0}^{N-1}v_{i+1,j}
-+\sum_{j=0}^{N-1}\delta_j
-\left[(v_{Nj}-2h_{Nj})-(v_{0j}-2h_{0j})\right].
+\begin{aligned}
+&120v^\top Cq=2\sum_{i,j=0}^{N-1}v_{i+1,j}\\[7pt]
+&\quad+\sum_{j=0}^{N-1}\delta_j\bigl[(v_{Nj}-2h_{Nj})\\[7pt]
+&\qquad\qquad-(v_{0j}-2h_{0j})\bigr]. \end{aligned}
 ```
 
 Indeed $120v^\top A_0p=v_c-v_a+2v_h-2v_f$ in local notation. Summation by parts uses $\delta_j-\delta_{j+1}=2$. The lateral boundary term survives. Set all test coefficients to zero except $h_{0j}=\delta_j$. This test has mass $4D/45$ and pairing $D/60$. Conversely Cauchy–Schwarz on the three sums and local nodal control give a squared pairing at most $3(N^2+D)v^\top Av/20$. For this **particular** axial trial, [SideEstimate.sandwich](#sideestimate-graph) proves the two sides of
@@ -103,7 +103,7 @@ Indeed $120v^\top A_0p=v_c-v_a+2v_h-2v_f$ in local notation. Summation by parts 
 This lower bound cannot be transferred to the infimum over trials. To see why, take $N\ge3$ and use the quartic sequence
 
 ```math
-w_i=i(i+1)(N-i)(N-1-i),\quad d_i=w_{i+1}-w_i,\quad k_i=d_{i-1}-d_i,\quad d_{-1}=0.
+\begin{aligned} w_i&=i(i+1)(N-i)(N-1-i),\\[7pt] d_i&=w_{i+1}-w_i,\\[7pt] k_i&=d_{i-1}-d_i,\quad d_{-1}=0. \end{aligned}
 ```
 
 Put $w_iw_j$ at each vertex, minus one half of the endpoint mean at each edge midpoint, and the mean of the four vertices at the centre. Denote this second trial by $Q$. Two consecutive zeros at each end of the extended sequence remove boundary terms in both directions. With $W=\sum_{i=0}^{N-1}w_i^2$ and $K=\sum_{i=0}^{N-1}k_i^2$, [Envelope](#envelope-graph) proves $W>0$, $N^4K\le1600W$ and $(\sum_i d_i^2)^2\le WK$. For example, with $F=N(N^2-1)(N^2-4)$, the exact sums are $\sum_i w_i=F/30$ and $K=4F/5$. The last inequality follows from $\sum_i d_i^2=\sum_i w_i k_i$.
@@ -111,10 +111,10 @@ Put $w_iw_j$ at each vertex, minus one half of the endpoint mean at each edge mi
 For any continuous test, including free-end tests, [Taper](#taper-graph) expands the mixed cell polynomial and cancels two flux differences. Inside the sum $v_a,\ldots,v_o$ are local coefficients of cell $(i,j)$.
 
 ```math
-\begin{aligned}
-720v^\top CQ&=\sum_{ij}\left[6w_i k_j v_b+6k_i w_j v_d+d_i d_j Z(v)\right],\\[0.95em]
-Z(v)&=3v_a-7v_b+15v_c-7v_d+4(v_e+v_f+v_g+v_h+v_o).
-\end{aligned}
+\begin{gathered} 720v^\top CQ\\[7pt]
+=\sum_{ij}\bigl[6w_i k_j v_b+6k_i w_j v_d+d_i d_j Z(v)\bigr],\\[7pt]
+Z(v)=3v_a-7v_b+15v_c-7v_d\\[7pt]
+{}+4(v_e+v_f+v_g+v_h+v_o). \end{gathered}
 ```
 
 The remaining terms are bounded by Cauchy–Schwarz and local mass estimates. [MixedBound](#mixedbound-graph) proves $(v^\top CQ)^2\le WK v^\top Av$ and $Q^\top BQ\ge W^2/180$. Consequently
@@ -137,7 +137,7 @@ The constant is conservative. This improves the asymptotic power and does not de
 The mixed form on a single cell has a nonnegative symmetric part with a one-dimensional kernel, as seen from the eight independent squared coordinates of the form in [TraceBlend](#traceblend-graph). Continuity makes it possible to control that kernel. Write $M=v^\top A_0 v$ and $Z=v^\top C_0v$ on one cell. An exact rational factorization gives
 
 ```math
-3M+(v_d-v_a)^2\le240Z+v_a^2,\qquad (v_d-v_a)^2\le240Z.
+\begin{gathered} 3M+(v_d-v_a)^2\le240Z+v_a^2,\\[7pt] (v_d-v_a)^2\le240Z. \end{gathered}
 ```
 
 The first inequality follows by expanding the nine squares in [Anchored.local_identity](#anchored-graph). The file `factor.py` reconstructs these squares by rational $LDL^\top$ factorization. Lean checks the identity with the displayed coefficients. The second inequality follows by grouping squares in [TraceBlend](#traceblend-graph). No numerical eigenvalue bound is used.
@@ -161,7 +161,7 @@ This resolves the power of $N$ for this grid and these spaces. The constants are
 Keep a fixed share $0<t\le1$ of nodal copying. Use the same essential boundary constraints on both sides. In common nodal ordering the transfer and dual action are
 
 ```math
-P_t=(1-t)A^{-1}C+tI,\qquad f_{\mathrm{source}}=P_t^\top f_{\mathrm{target}}.
+\begin{gathered} P_t=(1-t)A^{-1}C+tI,\\[7pt] f_{\mathrm{source}}=P_t^\top f_{\mathrm{target}}. \end{gathered}
 ```
 
 Use the transpose on **assembled load vectors**. If traction coefficients are supplied instead, integrate them against the target shapes first. Work preservation is the identity $(P_t q)^\top f=q^\top P_t^\top f$.
@@ -169,8 +169,8 @@ Use the transpose on **assembled load vectors**. If traction coefficients are su
 [TraceBlend](#traceblend-graph) certifies two local identities by exact sums of squares. They imply $q^\top C_0q\ge0$ and $q^\top B_0q\le4q^\top A_0q$. The first expression uses the same coefficients on the two different shape functions. It does not require symmetry of the cross-matrix. Summation gives the same inequalities on the assembled grid. Test with the trial coefficients themselves, which respect the same end constraints.
 
 ```math
-q^\top A P_t q\ge t q^\top Aq,\qquad
-\boxed{\quad\|P_t q\|_A\ge(t/2)\|q\|_B.\quad}
+\begin{gathered} q^\top A P_t q\ge t q^\top Aq,\\[7pt]
+\boxed{\|P_t q\|_A\ge(t/2)\|q\|_B.} \end{gathered}
 ```
 
 Lean proves the squared pairing bound and produces the admissible test. The norm form above follows by Cauchy–Schwarz. The result controls loss of information in these two spaces. It gives no optimal mixing parameter or universal PDE error estimate. Orthogonal projection also minimizes target mismatch. For any fixed trace, the extra squared mismatch of the blend equals $`t^2\|(I-P)q\|_A^2`$ by orthogonality in the target space. The cost of extra stability is therefore measurable.
@@ -187,9 +187,9 @@ The `waves.py` sweep uses $N=2,4,8,12,16,24,32,48,64,79$ and $L=\max(1,\mathrm{r
 Let $\beta_t$ be the pairing constant for the blended form $(1-t)C+tA$ on a square. [BlendRate](#blendrate-graph) gives the following bounds for all $0\le t\le1$ and $N\ge3$.
 
 ```math
-\boxed{\quad \frac{t}{2}+\frac{1-t}{160N^2}
-\le\beta_t\le
-\sqrt{8t^2+\frac{576000(1-t)^2}{N^4}} .\quad}
+\boxed{\begin{aligned}
+\frac{t}{2}+\frac{1-t}{160N^2}&\le\beta_t\\[7pt]
+&\le\sqrt{8t^2+\frac{576000(1-t)^2}{N^4}} . \end{aligned}}
 ```
 
 The lower bound adds the contributions on the same test. For the upper bound use the doubly tapered trial. Turning a cell twice restores its self-mass, hence $A\preceq4B$ as well. Expand the nonnegative target mass of $v-sQ$ and optimize in $s$ to obtain $(v^\top AQ)^2\le4(v^\top Av)(Q^\top BQ)$. Combine the two squared estimates with $(a+b)^2\le2(a^2+b^2)$.
@@ -236,9 +236,9 @@ The second assumption rules out a free zero-strain trace. It is a joint conditio
 
 ```math
 \begin{aligned}
-H_i&=-(G_i^\top G_i)^{-1}G_i^\top T_i,&
-D_i&=G_i H_i+T_i,\\[0.95em]
-K_0&=\sum_i D_i^\top D_i,&
+H_i&=-(G_i^\top G_i)^{-1}G_i^\top T_i,\\[7pt]
+D_i&=G_i H_i+T_i,\\[7pt]
+K_0&=\sum_i D_i^\top D_i,\\[7pt]
 R^\top K_0 R&=I,\qquad B_i=D_iR.
 \end{aligned}
 ```
@@ -267,9 +267,9 @@ It implies strong monotonicity with $m-r$ and Lipschitz continuity with $m+r$. T
 A useful family from [Directional](#directional-graph) is
 
 ```math
-\sigma(d)=(m-r)d+2r W^\top F(Wd+h)+b,\quad
-\|W\|\le1,\quad
-\|\Delta F\|^2\le\langle\Delta a,\Delta F\rangle .
+\begin{aligned} \sigma(d)&=(m-r)d\\[7pt] &\quad+2r W^\top F(Wd+h)+b,\\[7pt]
+\|W\|&\le1,\\[7pt]
+\|\Delta F\|^2&\le\langle\Delta a,\Delta F\rangle . \end{aligned}
 ```
 
 The last inequality is firm nonexpansiveness for inputs $a$. Pulling $F$ back by $W$ preserves it. Twice that pullback minus the identity has Lipschitz constant at most one. The positive part is one example. A separate family $md+rU^\top(Wd+h)+b$ with contractive $U,W$ can have a nonsymmetric tangent. There is no requirement that an arbitrary nonlinear stress law satisfy these bounds. Softening, uncontrolled contact changes and loss of ellipticity lie outside the result.
@@ -279,19 +279,19 @@ The last inequality is firm nonexpansiveness for inputs $a$. Pulling $F$ back by
 An exact local displacement solves $G_i^\top \sigma_i(d_i)=0$. Let $`y_*`$ denote the normalized trace solving the true force equation. Let $f$ be the external physical interface load, $f_0=R^\top f$. For an arbitrary learned or classical candidate choose stresses $p_i$ satisfying $G_i^\top p_i=0$. Define
 
 ```math
-\begin{aligned}
-e &= y-y_*, & v&=\sum_i B_i^\top p_i-f_0,\\[0.95em]
-d &= (d_i(y,u_i)-d_i^*)_i, &
-g&=(\sigma_i(d_i(y,u_i))-p_i)_i,\qquad s=(p_i-\sigma_i(d_i^*))_i .
-\end{aligned}
+\begin{aligned} e&=y-y_*,\\[7pt]
+v&=\sum_i B_i^\top p_i-f_0,\\[7pt]
+d&=(d_i(y,u_i)-d_i^*)_i,\\[7pt]
+g&=(\sigma_i(d_i(y,u_i))-p_i)_i,\\[7pt]
+s&=(p_i-\sigma_i(d_i^*))_i . \end{aligned}
 ```
 
 Here $d$ is the full weighted strain **error**. A balanced stress gives the physical reaction after the correct dual transfer, since $G_i^\top p_i=0$ removes the lift from $\sum_i B_i^\top p_i=R^\top\sum_i T_i^\top p_i$. Four relations make the argument work.
 
 ```math
-\|e\|\le\|d\|,\quad \|v\|\le\|s\|,\quad
-\langle d,s\rangle=\langle e,v\rangle,\quad
-\|s+g-md\|\le r\|d\|.
+\begin{gathered} \|e\|\le\|d\|,\\[7pt] \|v\|\le\|s\|,\\[7pt]
+\langle d,s\rangle=\langle e,v\rangle,\\[7pt]
+\|s+g-md\|\le r\|d\|. \end{gathered}
 ```
 
 The first follows from the orthogonal strain split. The second follows from the adjoint of the normalized stacked map. The third is discrete virtual work. The fourth is the block constitutive estimate. With exact local solutions $g=0$, expanding the last inequality gives the same centered estimate for the exact interface response using the first three relations. This proves existence and uniqueness for every load in [NeuralTrace](#neuraltrace-graph).
@@ -337,9 +337,9 @@ This is uniform contraction of **algebraic errors relative to each discrete solu
 For an arbitrary neural proposal, hold the trace fixed. Form $h_i=\sigma_i(d_i)$ and use the one reference factorization per subdomain to compute
 
 ```math
-(G_i^\top G_i)w_i=G_i^\top h_i,\qquad
-p_i=h_i-G_i w_i,\qquad
-u_i^+=u_i-w_i/m.
+\begin{gathered} (G_i^\top G_i)w_i=G_i^\top h_i,\\[7pt]
+p_i=h_i-G_i w_i,\\[7pt]
+u_i^+=u_i-w_i/m. \end{gathered}
 ```
 
 The new strain equals the old strain minus $g_i/m$. The previous $p_i$ remains an admissible balanced competitor at the next projection. The best-approximation property of the projection and the centered law yield $`\|g^+\|\le(r/m)\|g\|`$ in [LocalRepair](#localrepair-graph). This corrects compatible displacements and balances stresses together.
@@ -407,8 +407,8 @@ Use the preceding repaired field plus either the difference of two predictions o
 The acceleration step uses at most eight consecutive differences of normalized states and residuals. The least-squares coefficients $\alpha$ determine the step $s$ through
 
 ```math
-\|\Delta V\alpha-v\|_2=\min_a\|\Delta V a-v\|_2,\qquad
-s=\tfrac12 v+(\Delta Y-\tfrac12\Delta V)\alpha .
+\begin{gathered} \|\Delta V\alpha-v\|_2=\min_a\|\Delta V a-v\|_2,\\[7pt]
+s=\tfrac12 v+(\Delta Y-\tfrac12\Delta V)\alpha . \end{gathered}
 ```
 
 The numerical least-squares solve uses a relative singular cutoff of $10^{-8}$. We choose $\theta=0.95$. The prior rule checks the entire proposal. Clipping uses 24 bisections toward $v/2$. Rechecking evaluates a repaired candidate and applies the second test or the terminal certificate.
@@ -634,7 +634,7 @@ python-fe motif_plot.py
 
 `tube.py` downloads only the two meshes and the numeric checkpoint if absent, verifies their Git blob IDs and reads the array payload without executing pickle instructions. The original data and weights are not redistributed. The strip training commands regenerate all six sets of parameters. `mesh.py` and `style.py` are supporting imports.
 
-The numerical replay in a second directory started with only the extracted programs and the three checked input files. Of 26 JSON results, 23 matched byte for byte. For `bridge.json`, `restart.json` and `tube.json` every key and discrete count matched, with maximum $|a-b|/\max(1,|a|,|b|)<3.1\times10^{-12}$. All six SVG plots matched byte for byte on this machine. The programs also write 600 dpi PNGs and smaller previews. Floating-point order, library versions and fonts can change exact bytes on other systems.
+The numerical replay in a second directory started with only the extracted programs and the three checked input files. Of 26 JSON results, 23 matched byte for byte. For `bridge.json`, `restart.json` and `tube.json` every key and discrete count matched, with maximum $\frac{|a-b|}{\max(1,|a|,|b|)}\lt 3.1\times10^{-12}$. All six SVG plots matched byte for byte on this machine. The programs also write 600 dpi PNGs and smaller previews. Floating-point order, library versions and fonts can change exact bytes on other systems.
 
 ## Formal inventory
 

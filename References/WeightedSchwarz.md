@@ -39,17 +39,17 @@ A two-site example has unit diagonal and off-diagonal entries $-\mu$, with $0\le
 Let $u$ solve $Au=b$, write $z$ for the old approximation and $t$ for a local update. The standard correction $c=t-z$ vanishes outside the patch. On the patch,
 
 ```math
-(Ac)_i=b_i-(Az)_i\quad\Longleftrightarrow\quad
-(At)_i=b_i\quad\Longleftrightarrow\quad
-(A(t-u))_i=0 .
+\begin{gathered} (Ac)_i=b_i-(Az)_i\\[7pt]
+\Longleftrightarrow\quad (At)_i=b_i\\[7pt]
+\Longleftrightarrow\quad (A(t-u))_i=0 . \end{gathered}
 ```
 
 [Translation](HSchwarz.lean#L19) checks the last equivalence with unchanged exterior entries. The [assembled patch system](HSchwarz.lean#L25) uses identity rows off the patch. If $x=z-u$ and $y_j=t_j-u$, then the weighted additive update at site $i$ is
 
 ```math
-x_i^+=x_i+\theta\sum_{j\in J_i}(y_{j,i}-x_i)
-     =(1-\theta m_i)x_i+\theta\sum_{j\in J_i}y_{j,i},
-\qquad m_i=\#J_i .
+\begin{aligned} x_i^+&=x_i+\theta\sum_{j\in J_i}(y_{j,i}-x_i)\\[7pt]
+&=(1-\theta m_i)x_i+\theta\sum_{j\in J_i}y_{j,i},\\[7pt]
+m_i&=\#J_i . \end{aligned}
 ```
 
 The Lean definition `blend` starts at the expanded formula. The componentwise residual hypothesis is uniform over all incoming errors and valid envelopes. For a fixed solver it suffices to check the tight envelope, since increasing $R$ weakens the inequality. No symmetry or positivity of the original entries is required.

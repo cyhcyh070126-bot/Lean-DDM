@@ -5,7 +5,7 @@
 Fix a repeated finite sweep $T$ of exact orthogonal error corrections in a real Hilbert space. Suppose the sum of the correction spaces is dense and proper. Given any real sequence $a_n\to0$, seek a **single** initial error $x$ with
 
 ```math
-T^nx\to0,\qquad \|T^nx\|>a_n\quad\text{for every }n\ge0.
+\begin{gathered} T^nx\to0,\quad \|T^nx\|>a_n\\[7pt] \text{for every }n\ge0. \end{gathered}
 ```
 
 This is the norm lower bound in the zero common fixed space case. It does not bound the size of $x$ optimally or assert the stronger inner product or essential spectrum conclusions in the paper.
@@ -25,8 +25,8 @@ For any $n$, use the first $k$ with $n\le N_k$. If $k=0$ use the global bound. O
 In $`\ell^2(\mathbb N\times\{0,1\};\mathbb R)`$ write $e_n,f_n$ for the two basis vectors at index $n$. Choose the closed correction spaces
 
 ```math
-U=\{x:\langle f_n,x\rangle=0\ \forall n\},\qquad
-W=\{x:\langle e_n-nf_n,x\rangle=0\ \forall n\}.
+\begin{aligned} U&=\{x:\langle f_n,x\rangle=0\ \forall n\},\\[7pt]
+W&=\{x:\langle e_n-nf_n,x\rangle=0\ \forall n\}. \end{aligned}
 ```
 
 Each $e_n$ belongs to $U$ and $ne_n+f_n$ belongs to $W$. Thus their sum contains every basis vector and is dense. If the sum were all of the space, [bounded decomposition](../../DDM/ClosedSum.lean) would allow $f_n=u+v$ with $u\in U$, $v\in W$ and $`\|v\|\le C`$ independently of $n$. Taking the $f_n$ coordinate forces $\langle f_n,v\rangle=1$. The defining equation of $W$ then gives $\langle e_n,v\rangle=n$. This contradicts Cauchy–Schwarz when $n>C$.

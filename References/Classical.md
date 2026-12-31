@@ -54,13 +54,13 @@ Follow [Babuška’s account on p. 329](https://dml.cz/bitstream/handle/10338.dm
 
 For orthogonal projections $P_A,P_B$, Babuška’s Theorem 1 and footnote 1 give the per-vector limit $(P_BP_A)^nx\to P_{A\cap B}x$. The distance estimate in [Bauschke, Matoušková and Reich (2004)](https://www.math.toronto.edu/almut/MAT1000/P1P2-2004.pdf#page=7) yields
 ```math
-\|x_m-x_n\|^2\le\|x_n\|^2-\|x_m\|^2,\quad m\ge n\ge1.
+\begin{gathered} \|x_m-x_n\|^2\le\|x_n\|^2-\|x_m\|^2,\\[7pt] m\ge n\ge1. \end{gathered}
 ```
 Small successive increments alone would be insufficient. Here decreasing energy controls arbitrary pairs of later terms. The fixed limit and its preserved inner products identify the projection. [Full argument](../DDM/VonNeumann.lean#L127).
 
 Theorem 2 minimizes $`\|x+v\|`$ over $v\in U$. The Pythagorean identity forces the update $x-P_Ux$. Use $A=U^\perp$ and $B=W^\perp$ for [the limits of both half-steps](../DDM/VonNeumann.lean#L211). Taking orthogonal complements gives the [criterion](../DDM/VonNeumann.lean#L229)
 
-$$\left(\forall e,\ [(I-P_W)(I-P_U)]^ne\to0\right)\quad\Longleftrightarrow\quad \overline{U+W}=H.$$
+$$\begin{gathered} \left(\forall e,\ [(I-P_W)(I-P_U)]^ne\to0\right)\\[7pt] \Longleftrightarrow\quad \overline{U+W}=H. \end{gathered}$$
 
 ### A fixed cycle of any finite length
 

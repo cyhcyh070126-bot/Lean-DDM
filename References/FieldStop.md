@@ -13,9 +13,9 @@ We test what that scalar observation can certify in a deliberately small model. 
 Let the first displacement difference be continuous and affine on an interval element of length $h>0$, with endpoint differences $a=y-x$ and $b$. Its contribution to the squared volume norm follows by integrating the square of $(1-t)a+tb$ with $t$ running from zero to one.
 
 ```math
-m_h(a,b)=h\int_0^1((1-t)a+tb)^2\,dt
-=\frac{h}{3}(a^2+ab+b^2)
-=\frac{h}{4}a^2+\frac{h}{12}(a+2b)^2.
+\begin{aligned} m_h(a,b)&=h\int_0^1((1-t)a+tb)^2\,dt\\[7pt]
+&=\frac{h}{3}(a^2+ab+b^2)\\[7pt]
+&=\frac{h}{4}a^2+\frac{h}{12}(a+2b)^2. \end{aligned}
 ```
 
 The factor $2/\sqrt h$ agrees with the degree-one case of Warburton and Hesthaven, [Theorem 2, equation (1)](https://scispace.com/pdf/on-the-constants-in-hp-finite-element-trace-inverse-46k2h7i3ud.pdf#page=5) in the [published study of inverse trace inequalities](https://www.sciencedirect.com/science/article/pii/S0045782503002949). The polynomial version here is a direct verification of this special case. This comparison used the displayed text of the theorem and is separate from the locally fingerprinted editions.
@@ -33,8 +33,8 @@ Suppose $0\le q<1$ and $`|y-z|\le q|x-z|+\delta`$ with $\delta\ge 0$. For instan
 A field estimate requires more information. Let $u$ solve the exact variational equation, $w$ the conforming Galerkin equation in $W$ and $g$ be the computed field. Assume a bounded coercive real bilinear form with constants $M,\alpha$, $\alpha>0$, and a lift estimate $`\|w-g\|\le L|y-z|+\eta`$ with $L\ge 0$. For any $v\in W$, apply [Galerkin orthogonality and the quasi-optimal bound](../DDM/Projection.lean#L30) and then the triangle inequality.
 
 ```math
-\|u-g\|\le\frac{M}{\alpha}\|u-v\|+
-L\frac{2qD/\sqrt h+\delta}{1-q}+\eta.
+\begin{aligned} \|u-g\|&\le\frac{M}{\alpha}\|u-v\|\\[7pt]
+&\quad+ L\frac{2qD/\sqrt h+\delta}{1-q}+\eta. \end{aligned}
 ```
 
 Here $\eta$ permits an interior reconstruction error. A solver has to justify the constants in its own norms. Céa's [1964 paper, Chapter I, Theorem 3.2, pp. 357–359](https://numdam.org/item/AIF_1964__14_2_345_0.pdf#page=14) proves strong convergence with hypotheses K0–K2. The fixed-space inequality used here has its own proof. We do not identify it with that numbered result.

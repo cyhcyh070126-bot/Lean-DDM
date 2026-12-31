@@ -15,20 +15,20 @@ Discrete virtual work gives the signed reaction. We use a bound on the reconstru
 Take finite real vectors of interior displacements $u$, interface displacements $x$ and element strains. The left substructure has homogeneous essential constraints and no internal loads. The right substructure is solved exactly. The trace uses matching degrees of freedom. All loads enter through the condensed right hand side $f$. Write $Q_M(b)=b^TMb$.
 
 ```math
-k=Gu+Tx,\qquad C=C^T\succeq0,\qquad G^TC(GH+T)=0,\qquad L=GH+T.
+\begin{gathered} k=Gu+Tx,\quad C=C^T\succeq0,\\[7pt] G^TC(GH+T)=0,\quad L=GH+T. \end{gathered}
 ```
 
 Here $C$ includes integration weights. Represent a stress by $p$ in strain coordinates, so $Cp$ is the integrated stress vector. In the experiment, the network outputs physical stresses, and the conversion uses the material compliance before weighting. A statically admissible vector satisfies $G^TCp=0$. For every interior test $b$ and trace test $a$,
 
 ```math
-(Gb+Ta)^TCp=a^T r(p),\qquad r(p)=T^TCp.
+\begin{aligned} (Gb+Ta)^TCp&=a^T r(p),\\[7pt] r(p)&=T^TCp. \end{aligned}
 ```
 
 The two outward reactions add in equilibrium. Thus $r(Lx)=Dx$, $D=T^TCL=L^TCL\succeq0$ and $(N+D)z=f$, where $N=N^T\succ0$ is the right Schur operator and $z$ the unique reference trace. If $G^TCG\succ0$, solving for $H$ gives
 
 ```math
-H=-(G^TCG)^{-1}G^TCT,\qquad
-D=T^TCT-(G^TCT)^T(G^TCG)^{-1}(G^TCT).
+\begin{aligned} H&=-(G^TCG)^{-1}G^TCT,\\[7pt] D&=T^TCT\\[7pt]
+&\quad-(G^TCT)^T(G^TCG)^{-1}(G^TCT). \end{aligned}
 ```
 
 `WeakReaction.extension_harmonic` and `schur_eq` connect this construction to [the original Schur complement](../../DDM/Schur.lean). The subsequent energy proofs only need a harmonic extension. They permit a singular left Schur block. The right anchor guarantees uniqueness on the trace.
@@ -38,8 +38,8 @@ D=T^TCT-(G^TCT)^T(G^TCG)^{-1}(G^TCT).
 On each straight edge, a constant traction integrated against the two linear endpoint basis functions gives **the same half-edge load at both endpoints**. Let $B$ be the unsigned incidence matrix, with a column per edge and displacement component. Absorb half the edge length and traction into $w$. For each column $i$, write its endpoints as $l_i,r_i$. Then
 
 ```math
-a^TBw=\sum_i (a_{l_i}+a_{r_i})w_i=0
-\quad\text{if}\quad a_{l_i}=-a_{r_i}.
+\begin{gathered} a^TBw=\sum_i (a_{l_i}+a_{r_i})w_i=0\\[7pt]
+\text{if}\quad a_{l_i}=-a_{r_i}. \end{gathered}
 ```
 
 Every open path admits $a_j=(-1)^j b$ for any component vector $b$. On two edges, $a=(b,-b,b)$. The cancellation holds for arbitrary edge values, including perfectly evaluated one-sided stresses. Contrast this with the work $a^TDz$ required by the FE solution. If $Nx+Bw=f$, subtraction gives $a^TN(x-z)=a^TDz$. Cauchy–Schwarz implies
@@ -53,7 +53,7 @@ This holds at **every** equilibrium of that transfer, independently of how a sol
 There is also a statement about the iterates themselves. Put $m(x)=a^TN(x-z)-a^TDz$. A relaxed Dirichlet–Neumann iteration can use any sequence of half-edge loads $w_n$,
 
 ```math
-Nv_n=Nx_n+Bw_n-f,\qquad x_{n+1}=x_n-\omega v_n.
+\begin{gathered} Nv_n=Nx_n+Bw_n-f,\\[7pt] x_{n+1}=x_n-\omega v_n. \end{gathered}
 ```
 
 The cancellation gives $a^TNv_n=m(x_n)$, hence $m(x_n)=(1-\omega)^nm(x_0)$. When $|1-\omega|<1$, this tends to zero. If $a^TDz\ne0$, the trace energy error cannot tend to zero. This is `FaceObstruction.cannot_converge`. The recurrence applies to the displayed iteration. The equilibrium obstruction also applies to an accelerator that reaches the same face balance.
@@ -86,7 +86,7 @@ Let $e=x-z$, $a=Gu+Tx-Lz$ and $d=p-Lz$. Both stresses are equilibrated. Subtract
 By harmonicity, $G(u-Hx)$ is orthogonal to $Le$ in the material form. Consequently
 
 ```math
-E=Q_{N+D}(e),\qquad W=E+Q_C(G(u-Hx)),\qquad E\le W\le U.
+\begin{gathered} E=Q_{N+D}(e),\\[7pt] W=E+Q_C(G(u-Hx)),\\[7pt] E\le W\le U. \end{gathered}
 ```
 
 $W$ measures the full displacement error squared in the discrete energy with the exterior recovered exactly. **Stopping at $U\le\varepsilon^2$ controls both errors.** Evaluation uses $N$, the right solve, finite element strain and work operations, a stress repair and the proposed fields. It does not require the exact left response at the candidate trace. A bound on pointwise stress, a continuum error estimate or a generalization result for a neural operator would require additional analysis.
@@ -96,15 +96,15 @@ $W$ measures the full displacement error squared in the discrete energy with the
 Assume a certified comparison $Q_D(y)\le\kappa Q_N(y)$ for every trace $y$. The vector $t=N^{-1}(r(p)-Dx)$ is a **proof variable**. It is unavailable during selection. Harmonicity, symmetry and the work identity give
 
 ```math
-(Lt)^TCg=-Q_N(t),\qquad
-Q_N(t)^2\le Q_D(t)J\le\kappa Q_N(t)J.
+\begin{gathered} (Lt)^TCg=-Q_N(t),\\[7pt]
+Q_N(t)^2\le Q_D(t)J\le\kappa Q_N(t)J. \end{gathered}
 ```
 
 Handle $Q_N(t)=0$ directly. Otherwise cancel it. This proves $Q_N(t)\le\kappa J$. Choose parameters satisfying
 
 ```math
-\kappa,\tau\ge0,\quad 0\le\eta<1,\quad \kappa\tau\le\eta^2,\quad
-\omega>0,\quad\omega(1+\kappa)=1-\eta^2.
+\begin{gathered} \kappa,\tau\ge0,\quad 0\le\eta<1,\\[7pt] \kappa\tau\le\eta^2,\\[7pt]
+\omega>0,\\[7pt] \omega(1+\kappa)=1-\eta^2. \end{gathered}
 ```
 
 1. Impose the trace, repair the proposed stress and form $J$ and $V$.
@@ -114,14 +114,14 @@ Handle $Q_N(t)=0$ directly. Otherwise cancel it. This proves $Q_N(t)\le\kappa J$
 For either selected pair, $Q_N(t)\le\eta^2 V$ and $N(v-t)=(N+D)e$. The [matched step theorem](../../DDM/MatrixEnergy.lean) then gives $E^+\le(1-\omega)E$. To see why a *computable* test eventually succeeds, use Cauchy–Schwarz twice,
 
 ```math
-(1-\eta)V\le v^T(N+D)e
-  \le \sqrt{Q_{N+D}(v)E}\le\sqrt{(1+\kappa)VE}.
+\begin{aligned} (1-\eta)V&\le v^T(N+D)e\\[7pt]
+&\le\sqrt{Q_{N+D}(v)E}\\[7pt] &\le\sqrt{(1+\kappa)VE}. \end{aligned}
 ```
 
 If $V=0$, the selected gap vanishes. For $V>0$, square and divide by $V$. In both cases
 
 ```math
-E\le W\le U\le K E,\qquad K=\frac{(1+\tau)(1+\kappa)}{(1-\eta)^2}.
+\begin{gathered} E\le W\le U\le K E,\\[7pt] K=\frac{(1+\tau)(1+\kappa)}{(1-\eta)^2}. \end{gathered}
 ```
 
 Thus $U_n\le K(1-\omega)^nE_0$. For every $\varepsilon>0$ there exists a **first** successful index $n$. Every earlier selected certificate exceeds $\varepsilon^2$, and at $n$ both the field and trace meet the bound. `FieldStop.closed_loop` proves this for the recursive selector and arbitrary predictions as functions of step and trace. No smoothness, accuracy or independence of a network is assumed.
@@ -139,7 +139,7 @@ Indeed, $K E(y)\le K U_y\le(1-\omega)U$ and $(1-\omega)U\le(1-\omega)K E(x)$. Si
 The IQN-ILS variant uses $\tilde x_i=x_i-v_i$ and $r_i=\tilde x_i-x_i$. The matrices $V_s$ and $W_s$ contain up to six successive differences of $r$ and $\tilde x$, respectively. The least-squares coefficients $c$ determine the trial $y$ through
 
 ```math
-\|V_s c+r_i\|_2=\min_b\|V_s b+r_i\|_2,\qquad y=\tilde x_i+W_s c.
+\begin{gathered} \|V_s c+r_i\|_2=\min_b\|V_s b+r_i\|_2,\\[7pt] y=\tilde x_i+W_s c. \end{gathered}
 ```
 
 The implementation uses a relative singular-value cutoff of $10^{-10}$ and a minimum-norm solution on the retained subspace. The initial trial is $y=\tilde x_0$. The rate estimate holds for any trial that passes the acceptance test. It gives no guarantee of superlinear convergence.

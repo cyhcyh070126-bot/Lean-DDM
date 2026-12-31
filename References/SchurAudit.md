@@ -19,15 +19,15 @@ The ceiling is approximately 0.3485162833. Each admissible coefficient must work
 Use [the gap test](../Supplements/Schur/README.md?plain=1#L1668) for $0<s\le2$. Write
 
 ```math
-r=\frac{s}{4-s},\quad b=1+r,\quad
-m=2(1-r)-s-\frac{4b}{3},\quad
-a=3k+\frac{4b}{3},\quad d=\frac{2b^2}{9}.
+\begin{aligned} r&=\frac{s}{4-s},\quad b=1+r,\\[7pt]
+m&=2(1-r)-s-\frac{4b}{3},\\[7pt]
+a&=3k+\frac{4b}{3},\\[7pt] d&=\frac{2b^2}{9}. \end{aligned}
 ```
 
 The substitution gives $a>0$, $d>0$ and reduces the gap to $\sqrt{a^2+d}-(a+m)$. Thus any successful test has $m>0$. Conversely, if $m>0$ choose $k=d/(6m)$. Then $2am+m^2\ge 6km=d$, so the test passes. The sign test simplifies to
 
 ```math
-3(4-s)m=3s^2-24s+8=3\left((4-s)^2-40/3\right).
+\begin{aligned} 3(4-s)m&=3s^2-24s+8\\[7pt] &=3\left((4-s)^2-40/3\right). \end{aligned}
 ```
 
 Since $4-s$ is positive, the smaller root $4-\sqrt{40/3}$ is the strict threshold. For $s>2$ use the existing [unique root](../Supplements/Schur/README.md?plain=1#L1733) and [optimality theorem](../Supplements/Schur/README.md?plain=1#L1746) to rule out feasibility. In particular **no finite penalty attains this ceiling**. At any optimal root the squared inequality is an equality with $m>0$. A strictly larger penalty increases $a$ and makes the gap strictly negative there, so the unique optimal root strictly increases.
@@ -37,8 +37,8 @@ Since $4-s$ is positive, the smaller root $4-\sqrt{40/3}$ is the strict threshol
 Assemble eight springs in physical node order with both ends fixed. Write $A$ for the resulting eight-by-seven difference matrix and $v=(0,1,0,-2,0,1,0)^\top$. Then $K_k=2A^\top A+kvv^\top$. The discrete energy in this convention is $u^\top K_k u$ without a factor of one half, and the squared residual is $u^\top K_k^2 u$. Diagonalizing the positive definite matrix identifies the best constant with its smallest eigenvalue. With $\chi(s,k)=\det(sI-K_k)$, [a separate symbolic assembly](check_chain.py) gives
 
 ```math
-\frac{\partial\chi}{\partial k}
-=-2(s-4)^2(s^2-8s+8)(3s^2-24s+8).
+\begin{aligned} \frac{\partial\chi}{\partial k} &=-2(s-4)^2(s^2-8s+8)\\[7pt]
+&\quad{}\times (3s^2-24s+8). \end{aligned}
 ```
 
 The last factor recovers the polynomial in the gap calculation. At the proposed ceiling the characteristic polynomial equals $1024\sqrt{30}/81$ for every $k$. The nonzero value excludes equality. That observation by itself does not identify a limiting eigenvalue. The constructive argument above establishes feasibility below the ceiling. For $k=1$, all leading principal minors of $K_1-\ell I$ are positive at the lower endpoint of the [previously computed rational bracket](../Supplements/Schur/README.md#one-stopping-constant-from-the-stiffness). The determinant is negative at its upper endpoint. Both signs are checked with exact rational arithmetic.
@@ -48,10 +48,10 @@ The last factor recovers the polynomial in the gap calculation. At the proposed 
 For interior block $A_i\succ0$, coupling block $B_i$ and trace block $D_i$, let $z_i$ be the restricted trace and $u_i$ the proposed interior. Put $p_i=A_i u_i+B_i z_i-f_i$, and let $g_i$ be the prescribed boundary load. Substitution, without imposing equilibrium, gives
 
 ```math
-B_i^\top u_i+D_i z_i-g_i =
-(D_i-B_i^\top A_i^{-1}B_i)z_i
--(g_i-B_i^\top A_i^{-1}f_i)
-+B_i^\top A_i^{-1}p_i .
+\begin{aligned} &B_i^\top u_i+D_i z_i-g_i\\[7pt]
+&\quad=(D_i-B_i^\top A_i^{-1}B_i)z_i\\[7pt]
+&\qquad-(g_i-B_i^\top A_i^{-1}f_i)\\[7pt]
+&\qquad+B_i^\top A_i^{-1}p_i . \end{aligned}
 ```
 
 This is the reason for [the defect term](../Supplements/Schur/README.md?plain=1#L266). Assemble the last term with transpose restrictions and subtract it from the measured reaction before treating the latter as a condensed residual. If the assembled Schur matrix is singular, check load compatibility on its kernel before asking for a solution. If a positive anchor removes the kernel, the inverse can control the trace error. A small reaction alone does not control $p_i$.

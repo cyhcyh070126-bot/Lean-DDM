@@ -19,8 +19,8 @@ Bu=g,\qquad Ku+B^T\lambda=f.
 Fix a feasible field $Bw=g$, an adjoint trial $Ba=0$ and a linear output $J(u)=\ell^Tu$. The patch synthesis matrix $P$ can have a kernel. Assume a stable decomposition with $C>0$ and symmetric matrices $0\preceq W\preceq M$,
 
 ```math
-Bx=0\quad\Longrightarrow\quad
-\exists y,\quad Py=x,\quad Q_M(y)\le C Q_K(x).
+\begin{gathered} Bx=0\\[7pt] \Longrightarrow\quad \exists y,\\[7pt]
+Py=x,\quad Q_M(y)\le C Q_K(x). \end{gathered}
 ```
 
 This is [the earlier patch hypothesis](../Acceleration/README.md#iteration-induced-by-the-patch-solves). The output proof only needs a stable representation of the error. The outer update below also requires $BP=0$.
@@ -28,7 +28,7 @@ This is [the earlier patch hypothesis](../Acceleration/README.md#iteration-induc
 Define the corrected output and the two **current** patch loads
 
 ```math
-c=\ell^Tw+a^T(f-Kw),\qquad p=P^T(f-Kw),\qquad q=P^T(\ell-Ka).
+\begin{aligned} c&=\ell^Tw+a^T(f-Kw),\\[7pt] p&=P^T(f-Kw),\quad q=P^T(\ell-Ka). \end{aligned}
 ```
 
 Choose arbitrary approximate patch responses $i,j$. Obtain residual corrections $h,l$ satisfying
@@ -54,8 +54,8 @@ F &=i^Tq+j^Tp-i^TMj+h^TWl.
 Then `energy_bound`, `output_bound` and `output_decision` give
 
 ```math
-Q_K(u-w)\le CA,\qquad |J(u)-d|\le r,\qquad
-d=c+\frac{CF}{2},\quad r=\frac{C}{2}\sqrt{AH}.
+\begin{gathered} Q_K(u-w)\le CA,\\[7pt] |J(u)-d|\le r,\\[7pt]
+d=c+\frac{CF}{2},\\[7pt] r=\frac{C}{2}\sqrt{AH}. \end{gathered}
 ```
 
 For a proposed scalar $s$ and tolerance $\varepsilon\ge0$, accept if $|s-d|+r\le\varepsilon$. Reject if $|s-d|-r>\varepsilon$. Otherwise the test is inconclusive. Equality at the rejection boundary is inconclusive unless the acceptance test succeeds. A reaction or displacement prediction is usable here only after specifying the linear functional and matching its units.
@@ -63,8 +63,8 @@ For a proposed scalar $s$ and tolerance $\varepsilon\ge0$, accept if $|s-d|+r\le
 **Proof.** For $e=u-w$, take stable coordinates $Py=e$. Testing equilibrium against $e$ and $a$ cancels the constraint force and gives $y^Tp=Q_K(e)$ and $J(u)-c=y^Tq$. Expansion of the first residual equation gives the exact identity
 
 ```math
-C^2 A-4C y^Tp+4Q_M(y)
-=Q_{M-W}(2y-Ci)+Q_W(2y-Ci-Ch).
+\begin{aligned} &C^2 A-4C y^Tp+4Q_M(y)\\[7pt]
+&\quad=Q_{M-W}(2y-Ci)\\[7pt] &\qquad+Q_W(2y-Ci-Ch). \end{aligned}
 ```
 
 The right side is nonnegative for every $y$, including $y=0$. The identity with $y$ replaced by $y/2$ gives $C^2 A\ge 2C y^Tp-Q_M(y)\ge C Q_K(e)$. Apply the original identity to the combined load $p+tq$ with response $i+tj$ and correction $h+tl$. The new cost is $A+2tF+t^2H$. Stability cancels the constant work term, so for every real $t$,
@@ -80,8 +80,8 @@ A nonnegative quadratic has nonpositive discriminant. If $H=0$, the linear coeff
 Hold the outer fields and both loads fixed. Assume $M\preceq D W$, $D\ge1$. Refine both trials with **the same** damping $\alpha$ and refresh both corrections. Set $\eta=\alpha(2-D\alpha)\ge0$.
 
 ```math
-i'=i+\alpha h,\qquad j'=j+\alpha l,\qquad
-A'\le A-\eta Q_{M-W}(h).
+\begin{gathered} i'=i+\alpha h,\\[7pt] j'=j+\alpha l,\\[7pt]
+A'\le A-\eta Q_{M-W}(h). \end{gathered}
 ```
 
 For the one-load proof write $\Delta=M-W$ and $z=h'-(1-\alpha)h$. The correction equations give $Wz=-\alpha\Delta h$. Semidefinite Cauchy and $\Delta\preceq(D-1)W$ imply $Q_W(z)\le\alpha^2(D-1)Q_\Delta(h)$, including $Q_W(z)=0$. Substitution gives `cost_decline`. If $`Mi_*=p`$, then
@@ -95,8 +95,8 @@ The surplus identity at $`C=2,y=i_*`$ gives $`A\ge Q_M(i_*)`$. For constant $\et
 For the signed interval apply the decrease to **all** combined loads. This is where common damping enters. Comparing quadratic coefficients by the discriminant test gives $(F'-F)^2\le (A-A')(H-H')$. The two-component Cauchy inequality then gives
 
 ```math
-|F'-F|+\sqrt{A'H'}\le\sqrt{AH},
-\qquad |d'-d|+r'\le r.
+\begin{gathered} |F'-F|+\sqrt{A'H'}\le\sqrt{AH},\\[7pt]
+|d'-d|+r'\le r. \end{gathered}
 ```
 
 Thus the full interval nests. `decision_monotone` proves that a certified acceptance or rejection persists for the same candidate. The conclusion need not hold for independent Krylov steps.
@@ -116,21 +116,21 @@ This is the identity stable decomposition. Both $M$ and $M-I$ are positive defin
 Let $`E(t)=Q_M(x_*-tp)`$. With identity preconditioning, the first CG step from zero is
 
 ```math
-t_*=\frac{p^Tp}{p^TMp}=\frac{m^2+1}{3m^2},
-\qquad E(t)-E(t_*)=3m^2(t-t_*)^2.
+\begin{aligned} t_*&=\frac{p^Tp}{p^TMp}=\frac{m^2+1}{3m^2},\\[7pt]
+E(t)-E(t_*)&=3m^2(t-t_*)^2. \end{aligned}
 ```
 
 In particular $`t_*`$ minimizes the error over the whole line. The residual correction gives
 
 ```math
-A(t)=2t(m^2+1)-3m^2t^2+m^2(1-2t)^2+(1-m^2t)^2.
+\begin{aligned} A(t)&=2t(m^2+1)-3m^2t^2\\[7pt] &\quad+m^2(1-2t)^2+(1-m^2t)^2. \end{aligned}
 ```
 
 Direct substitution in `price_ratio` and `energy_ratio` yields
 
 ```math
-\frac{E(t_*)}{E(0)}=\frac{(m^2-2)^2}{3(m^4+2)}<\frac13,\qquad
-\frac{A(t_*)}{A(0)}=\frac{m^4-m^2+7}{9m^2}.
+\begin{gathered} \frac{E(t_*)}{E(0)}=\frac{(m^2-2)^2}{3(m^4+2)}<\frac13,\\[7pt]
+\frac{A(t_*)}{A(0)}=\frac{m^4-m^2+7}{9m^2}. \end{gathered}
 ```
 
 **Quantifiers matter.** For every real $R\ge1$, `separation` supplies $m\ge2$ for which the first ratio is below $1/3$ and the second exceeds $R$. One sufficient choice is $m=72R$. For $m=64$ the width grows by approximately $455$ times. The growing condition number $m^2/2$ is essential to this construction. This is a counterexample to monotonicity of this particular certificate. It supplies no such claim for a fixed condition number, all CG estimators, or general Schwarz convergence.
@@ -140,8 +140,8 @@ Direct substitution in `price_ratio` and `energy_ratio` yields
 Maintain the intersection of all certified intervals for **the same scalar truth** $x$. Start with the first endpoints, then update
 
 ```math
-L_{n+1}=\max(L_n,d_{n+1}-r_{n+1}),\qquad
-U_{n+1}=\min(U_n,d_{n+1}+r_{n+1}).
+\begin{gathered} L_{n+1}=\max(L_n,d_{n+1}-r_{n+1}),\\[7pt]
+U_{n+1}=\min(U_n,d_{n+1}+r_{n+1}). \end{gathered}
 ```
 
 By induction, membership equals membership in every interval so far (`running_iff`). Each update can only tighten the endpoints (`running_tightens`). If every interval contains $x$, their intersection contains $x$. For any fixed prediction $s$, accept when $[L_n,U_n]\subseteq[s-\varepsilon,s+\varepsilon]$, reject when the closed intervals are disjoint, and otherwise continue (`running_decision`). There is no assumption of monotone raw bounds. Reset the intersection when the target changes. An empty intersection signals a failed premise or numerical error.
@@ -151,8 +151,8 @@ By induction, membership equals membership in every interval so far (`running_if
 Assume $BP=0$, $Bw=g$, and $P^TKP\preceq L W$. Use $p=P^T(f-Kw)$ at the current outer state and let $v$ be **any** proposed patch increment. With $E(w)=Q_K(u-w)$, expansion and equilibrium give
 
 ```math
-\delta(v)=2v^Tp-Q_K(Pv),\qquad
-E(w+Pv)=E(w)-\delta(v).
+\begin{aligned} \delta(v)&=2v^Tp-Q_K(Pv),\\[7pt]
+E(w+Pv)&=E(w)-\delta(v). \end{aligned}
 ```
 
 All terms in the measured drop are computable without $u$. Let $Wy=p$. For $0<\theta\le1$ choose $\beta$ with $\theta C\le\beta(2-L\beta)$. A zero local trial gives $E(w)\le C Q_W(y)$, hence
@@ -168,7 +168,7 @@ All terms in the measured drop are computable without $u$. Let $Wy=p$. For $0<\t
 The explicit recursion `trajectory` accepts any proposal function of the step index and current state. By induction and geometric decay, `comparison_limit` gives
 
 ```math
-Bw_n=g,\qquad E(w_n)\le(1-\theta)^n E(w_0),\qquad E(w_n)\longrightarrow0.
+\begin{gathered} Bw_n=g,\\[7pt] E(w_n)\le(1-\theta)^n E(w_0),\\[7pt] E(w_n)\longrightarrow0. \end{gathered}
 ```
 
 These are squared energy estimates. Recovering displacement convergence requires control of the kernel on the feasible error space. Both policies require fresh true work and stiffness products. A learned proposer could supply $v$ after a feasible lift. The example uses deterministic proposals and makes no inference about training, runtime savings, or the accuracy of a neural operator.
@@ -182,8 +182,8 @@ We reuse the [plane strain assembly](../Equilibration/README.md) and [projected 
 Let $R$ copy shared coordinates and $K_g=R^TKR$. The columns of $U,V$ select global node columns $(1,2)$ and $(2,3)$. Use $P=R[U,V]$ and $M=\mathrm{diag}(U^TK_gU,V^TK_gV)$. The split $S$ assigns the common column to the first patch. The script verifies $PS=R$, $BP=0$, spanning by rank, and the following bounds by exact matrix identities and rational LDL factorizations.
 
 ```math
-\begin{gathered}S^TMS\preceq 32K_g,\quad W=\frac{\mathrm{diag}(M)}{256},
-\\[0.95em] W\preceq M\preceq 1024W,\quad P^TKP\preceq2M\preceq2048W.\end{gathered}
+\begin{gathered}S^TMS\preceq 32K_g,\\[6pt] W=\frac{\mathrm{diag}(M)}{256},
+\\[0.95em] W\preceq M\preceq 1024W,\\[6pt] P^TKP\preceq2M\preceq2048W.\end{gathered}
 ```
 
 Here $\mathrm{diag}(M)$ retains only the diagonal. Flipping the second block's sign transforms $P^TKP$ into $2M-P^TKP$. The element strain formula with positive moduli gives $K\succeq0$. The chosen constants are sufficient. This small dense verification uses a global comparison and makes no assertion about affordable bounds on other meshes.

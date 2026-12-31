@@ -33,7 +33,7 @@ The panels use prescribed mathematical examples. They contain no fitted network,
 **Fig. 2.** The blue and orange curves give the individual worst return factors. The **larger** ordinate is the guarantee at a given $p$. The green marker minimizes that larger value.
 
 ```math
-Q_i(p)=\left(\left|\frac{p-t_i}{p+t_i}\right|+\varepsilon_i\right)^2,\qquad (t_1,t_2)=(1,16).
+\begin{aligned} Q_i(p)&=\left(\left|\frac{p-t_i}{p+t_i}\right|+\varepsilon_i\right)^2,\\[7pt] (t_1,t_2)&=(1,16). \end{aligned}
 ```
 
 **(a)** Both budgets vanish. The minimizing parameter is 4 and the factor is $9/25$. **(b)** With budgets $4/9$ and 0 the best common parameter is 2 and the factor is $49/81$. The square marks the factor $(47/45)^2$ at the old parameter. [Values](transmission.csv) · [Parameter intervals and explicit perturbation](../ModeBudget.md)
@@ -52,9 +52,9 @@ Q_i(p)=\left(\left|\frac{p-t_i}{p+t_i}\right|+\varepsilon_i\right)^2,\qquad (t_1
 **Fig. 3.** **(a)** For the fixed upper triangular matrix below, the first power root exceeds one. Both sequences tend to 0.6. We use the exact matrix norms numerically, before any random sampling. $K$ is the largest power tested and $\theta$ is the projection angle in degrees.
 
 ```math
-T=0.6\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
-a_K=\lVert T^K\rVert_2^{1/K}
-   =0.6\left(\sqrt{1+K^2}+K\right)^{1/K}.
+\begin{gathered} T=0.6\begin{pmatrix}1&2\\0&1\end{pmatrix},\\[7pt]
+a_K=\lVert T^K\rVert_2^{1/K}\\[7pt]
+=0.6\left(\sqrt{1+K^2}+K\right)^{1/K}. \end{gathered}
 ```
 
 The series labeled *Weighted mean* uses weights proportional to $\exp(a_k)$ for $1\le k\le K$. The checker uses the closed form independently of the plotter's matrix powers. [Power data](powers.csv) · [Limit argument](../PowerTests.md)
@@ -141,9 +141,9 @@ The updated rows satisfy $(Ay)_i=\epsilon x_i$ for $y=L_J x$. Each computed fact
 **Fig. 8.** Take the unit-spaced grid from 0 to 12 with zero endpoint error. The left patch ends at 8, the right starts at 2, and the left patch keeps sites through 5. Start with error one on all interior sites. The [transfer calculation](../TwoPass.md#a-check-using-the-discrete-residual) gives
 
 ```math
-\alpha=\frac{12-8}{12-2}=\frac25,\qquad
-\beta=\frac{2}{8}=\frac14,\qquad
-q=\alpha\beta=\frac1{10}.
+\begin{aligned} \alpha&=\frac{12-8}{12-2}=\frac25,\\[7pt]
+\beta&=\frac{2}{8}=\frac14,\\[7pt]
+q&=\alpha\beta=\frac1{10}. \end{aligned}
 ```
 
 The vertical guides mark the exchanged sites. **(a)** compares the initial error with ten times the error after two updates. At site 5 the actual error after the pair is $(5/8)(2/5)=1/4$. The scaled value 2.5 is the ordinate in the plot. **(b)** compares the first field with ten times the third. Both profiles agree since $T^3=qT$.

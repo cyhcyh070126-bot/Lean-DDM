@@ -45,7 +45,7 @@ The construction below also covers disconnected or singular systems.
 To see why step 3 works, write $Q_D(v)=v^\top Dv$. Nonpositive off-diagonals give $Q_D(|v|)\le Q_D(v)$. For any $Dv=b\ge0$,
 
 ```math
-0\le Q_D(|v|-v)=Q_D(|v|)-Q_D(v)-2(|v|-v)^\top b\le0.
+\begin{aligned} 0&\le Q_D(|v|-v)\\[7pt] &=Q_D(|v|)-Q_D(v)\\[7pt] &\quad-2(|v|-v)^\top b\\[7pt] &\le0. \end{aligned}
 ```
 
 Positive semidefiniteness gives $D|v|=Dv$ (`abs_solves`), including for null vectors. Thus $Dx=b$. If $|y|_j=0$, comparing $Q_D(|y|+e_j)$ and $Q_D(|y|-e_j)$ gives $(D|y|)_j\le0$, impossible at $b_j=1$ (`zero_row`). Every remaining coordinate is covered by a null vector. This proves strict positivity. Lean establishes existence and correctness for the specified witnesses. The Python implementation computes a basis and a solve. This offline solve can be as expensive as the original problem.
@@ -53,8 +53,8 @@ Positive semidefiniteness gives $D|v|=Dv$ (`abs_solves`), including for null vec
 **Order matters.** Compare each block before summing. For two trace-only pieces take
 
 ```math
-K_1=\begin{pmatrix}1&1\\1&1\end{pmatrix},\quad
-K_2=\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\quad w=(1,1).
+\begin{aligned} K_1&=\begin{pmatrix}1&1\\1&1\end{pmatrix},\\[7pt]
+K_2&=\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\\[7pt] w&=(1,1). \end{aligned}
 ```
 
 Summing first gives $2I$ and passes a global row test. Comparing first gives $D$ with diagonal 1 and off-diagonal $-2$, so the requested local bound is impossible. Its negative direction is $(1,1)$. When each original block already has nonpositive off-diagonals, no comparison loss occurs. For the tilted blocks `sharp_rows` proves equivalence with the full uniform two-residual bound under the [original assumptions](../../docs/Proofs.md#a-sharp-bound-using-the-uncondensed-residuals). For general signs an infeasible row test rules out that certificate alone.
@@ -73,7 +73,7 @@ Let $p,q$ be the interior and assembled trace residuals evaluated with the actua
 
 ```math
 \begin{aligned}
-\gamma&=1+r,\qquad \delta=2(1-r),\qquad B=\gamma+2\kappa,\\[0.95em]
+\gamma&=1+r,\qquad \delta=2(1-r),\\[7pt]B&=\gamma+2\kappa,\\[0.95em]
 t&=\frac{\sqrt{\kappa^2+2B^2}-\kappa}{B},\\[0.95em]
 \lambda(r,\kappa)&=\delta+3\kappa-\sqrt{\kappa^2+2B^2}.
 \end{aligned}
@@ -96,8 +96,8 @@ w=(\delta-\gamma t,\ \delta-2\gamma/t,\ \delta-\gamma t).
 The ratio $t>1$ uniquely solves $B(t^2-2)+2\kappa t=0$ among positive ratios. Restoring the shared measurement gives the exact identity
 
 ```math
-z^\top(\mathrm{diag}(w)+\kappa L^\top L-\lambda I)z
-=\kappa\left((t-1)(a-c)^2+\frac{(t(a+c)-2b)^2}{t}\right)\ge0 .
+\begin{aligned} &z^\top(\mathrm{diag}(w)+\kappa L^\top L-\lambda I)z\\[7pt]
+&\quad=\kappa\biggl((t-1)(a-c)^2\\[7pt] &\qquad+\frac{(t(a+c)-2b)^2}{t}\biggr)\\[7pt] &\quad\ge0 . \end{aligned}
 ```
 
 This proves sufficiency by `coarse_test`. Taking $z=(1,t,1)$ and the stated interior averages makes the full sparse test an equality (`witness_energy`). Every larger $s$ fails that test. The previously verified realization of arbitrary residual pairs gives necessity for the actual field budget. This argument also explains why a negative middle entry of $w$ can be compatible with a positive bound.
@@ -126,16 +126,16 @@ is continuous and strictly increasing on $[0,2]$ with opposite signs at the ends
 For rational $\kappa$ and a trial value $\tau$, set $r=\tau/(4-\tau)$ and $H=2(1-r)+3\kappa-\tau$. The safe side is decided without a square root.
 
 ```math
-g_\kappa(\tau)\le0
-\quad\Longleftrightarrow\quad H\ge0\ \text{ and }\enspace
-\kappa^2+2(1+r+2\kappa)^2\le H^2 .
+\begin{gathered} g_\kappa(\tau)\le0\\[7pt]
+\Longleftrightarrow\quad H\ge0\ \text{ and }\\[7pt]
+\kappa^2+2(1+r+2\kappa)^2\le H^2 . \end{gathered}
 ```
 
 The sign test is essential. The Lean function `bisect` starts at $[0,2]$. After $n$ steps, `bracket` and `certified` prove that $`\ell\le\tau_*<u`$, $u-\ell=2/2^n$, every positive lower endpoint is safe and the upper endpoint fails. The proof covers all $n$ and all rational $\kappa\ge0$. The replay executes `#eval DDM.Scaling.bisect 1 48` and checks the exact pair
 
 ```math
-\left(\frac{11740698719131}{35184372088832},\enspace
-\frac{46962794876525}{140737488355328}\right).
+\begin{aligned} \biggl(&\frac{11740698719131}{35184372088832},\\[7pt]
+&\frac{46962794876525}{140737488355328}\biggr). \end{aligned}
 ```
 
 For $\kappa=1$, $`1/\tau_*\approx2.99678689749`$. The earlier pair $17/4$ and $100/43$ would give a common coefficient $17/4$ by taking the larger. The optimized common coefficient is about 29.5% smaller. This comparison concerns a single coefficient on the sum. If the trace residual dominates, the previous separate weights can give a smaller bound.

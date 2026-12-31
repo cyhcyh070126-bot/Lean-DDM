@@ -33,13 +33,13 @@ A coefficient vector represents a function in a basis. A nodal load describes it
 Use a common quadrature grid. The matrices $A$ and $H$ evaluate the local and shared bases at its rows. Trace restrictions to an individual face may be included in $H$. For $W_q\succeq0$ define
 
 ```math
-M=A^TW_q A\succ0,\qquad N=H^TW_q H,\qquad C=A^TW_q H,\qquad P=M^{-1}C.
+\begin{aligned} M&=A^TW_q A\succ0,\\[7pt] N&=H^TW_q H,\quad C=A^TW_q H,\\[7pt] P&=M^{-1}C. \end{aligned}
 ```
 
 The normal equation $MPx=Cx$ implies that $Px$ uniquely minimizes the discrete least-squares error. The coefficient return above requires invertible $N$ on the shared face. The stability estimate below allows a semidefinite $N$, as occurs when $H$ vanishes on other faces. For any local coefficients $y$, the exact split is
 
 ```math
-Q_{W_q}(Ay-Hx)+Q_M(Px)=Q_N(x)+Q_M(y-Px).
+\begin{gathered} Q_{W_q}(Ay-Hx)+Q_M(Px)\\[7pt] =Q_N(x)+Q_M(y-Px). \end{gathered}
 ```
 
 At $y=Px$, this gives $Q_M(Px)\le Q_N(x)$. If $W_q\succ0$, equality is equivalent to $APx=Hx$. For an affine patch, it suffices to check $Ca=Mb$ to establish reproduction and preservation of the corresponding load moment. `MortarWork` proves the algebraic transfer results. `MortarBounds` derives stability and the equality case from quadrature. These are discrete results. Mesh-uniform inf-sup stability of a continuum mortar method is a separate question.
@@ -49,9 +49,9 @@ At $y=Px$, this gives $Q_M(Px)\le Q_N(x)$. If $W_q\succ0$, equality is equivalen
 Take any finite index set of subdomains. The numbers of strain and interior coordinates may differ by subdomain. In trace coordinates with a normalized positive definite linear anchor, the equations are
 
 ```math
-k_i=G_i u_i+B_i x,\qquad B_i=T_iP_i,\qquad
-G_i^T\sigma_i(k_i)=0,\qquad
-x+\sum_i B_i^T\sigma_i(k_i)=f.
+\begin{gathered} k_i=G_i u_i+B_i x,\\[7pt] B_i=T_iP_i,\\[7pt]
+G_i^T\sigma_i(k_i)=0,\\[7pt]
+x+\sum_i B_i^T\sigma_i(k_i)=f. \end{gathered}
 ```
 
 Here $T_i$ maps boundary displacements into strains, and $G_i$ maps free interior displacements into strains. The stress variable is conjugate to these strains in discrete work. The leading $x$ in the last equation represents the identity anchor. A physical positive definite anchor can be put in these coordinates by a congruence transformation of the trace, loads and all $B_i$. The proof starts in the normalized coordinates. There are no interior body forces in this model.
@@ -65,7 +65,7 @@ For every pair of local strains let $d=k-k'$ and $h=\sigma_i(k)-\sigma_i(k')$. A
 The first is strong monotonicity. The second is cocoercivity with constant $1/\beta_i$. They hold for componentwise scalar laws with all secant slopes in $[\alpha_i,\beta_i]$. `SecantLaw.diagonal` proves the passage from scalars to vectors. Two examples are proved with bounds $[1,2]$. They are given by
 
 ```math
-s_1(t)=t+\max(t,0),\qquad s_2(t)=t+\frac{t}{1+|t|}.
+\begin{aligned} s_1(t)&=t+\max(t,0),\\[7pt] s_2(t)&=t+\frac{t}{1+|t|}. \end{aligned}
 ```
 
 The first has different stiffness on either side of zero. The second has a saturating increment. Neither example needs differentiation. The proof of the first example includes its failure of additivity.
@@ -79,7 +79,7 @@ For a map with constants $a,b$ satisfying the two inequalities, the map $u\mapst
 Assume one joint upper bound on the trace couplings,
 
 ```math
-\sum_i\beta_i\|B_i y\|^2\le\kappa\|y\|^2\quad\text{for every }y,\qquad \kappa>0.
+\begin{gathered} \sum_i\beta_i\|B_i y\|^2\le\kappa\|y\|^2\\[7pt] \text{for every }y,\\[7pt] \kappa>0. \end{gathered}
 ```
 
 The contributions may share coordinates. With $B_i=T_iP_i$, `MortarBounds.mortar_cover` gives one sufficient route. Check $`\beta_i\|T_i b\|^2\le c_i Q_{M_i^{\mathrm{face}}}(b)`$, $c_i\ge0$ and $`\sum_i c_i Q_{N_i}(y)\le\kappa\|y\|^2`$. Projection stability then proves the joint bound. A direct assembled matrix check can give a tighter constant.
@@ -87,16 +87,16 @@ The contributions may share coordinates. With $B_i=T_iP_i$, `MortarBounds.mortar
 Set $D(x)=\sum_i B_i^Tp_i(x)$. For any family $s_i$ and $t=\sum_iB_i^Ts_i$, weighted Young inequalities tested at $t$ give
 
 ```math
-2\kappa\|t\|^2\le\sum_i\beta_i\|B_i t\|^2+
-\kappa^2\sum_i\frac{\|s_i\|^2}{\beta_i},
-\qquad
+\begin{gathered} 2\kappa\|t\|^2\le\sum_i\beta_i\|B_i t\|^2+
+\kappa^2\sum_i\frac{\|s_i\|^2}{\beta_i},\\[7pt]
 \|t\|^2\le\kappa\sum_i\frac{\|s_i\|^2}{\beta_i}.
+\end{gathered}
 ```
 
 Take $e=x-z$, $s_i=p_i(x)-p_i(z)$ and $t=D(x)-D(z)$. The interior work vanishes by equilibrium. Summing the local cocoercivity inequalities gives
 
 ```math
-\boxed{\|D(x)-D(z)\|^2\le \kappa (x-z)^T(D(x)-D(z)).}
+\boxed{\begin{gathered} \|D(x)-D(z)\|^2\\[7pt] \le \kappa (x-z)^T(D(x)-D(z)). \end{gathered}}
 ```
 
 Consider the exact iteration $T_f(x)=x-\omega(x+D(x)-f)$. Its difference is $(1-\omega)e-\omega t$. When $\omega=2/(2+\kappa)$, expanding its squared norm and inserting the boxed estimate cancels the mixed term. Thus
@@ -112,7 +112,7 @@ Consider the exact iteration $T_f(x)=x-\omega(x+D(x)-f)$. Its difference is $(1-
 Let $z$ be the exact trace, $`k_i^*`$ the exact strains and $`p_i^*`$ the exact stresses. A predictor supplies interior displacements $u_i$ and arbitrary stress vectors. Project each raw stress to $G_i^T p_i=0$ using the [equilibrium repair](../Equilibration/README.md). Form the compatible strain $k_i=G_i u_i+B_i x$ and compute
 
 ```math
-\begin{gathered}g_i=\sigma_i(k_i)-p_i,\qquad
+\begin{gathered}g_i=\sigma_i(k_i)-p_i,\\[6pt]
 v=x+\sum_i B_i^Tp_i-f,\\[0.95em]
 J=\sum_i\frac{\|g_i\|^2}{\alpha_i},\quad V=\|v\|^2,\quad U=V+J.\end{gathered}
 ```
@@ -181,8 +181,8 @@ This is a scalar nonlinear spring benchmark with piecewise-linear interface trac
 For strip $i$, form local traces $l_i,r_i$ by exact mass projection of the respective master variables. Fixed ends have zero trace. The generalized spring strains are
 
 ```math
-k_i=\begin{bmatrix}u_i-l_i/3\\ r_i/3-u_i\\ \Delta u_i/2\end{bmatrix},
-\qquad \sigma_i(k)=k+\max(k,0)\quad\text{componentwise}.
+\begin{gathered} k_i=\begin{bmatrix}u_i-l_i/3\\ r_i/3-u_i\\ \Delta u_i/2\end{bmatrix},\\[7pt]
+\sigma_i(k)=k+\max(k,0)\\[7pt] \text{componentwise}. \end{gathered}
 ```
 
 $\Delta$ is the forward difference along the strip. The load in ascending node order is $f=(2,-1,1,-1,3,-2)^T$. We also apply $-f$. The trace variables are normalized. The factor $1/3$ converts them to the boundary displacement scale of this network.
@@ -227,15 +227,15 @@ Suppose $0<\mu\le\kappa$. For every trace increment $e$ and **every** family of 
 In `FreeTrace.Visible` this is written for differences of two states. There is a useful sufficient test that uses just geometry, stiffness bounds and equilibrium. For each $e$ construct stresses $r_i$ such that
 
 ```math
-G_i^T r_i=0,\qquad \sum_i B_i^T r_i=\mu e,\qquad
-\sum_i\frac{\|r_i\|^2}{\alpha_i}\le\mu\|e\|^2 .
+\begin{gathered} G_i^T r_i=0,\\[7pt] \sum_i B_i^T r_i=\mu e,\\[7pt]
+\sum_i\frac{\|r_i\|^2}{\alpha_i}\le\mu\|e\|^2 . \end{gathered}
 ```
 
 Indeed, $`2\mu\|e\|^2=2\sum_i (G_i b_i+B_i e)^T r_i`$ and this sum is at most $`H(e,b)+\mu\|e\|^2`$. This proves the lower bound (`lift_visible`). The test requires no nonlinear reference solve. For the exact equilibrium response, the work identity and strong monotonicity now give
 
 ```math
-\begin{gathered}\mu\|x-z\|^2\le (x-z)^T(D(x)-D(z)),\\[0.7em]
-\|D(x)-D(z)\|^2\le\kappa (x-z)^T(D(x)-D(z)).\end{gathered}
+\begin{gathered} \mu\|x-z\|^2\le (x-z)^T(D(x)-D(z)),\\[7pt]
+\|D(x)-D(z)\|^2\\[7pt] \le\kappa (x-z)^T(D(x)-D(z)). \end{gathered}
 ```
 
 `solve_all` gives a unique trace and all interior states for every load. With $x^+=x-(D(x)-f)/\kappa$, expanding the square gives $E^+\le(1-\mu/\kappa)E$. This estimate is for **squared** distance.
@@ -251,9 +251,9 @@ Keep the same compatible strains and static stress repair. Redefine $v=\sum_i B_
 For an update $x^+=x-\omega v$, combine $V/(4\kappa)\le w+J$ with $\mu E/2\le w+J/2$. Thus $2w\ge\mu E/2+V/(4\kappa)-3J/2$. The following conditions suffice for contraction,
 
 ```math
-0\le\tau,\qquad J\le\tau V,\qquad
-0<\omega\le\frac{1}{4\kappa}-\frac{3\tau}{2}
-\quad\Longrightarrow\quad E^+\le(1-\omega\mu/2)E.
+\begin{gathered} 0\le\tau,\quad J\le\tau V,\\[7pt]
+0<\omega\le\frac{1}{4\kappa}-\frac{3\tau}{2}\\[7pt]
+\Longrightarrow\quad E^+\le(1-\omega\mu/2)E. \end{gathered}
 ```
 
 The exact local solutions always have $J=0$. For any history satisfying the test, $\omega^2 V\le4E$ bounds $C$ by a constant times $E$. `FreeTrace.stopping` proves convergence of both quantities and the existence of a first certified index with $C\le\varepsilon^2$. This theorem assumes the accepted fields satisfy the test with the new residual. The automatic subset search in `MortarBounds` uses the anchored residual.
@@ -271,11 +271,11 @@ a=(-6,7,-7,6)^T,\qquad P_2 a=P_3 a=0
 is invisible to both sides. For direct verification, with nodes ordered from left to right the two matrices are
 
 ```math
-P_2=\frac{1}{9}\begin{bmatrix}5&6&0&-2\\-2&0&6&5\end{bmatrix},
-\quad
-P_3=\frac{1}{18}\begin{bmatrix}
+\begin{aligned}
+P_2&=\frac{1}{9}\begin{bmatrix}5&6&0&-2\\-2&0&6&5\end{bmatrix},\\[7pt]
+P_3&=\frac{1}{18}\begin{bmatrix}
 15&7&-5&1\\-2&11&11&-2\\1&-5&7&15
-\end{bmatrix}.
+\end{bmatrix}. \end{aligned}
 ```
 
 `network.py` integrates the P1 basis functions with rational arithmetic. Starting from the resulting mass and cross-mass matrices, `PatchLoss` proves uniqueness of the two matrix solutions, reproduction of every affine function and loss of the indicated mode. `failure` then rules out a unique unanchored solution when every $B_i$ factors as $T_iP_2+U_iP_3$. The entries of the integration matrices are explicit data for Lean. This example explains why conservation of work alone cannot establish uniqueness.

@@ -217,9 +217,9 @@ u=A^{-1}(f-B\lambda),\\[0.55em]
 Let $A$ be the unknown positive definite interface stiffness, $f$ the fixed load and $C_A=f^\top A^{-1}f$ the compliance. Assume known bounds $L\preceq A\preceq U\preceq q^2 L$ with $L$ positive definite and $q>1$. Measure the full reaction at the weighted trace $c$. Update both bounds to match the measured column. With $\Delta=C_L-C_U$ and $t=(q-1)/(q+1)$, the [one-step theorem](../Supplements/Probes/Contraction.lean#L47) gives
 
 ```math
-c=\frac{L^{-1}f+qU^{-1}f}{1+q},\qquad
-\Delta_{\mathrm{next}}\le t^2\Delta,\qquad
-\|c-A^{-1}f\|_A^2\le t\Delta .
+\begin{gathered} c=\frac{L^{-1}f+qU^{-1}f}{1+q},\\[7pt]
+\Delta_{\mathrm{next}}\le t^2\Delta,\\[7pt]
+\|c-A^{-1}f\|_A^2\le t\Delta . \end{gathered}
 ```
 
 The energy bound applies **before** the measurement. For the new trace, use the new endpoints and width. The proof allows noncommuting bounds. For $U=q^2 L$ in dimension at least three, [no deterministic single query guarantees a smaller width](../Supplements/Probes/OneQuery.lean#L81). With nonzero load, [all optimal queries](../Supplements/Probes/OneQuery.lean#L92) are nonzero multiples of $L^{-1}f$. For example, if $U=4L$, the best worst-case fraction of the initial width is $1/9$.

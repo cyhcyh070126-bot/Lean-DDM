@@ -15,8 +15,8 @@ The last column lists direct references in proof terms to other source-located c
 For two parts of a bar, take positive stiffnesses $D,N$ and load $f$. The exact trace $z$ satisfies $(D+N)z=f$. In a Dirichlet–Neumann sweep, the receiving subdomain returns $(f-Dx-b)/N$ for a proposed trace $x$ and an **additive reaction error** $b$. Give the returned value weight $\omega$. Subtract the equation at $z$ to obtain
 
 ```math
-x^+-z=q(x-z)-\frac{\omega b}{N},\qquad
-q=1-\frac{\omega(D+N)}{N}.
+\begin{aligned} x^+-z&=q(x-z)-\frac{\omega b}{N},\\[7pt]
+q&=1-\frac{\omega(D+N)}{N}. \end{aligned}
 ```
 
 [Gander, *Seven things*, Section 2.2, manuscript pp. 11–13](https://www.unige.ch/~gander/Preprints/7Things.pdf#page=11) considers a unit interval cut at $\alpha$. Take $D=1/\alpha$, $N=1/(1-\alpha)$ and $b=0$. His $\theta$ multiplies the **previous** trace, hence $\omega=1-\theta$. The signed multiplier is $1-\omega/\alpha$. His $`\theta_*=1-\alpha`$ gives $`\omega_*=\alpha`$. One update then produces the correct interface datum. The local fields just computed used the previous datum. A second sweep reconstructs the fields using the correct one. The Lean one-step statement ends at the trace.
@@ -62,8 +62,8 @@ If the first transfer acquires an additive displacement error with Lipschitz con
 For independent real modes $t\in[a,b]$, gain $g\ge0$ and additive errors of slope at most $L\ge0$ before multiplication by $g$, the worst slope is
 
 ```math
-\max_{a\le t\le b}(|1-gt|+gL)
-=\max\{1-g(a-L),\,g(b+L)-1\}.
+\begin{gathered} \max_{a\le t\le b}(|1-gt|+gL)\\[7pt]
+=\max\{1-g(a-L),\,g(b+L)-1\}. \end{gathered}
 ```
 
 For $L<a$ the decreasing and increasing lines meet at $`g_*=2/(a+b)`$. Setting $`L=0`$ recovers [Zhang, Remark 2.10, printed p. 44](https://lsec.cc.ac.cn/~zhangcs/pub/course2023/mgnote.pdf#page=47) for Richardson iteration on a positive spectrum. For the DN version of [Dubois and Gander, Theorem 11](https://unige.ch/~gander/Preprints/DuboisGander_OSMDiscontCoeff.pdf#page=27), let $`a,b`$ be the ordered values of $`1+F(k)`$ at the two band edges. The ratio inside the square root defining $`F`$ is fractional linear in $`k^2`$ with positive denominator and has constant derivative sign there. Thus the endpoints suffice and $`g_*=2/(2+F(k_1)+F(k_2))`$. The Lean minimization establishes the scalar optimum. It does not formalize their Fourier reduction or a uniqueness theorem.
@@ -139,8 +139,8 @@ Let $Q_A(y)=y^\top A y$, $A=N+D$, $N$ symmetric positive definite and $D$ positi
 Since $Ae=N(v-t)$, the accepted step has $v^\top Ae\ge(1-\eta)Q_N(v)$ and $Q_A(e)\le (1+\eta)^2 Q_N(v)$. Expand the energy at $e-\omega v$ and apply the upper bound on $Q_A(v)$. This yields
 
 ```math
-Q_A(e-\omega v)
-\le \left[1-\frac{\omega(2(1-\eta)-\omega\Lambda)}{(1+\eta)^2}\right] Q_A(e).
+\begin{gathered} Q_A(e-\omega v)\\[7pt]
+\le \left[1-\frac{\omega(2(1-\eta)-\omega\Lambda)}{(1+\eta)^2}\right] Q_A(e). \end{gathered}
 ```
 
 The fallback sets $\delta=0$. Comparing with a cached response additionally requires a certified bound for the linear approximation and a valid reference reaction. The exact matrix equality in the Gram test is stronger than a successful floating-point factorization. Assembly assumes all contributions already use common coordinates.

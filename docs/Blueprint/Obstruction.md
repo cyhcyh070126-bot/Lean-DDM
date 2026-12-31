@@ -9,7 +9,7 @@ The [author-hosted PostScript](https://people.orie.cornell.edu/aslewis/publicati
 Let $(u_j)$ be the standard basis of real square-summable sequences, with index zero unused. For $n\ge1$ put
 
 ```math
-p_n=nu_{2n}+u_{2n-1},\qquad q_n=nu_{2n}+u_{2n+1}.
+\begin{aligned} p_n&=nu_{2n}+u_{2n-1},\\[7pt] q_n&=nu_{2n}+u_{2n+1}. \end{aligned}
 ```
 
 Write $A,B$ for the closed spans of the respective families, and $E,F$ for the closed spans of the even-indexed families $p_{2n},q_{2n}$. The generators differ from the normalized ones by nonzero factors. In Lean the arguments to the four generating functions start at zero. The first left generator is $p_1$.

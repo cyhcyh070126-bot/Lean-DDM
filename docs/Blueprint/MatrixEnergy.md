@@ -18,7 +18,7 @@ The denominator in this relative test uses the received correction. It requires 
 2. The identity $Nw=Ae$ and $N\preceq A$ give $Q_A(e)\le Q_N(w)$ by completing a square. Thus $Q_A(e)\le(1+\eta)^2 Q_N(v)$.
 3. Expand the updated energy. Use $\langle v,Ae\rangle\ge(1-\eta)Q_N(v)$ and $Q_A(v)\le\Lambda Q_N(v)$ to obtain
 
-$$Q_A(e^+)\le\left(1-\frac{\omega[2(1-\eta)-\omega\Lambda]}{(1+\eta)^2}\right)Q_A(e).$$
+$$\begin{gathered} Q_A(e^+)\\[7pt] \le\left(1-\frac{\omega[2(1-\eta)-\omega\Lambda]}{(1+\eta)^2}\right)Q_A(e). \end{gathered}$$
 
 The factor belongs to $[0,1)$. An accepted candidate and the exact fallback obey the same bound. Induction proves convergence to the unique equilibrium for arbitrary state-dependent proposals.
 
@@ -30,10 +30,10 @@ Choose any $N\succ0$, $D=(\Lambda-1)N$, zero load and a nonzero initial state. S
 
 Expand both sides of
 
-$$Q_N(t-\eta^2v)-\eta^2Q_N(w)=(1-\eta^2)[Q_N(t)-\eta^2Q_N(v)].$$
+$$\begin{gathered} Q_N(t-\eta^2v)-\eta^2Q_N(w)\\[7pt] =(1-\eta^2)[Q_N(t)-\eta^2Q_N(v)]. \end{gathered}$$
 
 The test is equivalent to $Q_N((1-\eta^2)v-w)\le\eta^2Q_N(w)$. This scaling permits comparison with relative true-gradient models. For $\omega\Lambda=1-\eta^2$, substitute $`2\langle v,\!Nw\rangle=Q_N(v)+Q_N(w)-Q_N(t)`$ in the expansion to obtain
 
-$$Q_A(e^+)\le Q_A(e)-\omega Q_N(w)\le(1-\omega)Q_A(e).$$
+$$\begin{aligned} Q_A(e^+)&\le Q_A(e)-\omega Q_N(w)\\[7pt] &\le(1-\omega)Q_A(e). \end{aligned}$$
 
 No optimality across arbitrary spectra or losses is claimed.

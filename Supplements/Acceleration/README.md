@@ -13,7 +13,7 @@ A solver can certify one requested output before it has recovered the entire dis
 Use the [saddle system and notation from the elasticity chapter](../Equilibration/README.md#error-bounds-for-the-two-fields). Work in exact finite real arithmetic. The broken stiffness $K$ is symmetric positive semidefinite, $B$ is rectangular and $Z$ spans $\ker K$ exactly. Assume $`g\in\mathrm{im}\,B`$ and $f\perp\ker K\cap\ker B$. The discrete reference satisfies
 
 ```math
-Ku+B^T\lambda=f,\qquad Bu=g,\qquad Q(x)=x^TKx .
+\begin{aligned} Ku+B^T\lambda&=f,\quad Bu=g,\\[7pt] Q(x)&=x^TKx . \end{aligned}
 ```
 
 A state contains a multiplier $\mu$, a Neumann representative $z$ with $Kz+B^T\mu=f$ and the full history of pairs $(p_i,y_i)$. For each stored pair require $Ky_i=B^Tp_i$, $Q(y_i)>0$ and $p_i^T(Bz-g)=0$. The responses are mutually $K$-orthogonal. The empty history is allowed. `solve_from_guess` starts from an arbitrary multiplier guess by projecting it onto the coarse balance constraint. The history invariants then follow by induction.
@@ -74,7 +74,7 @@ The zeros are exact rational equalities. Step 6 in 3D is rounded. By comparison,
 The whole and broken assemblies share an element routine. Their agreement alone could miss a shared error. As a separate check, set both Lamé parameters to one. Every affine displacement satisfying the clamp on the entire left face has the form $u(x)=x_1 c$. Its exact constant stress and energy are
 
 ```math
-\sigma=c_1I+ce_1^T+e_1c^T,\qquad Q(u)=|\Omega|\left(2c_1^2+c^Tc\right).
+\begin{aligned} \sigma&=c_1I+ce_1^T+e_1c^T,\\[7pt] Q(u)&=|\Omega|\left(2c_1^2+c^Tc\right). \end{aligned}
 ```
 
 Integrate $\sigma n$ independently on **all** boundary faces and remove clamped degrees of freedom. This manufactured load includes side tractions. The check constructs boundary weights from the rectangular grid without consulting the volume element list. Each unit segment contributes $1/2$ at both endpoints. Each boundary square contributes $1/3$ at the diagonal endpoints and $1/6$ at the other corners.
@@ -224,8 +224,8 @@ check(one,K,Z,u,K*u+one.T*s.Matrix([2]))
 Let $J(u)=\ell^T u$ be a **linear functional of a fixed discrete displacement field**. Take any $w$ with $Bw=g$ and any adjoint trial $a$ with $Ba=0$. Neither field needs to solve its global system. Write $e=u-w$ and form
 
 ```math
-c=\ell^T w+a^T(f-Kw),\qquad
-J(u)-c=e^T(\ell-Ka).
+\begin{aligned} c&=\ell^T w+a^T(f-Kw),\\[7pt]
+J(u)-c&=e^T(\ell-Ka). \end{aligned}
 ```
 
 Test the original equilibrium with $a$ and use symmetry to prove `correction_identity`. All three tests use this identity. The signs matter for force balance and for the center of each interval.
@@ -251,9 +251,9 @@ This is `signed_remainder` followed by `goal_circle`. The bound needs two verifi
 For inexact local forces, use the Euclidean projector $\Pi$ onto $\ker B$. Set $r=\Pi(f-Kw)$ and $t=\Pi(\ell-Ka)$. Assume $C_0\ge0$ and $`\|x\|_2^2\le C_0Q(x)`$ on $\ker B$. One may check this using a spanning injection $R$ and $C_0R^TKR-R^TR\succeq0$ (`reduced_test`). Since $Q(e)=e^Tr$, Cauchy–Schwarz gives
 
 ```math
-Q(e)\le C_0\|r\|_2^2,\qquad
-\|e\|_2^2\le C_0^2\|r\|_2^2,\qquad
-|J(u)-c|\le C_0\|r\|_2\|t\|_2.
+\begin{gathered} Q(e)\le C_0\|r\|_2^2,\\[7pt]
+\|e\|_2^2\le C_0^2\|r\|_2^2,\\[7pt]
+|J(u)-c|\le C_0\|r\|_2\|t\|_2. \end{gathered}
 ```
 
 `goal_residual` covers the last inequality. Replacing $r,t$ by the unprojected residuals after subtracting any two multiplier forces is also safe and can increase the radius (`best_residual`, `arbitrary_forces`). A common rigid mode prevents this Euclidean lower stiffness test unless the gauge is fixed.
@@ -281,8 +281,8 @@ Q_M(2y-Ci)\le C^2 Q_M(i).
 Test this ball against $j$ (`weighted_test`, `patch_goal`). The resulting center and radius are
 
 ```math
-m_p=c+\frac C2 i^TMj,\qquad
-|J(u)-m_p|\le h_p=\frac C2\sqrt{Q_M(i)Q_M(j)}.
+\begin{gathered} m_p=c+\frac C2 i^TMj,\\[7pt]
+|J(u)-m_p|\le h_p=\frac C2\sqrt{Q_M(i)Q_M(j)}. \end{gathered}
 ```
 
 The shift has magnitude at most $h_p$. Thus the new interval lies inside the unshifted one centered at $c$ with radius $2h_p$. The narrower interval uses the same two patch solves. `patch_nested` proves that the resulting absolute error upper bound cannot increase for any scalar candidate. This comparison uses the same $M$ and $C$ on both sides. It gives no universal ordering between the three different tests.
@@ -294,7 +294,7 @@ The shift has magnitude at most $h_p$. Thus the new interval lies inside the uns
 For any verified $|J(u)-m|\le h$, any supplied scalar $s$ and a fixed tolerance $\tau$, the triangle inequality gives
 
 ```math
-\max(0,|s-m|-h)\le |s-J(u)|\le |s-m|+h .
+\begin{gathered} \max(0,|s-m|-h)\\[7pt] {}\le |s-J(u)|\le |s-m|+h . \end{gathered}
 ```
 
 * Accept when $|s-m|+h\le\tau$.

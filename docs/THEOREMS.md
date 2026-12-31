@@ -216,9 +216,9 @@ K=\begin{pmatrix}A&B\\ B^\top&D\end{pmatrix}.
 Prove that $A$ is invertible and that $S=D-B^\top A^{-1}B$ is symmetric positive definite. Derive the equivalence
 
 ```math
-K\binom{u}{v}=\binom{f}{g}
-\iff
-Sv=g-B^\top A^{-1}f,\qquad u=A^{-1}(f-Bv).
+\begin{gathered} K\binom{u}{v}=\binom{f}{g} \iff
+Sv=g-B^\top A^{-1}f,\\[7pt]
+u=A^{-1}(f-Bv). \end{gathered}
 ```
 
 Show that $v^\top Sv$ is the minimum of the quadratic form of $K$ over the interior variable $u$ at fixed $v$. Assemble the interface operators and derive the D–N iteration.

@@ -10,7 +10,7 @@ Both derivatives point right. The outward normal on the left endpoint of the rig
 
 Impose $u_t(c)=t$ and $v_t'(c)=(k/j)u_t'(c)$. Set $A(t)=v_t(c)$. Two solves with identical loads have an affine difference vanishing at the exterior endpoint. Consequently
 
-$$u_t(x)-u_z(x)=\frac{x}{c}(t-z),\qquad v_t(x)-v_z(x)=(x-L)\frac{k}{j}\frac{t-z}{c}.$$
+$$\begin{aligned} u_t(x)-u_z(x)&=\frac{x}{c}(t-z),\\[7pt] v_t(x)-v_z(x)&=(x-L)\frac{k}{j}\frac{t-z}{c}. \end{aligned}$$
 
 In particular $A(t)-A(z)=-\mu(t-z)$ with $\mu=k(L-c)/(jc)>0$. The construction enforces flux balance automatically. Trace continuity requires $A(z)=z$, so $z=A(0)/(1+\mu)$. This constructs a solution. Conversely any solution pair has this trace and local uniqueness identifies both fields. See [Layers.solution](../../DDM/Layers.lean#L65).
 
@@ -26,7 +26,7 @@ For every initial trace, both fields converge uniformly on their closed interval
 
 Set $c=1,L=2,k=3,j=1$, $g=h=0,p=2,s=0$. Then
 
-$$u_t(x)=x^2+(t-1)x,\qquad v_t(x)=3(1+t)(x-2).$$
+$$\begin{aligned} u_t(x)&=x^2+(t-1)x,\\[7pt] v_t(x)&=3(1+t)(x-2). \end{aligned}$$
 
 At $x=1$, the derivatives are $1+t$ and $3(1+t)$, so the fluxes agree. The return map is $A(t)=-3(1+t)$ and $z=-3/4$. Starting at zero with half weight gives $0,-3/2,0,\ldots$. Quarter weight gives $-3/4$ for every starting value.
 

@@ -11,10 +11,10 @@ On nodes $0,\ldots,N$ let $r_e>0$ be the resistance of the edge from $e$ to $e+1
 Subtract the reference solution. A one-dimensional conservative, source-free error equation has constant flux on each patch. The signed difference convention here gives
 
 ```math
-\frac{u_{j+1}-u_j}{X_{j+1}-X_j}=s
-\quad\Longrightarrow\quad
-u_i=u_l+\frac{X_i-X_l}{X_h-X_l}(u_h-u_l),
-\qquad l\le i\le h.
+\begin{gathered}
+\frac{u_{j+1}-u_j}{X_{j+1}-X_j}=s\\[7pt]
+\Longrightarrow\quad u_i=u_l+\frac{X_i-X_l}{X_h-X_l}(u_h-u_l),\\[7pt]
+l\le i\le h. \end{gathered}
 ```
 
 [Extension](ColumnCut.lean#L601) proves the implication by summation. [Realization](ColumnCut.lean#L594) checks the flux of the affine candidate. With fixed exterior values, keep the left output through node $m$ and the right output from $m+1$ onward. Write $D=X_N$, $p=X_b$, $r=D-X_a$ and $C=X_a(D-p)$. For $b\le m<a$, one parallel update gives
@@ -22,8 +22,8 @@ u_i=u_l+\frac{X_i-X_l}{X_h-X_l}(u_h-u_l),
 ```math
 (T_m u)_i =
 \begin{cases}
-(X_i/X_a)u_a & i\le m,\\[0.6em]
-((D-X_i)/(D-p))u_b & i>m.
+\frac{X_i}{X_a}u_a & i\le m,\\[0.6em]
+\frac{D-X_i}{D-p}u_b & i>m.
 \end{cases}
 ```
 
@@ -70,7 +70,16 @@ Moving the cut from $m$ to $m+1$ exchanges responsibility for exactly one node. 
   </a>
 </p>
 
-**Fig. 1.** Here $N=12$, $b=3$, $a=9$ and $X=(0{,}1{,}2{,}3{,}8{,}10{,}12{,}14{,}15{,}16{,}17{,}18{,}19)$. The target $19/2$ is between $X_4$ and $X_5$. Cut 4 gives $27/256$. Applying the uniform index rule gives cuts 5 and 6, with actual gains $30/256$ and $36/256$. The lower row of panel (a) illustrates the latter. [Exact arithmetic](verify.py) checks the example. $X$ measures cumulative resistance along the chain.
+**Fig. 1.** For $N=12$, $b=3$ and $a=9$, the vector $X$ of cumulative resistances is
+
+```math
+\begin{aligned}
+X=\bigl(&0,1,2,3,8,10,12,\\[7pt]
+&14,15,16,17,18,19\bigr).
+\end{aligned}
+```
+
+The target $19/2$ is between $X_4$ and $X_5$. Cut 4 gives $27/256$. Applying the uniform index rule gives cuts 5 and 6, with actual gains $30/256$ and $36/256$. The lower row of panel (a) illustrates the latter. [Exact arithmetic](verify.py) checks the example.
 
 ## A general column rule
 
@@ -145,8 +154,8 @@ As a finite regression test, [exhaustive search](check_selector.py) compares the
 For a local field $v$ on a finite graph let
 
 ```math
-\mathcal A_i(v)=d_i v_i+\rho_i(v_i)+\sum_j w_{ij}(v_i-v_j),
-\qquad \mathcal A_i(v)=f_i+\sum_j W_{ij}u_j.
+\begin{gathered} \mathcal A_i(v)=d_i v_i+\rho_i(v_i)+\sum_j w_{ij}(v_i-v_j),\\[7pt]
+\mathcal A_i(v)=f_i+\sum_j W_{ij}u_j. \end{gathered}
 ```
 
 The sufficient conditions used in Lean are explicit.
@@ -183,9 +192,9 @@ The [constrained version](Corridor.md) bounds movement across rows, handles any 
 We tested an interior grid of 15 columns and 9 rows. The outside boundary is zero. Exchange columns remain at 3 and 13. A straight cut is an integer from 3 through 12. For row $j$ let $G_j(m)$ be the maximum retained cost in that row. Without a penalty or constraint coupling adjacent cuts, choosing each row independently gives
 
 ```math
-\min_{(m_j)}\max_j G_j(m_j)
-=\max_j\min_m G_j(m)
-\le \min_m\max_j G_j(m).
+\begin{gathered} \min_{(m_j)}\max_j G_j(m_j)\\[7pt]
+=\max_j\min_m G_j(m)\\[7pt]
+\le \min_m\max_j G_j(m). \end{gathered}
 ```
 
 Every assignment has cost at least the middle expression. Independent row minimizers attain it. [The staircase theorem](ColumnCut.lean#L555) proves the corresponding minimum for the joined **cost table**. To use it for two solves, note that every legal row cut keeps the same input trace on each exchange column. This is the same pointwise substitution used in the straight-cut proof. The Lean staircase statement takes the cost table as input. The row selections need not be the only globally optimal staircase.
@@ -224,9 +233,9 @@ The reduction lies between **15.17% and 15.18%**. This is a selected heterogeneo
 Keep the graph fixed. Write $t>0$ for the input radius and take $z=0$ and $\ell=-t\mathbf1$, $h=t\mathbf1$. Use the same reaction in the two patches,
 
 ```math
-\rho_{i,j}(s)=\gamma\,\mathbf{1}_{i\le6}\,s^3,
-\qquad
+\begin{gathered} \rho_{i,j}(s)=\gamma\,\mathbf{1}_{i\le6}\,s^3,\\[7pt]
 G_t(m)=\frac{1}{t}\sup_{\|u\|_\infty\le t}\|S_m^2u\|_\infty .
+\end{gathered}
 ```
 
 The positive scaling by $1/t$ leaves the minimizers unchanged at fixed $t$. With $\gamma=1$ the maximizing error per unit input depends on amplitude. The unnormalized error can grow while this ratio decreases.
@@ -269,8 +278,8 @@ Interior coordinates are $1\le i\le15$, $1\le j\le9$. The left patch solves colu
 [Newton iteration](solve.py) produces approximate positive-corner values for each patch on each sweep. The stored [witnesses](witnesses.json) are integers with scale $10^{13}$. They are proposals whose correctness is tested by [an independent rational residual calculation](verify.py). At row $j$, set
 
 ```math
-v^\pm_{ij}=\widehat v_{ij}\pm
-10^{-10}\big[j(10-j)+25(s-1)\big],\qquad s\in\{1,2\}.
+\begin{aligned} v^\pm_{ij}&=\widehat v_{ij}\pm 10^{-10}\big[j(10-j)\\[7pt]
+&\qquad+25(s-1)\big],\\[7pt] s&\in\{1,2\}. \end{aligned}
 ```
 
 Here $s$ denotes the sweep number. The checker evaluates the lower residual with the lower incoming trace and the upper residual with the upper trace. It verifies strict opposite signs component by component. [The enclosure lemma](ColumnCut.lean#L462) explains why ordered input and residual inequalities enclose the true solution. The second sweep uses the first sweep's **enclosed** traces. All intervals at the positive corner are strictly positive.
@@ -284,7 +293,7 @@ For the linear case, [matrix.py](matrix.py) assembles the 135 by 135 global stif
 ```math
 \begin{gathered}
 E_s=I-R_s^{\mathsf{T}}(R_s K R_s^{\mathsf{T}})^{-1}R_s K,\\[4pt]
-T_m=D_m E_L+(I-D_m)E_R,\qquad
+T_m=D_m E_L+(I-D_m)E_R,\\[7pt]
 \lVert T_m^2\rVert_\infty=\max_i\sum_j |(T_m^2)_{ij}|.
 \end{gathered}
 ```
