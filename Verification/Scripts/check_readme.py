@@ -255,23 +255,23 @@ def check():
         assert totals[key] == merged["total_" + group] + added[key], group
     for name, digest in manifest["probe_inputs"].items():
         assert sha256((extra / name).read_bytes()).hexdigest() == digest, name
-    # Serve one rotating graph by default and a still on reduced-motion devices.
-    hero = main.split("<picture>", 1)[1].split("</picture>", 1)[0]
-    sources = re.findall(r'<source media="([^"]+)"[^>]*srcset="([^"]+)"', hero)
-    assert sources == [
-        ("(prefers-reduced-motion: reduce) and (max-width: 680px)", "docs/figures/proof-graph-mobile.png"),
-        ("(prefers-reduced-motion: reduce)", "docs/figures/proof-graph.png"),
-        ("(max-width: 680px)", "docs/figures/proof-graph-mobile.avif"),
-        ("all", "docs/figures/proof-graph.avif"),
-        ("(max-width: 680px)", "docs/figures/proof-graph-mobile.svg"),
-    ]
-    assert re.findall(r'<img src="([^"]+)"', hero) == ["docs/figures/proof-graph.svg"]
-    check_rotation(ROOT / "docs/figures/proof-graph.svg", counts, False)
-    check_rotation(ROOT / sources[-1][1], counts, True)
+    # Test both picture elements. The AVIF sequences remain standalone downloads.
+    from svg_motion import check_picture, verify_motion
     from image_sequence import check_loop
-    check_loop(ROOT / sources[2][1], (720, 1320), fps=70)
-    check_loop(ROOT / sources[3][1], (1200, 960), fps=70)
-    for _, image in sources[:2]:
+    base = "docs/figures/proof-graph"
+    gallery_page = read(MOTION / "README.md")
+    for doc, prefix in ((main, ""), (gallery_page, "../")):
+        hero = doc.split("<picture>", 1)[1].split("</picture>", 1)[0]
+        check_picture(hero, prefix + base, 680, "{}.png")
+    for suffix, dims in (("", (1200, 960)), ("-mobile", (720, 1320))):
+        ref = ROOT / f"{base}{suffix}.svg"
+        check_rotation(ref, counts, bool(suffix))
+        motion = ROOT / f"{base}-motion{suffix}.svg"
+        verify_motion(ref.read_bytes(), motion.read_bytes())
+        sequence = f"{base}{suffix}.avif"
+        assert f"](../{sequence})" in gallery_page, sequence
+        check_loop(ROOT / sequence, dims, fps=70)
+        image = f"{base}{suffix}.png"
         data = (ROOT / image).read_bytes()
         assert data.startswith(b"\x89PNG\r\n\x1a\n") and b"acTL" not in data.split(b"IDAT", 1)[0]
     for name in ["proof-graph.webp", "proof-graph-mobile.webp"]:

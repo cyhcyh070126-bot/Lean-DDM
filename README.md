@@ -18,8 +18,8 @@ Lean-DDM derives the interface equation from element virtual work and proves con
     <picture>
       <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="docs/figures/proof-graph-mobile.png">
       <source media="(prefers-reduced-motion: reduce)" srcset="docs/figures/proof-graph.png">
-      <source media="(max-width: 680px)" type="image/avif" srcset="docs/figures/proof-graph-mobile.avif">
-      <source media="all" type="image/avif" srcset="docs/figures/proof-graph.avif">
+      <source media="(update: fast) and (prefers-reduced-transparency: no-preference) and (max-width: 680px)" type="image/svg+xml" srcset="docs/figures/proof-graph-motion-mobile.svg">
+      <source media="(update: fast) and (prefers-reduced-transparency: no-preference)" type="image/svg+xml" srcset="docs/figures/proof-graph-motion.svg">
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="docs/figures/proof-graph-mobile.svg">
       <img src="docs/figures/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 31 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
@@ -28,6 +28,7 @@ Lean-DDM derives the interface equation from element virtual work and proves con
 <p align="center"><strong>Fig. 1.</strong> <em>The graph links 235 Lean modules and 6,263 source locations. The dark path connects Schur elimination to acceleration by previous interface updates.</em></p>
 
 <p align="center">
+  <a href="docs/figures/proof-graph-motion.svg?raw=1">Animated SVG</a> &nbsp;·&nbsp;
   <a href="Visualization/proof-graph.html?raw=1"><strong>Interactive graph</strong></a> &nbsp;·&nbsp;
   <a href="docs/figures/proof-graph.pdf?raw=1">Vector PDF</a> &nbsp;·&nbsp;
   <a href="Visualization/media/proof-graph.mp4?raw=1">Film · 60 fps</a> &nbsp;·&nbsp;

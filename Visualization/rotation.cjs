@@ -103,8 +103,12 @@ const {chromium}=require('playwright-core');
         return out.join('\n')+'\n'
       },mobile);
       const name='proof-graph'+(mobile?'-mobile':'')+'.svg';
-      fs.writeFileSync(path.resolve('../docs/figures',name),result);
+      const file=path.resolve('../docs/figures',name);
+      if(!fs.existsSync(file)||fs.readFileSync(file,'utf8')!==result) fs.writeFileSync(file,result);
       console.log(name,Buffer.byteLength(result))
     }
   }finally{await browser.close()}
+  // Use exactly these poses for both SVG encodings, including the label baselines.
+  const python=process.env.PYTHON || (process.platform==='win32'?'python':'python3');
+  require('node:child_process').execFileSync(python,['-B',path.resolve(__dirname,'svg_motion.py')],{stdio:'inherit'});
 })().catch(e=>{console.error(e);process.exitCode=1});

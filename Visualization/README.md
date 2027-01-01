@@ -11,8 +11,8 @@ The current graph combines the [Atlas export](../Supplements/Atlas/declarations.
     <picture>
       <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="../docs/figures/proof-graph-mobile.png">
       <source media="(prefers-reduced-motion: reduce)" srcset="../docs/figures/proof-graph.png">
-      <source media="(max-width: 680px)" type="image/avif" srcset="../docs/figures/proof-graph-mobile.avif">
-      <source media="all" type="image/avif" srcset="../docs/figures/proof-graph.avif">
+      <source media="(update: fast) and (prefers-reduced-transparency: no-preference) and (max-width: 680px)" type="image/svg+xml" srcset="../docs/figures/proof-graph-motion-mobile.svg">
+      <source media="(update: fast) and (prefers-reduced-transparency: no-preference)" type="image/svg+xml" srcset="../docs/figures/proof-graph-motion.svg">
       <source media="(max-width: 680px)" type="image/svg+xml" srcset="../docs/figures/proof-graph-mobile.svg">
       <img src="../docs/figures/proof-graph.svg" width="1080" alt="A single Lean dependency graph with 31 labels. The graph rotates from a front view with the Poisson equation and Schur complement at the base, Schwarz methods in the middle and hybrid solvers at the top.">
     </picture>
@@ -21,7 +21,9 @@ The current graph combines the [Atlas export](../Supplements/Atlas/declarations.
 
 [**Watch one turn**](media/proof-graph.mp4?raw=1) · [**Download the interactive graph**](proof-graph.html?raw=1) · [Vector PDF](../docs/figures/proof-graph.pdf) · [Theory labels](#theory-labels)
 
-The [desktop AVIF](../docs/figures/proof-graph.avif) and [phone AVIF](../docs/figures/proof-graph-mobile.avif) each contain 1,400 views sampled directly from the camera over 20 seconds. Presentation rates depend on the browser and device. The [desktop SVG](../docs/figures/proof-graph.svg) and [phone SVG](../docs/figures/proof-graph-mobile.svg) provide the same 20-second turn as scalable vector graphics. Zoom in to inspect individual branches. The [desktop WebP](media/proof-graph.webp) and [phone WebP](media/proof-graph-mobile.webp) retain the shorter 10-second turn at 20 fps. The phone layout wraps each label onto two lines. Browsers that request reduced motion get the [static figure](../docs/FIGURES.md#proof-graphs).
+The [desktop](../docs/figures/proof-graph-motion.svg) and [phone](../docs/figures/proof-graph-motion-mobile.svg) animations use SVG curves and text. Each turn takes 20 seconds. The phone layout wraps the 31 labels onto two lines. A second pair of SVGs for [desktop](../docs/figures/proof-graph.svg) and [phone](../docs/figures/proof-graph-mobile.svg) uses standard SVG animation elements for compatibility. The [still images](../docs/FIGURES.md#proof-graphs) take precedence when the reader requests reduced motion.
+
+The [desktop AVIF](../docs/figures/proof-graph.avif) and [phone AVIF](../docs/figures/proof-graph-mobile.avif) are separate downloads. Each samples the camera at 1,400 positions over the same turn. The [desktop WebP](media/proof-graph.webp) and [phone WebP](media/proof-graph-mobile.webp) give a shorter, 10-second turn at 20 fps. Playback depends on the browser and display.
 
 The film starts from the same view as the PDF and turns once in 20 seconds at 60 fps. The 31 labels move up and down with their modules. They stay horizontal and keep their order on either side. When two labels approach each other, both shift to leave room for the text. All 6,263 theorem points remain in the scene throughout the turn. Depth helps separate branches on screen and has no mathematical meaning.
 
@@ -224,7 +226,9 @@ node test-single.cjs
 
 The [manifest](manifest.json) lists the input digests, path and scene locators. The verifier rebuilds the graph in memory, checks the HTML, compares all 38 displayed field pairs with the stored maximum errors, trace changes and bounds, decodes all eleven movies and four GIFs plus four animated WebP files and checks the [release hashes](SHA256SUMS). The browser test covers navigation, layout switching, touch input and the camera reset. The [3D audit](audit-3d.cjs) checks the identities and activation times of all 803 connections and 6,263 theorem tips in each layout. It tests 17 labels and 2,160 camera positions in each current 3D layout. File decoding and digests are separate checks on the recordings. For all four [paired exports](pair.js), it tests the position of every label and its projected endpoint at every camera angle.
 
-The [SVG renderer](rotation.cjs) projects every curve, theorem point and label at 28 evenly spaced angles. The browser interpolates the coordinates between successive views, including the transition back to the first view. Text remains horizontal throughout. The SVGs contain no scripts or embedded raster images.
+The [SVG renderer](rotation.cjs) projects every curve, theorem point and label at 28 evenly spaced angles. The browser interpolates the coordinates between successive views, including the transition back to the first view. Text remains horizontal throughout. The [keyframe exporter](svg_motion.py) encodes the same motion in CSS, sharing identical trajectories across strokes. It checks every control point, time, pen width and label position against the standard SVG. Both encodings are self-contained and contain no scripts or embedded raster images.
+
+The first figure uses the narrow layout up to and including 680 CSS pixels. Screens reporting fast updates and no preference for reduced transparency receive the CSS version. Other displays receive the standard SVG. A request for reduced motion takes precedence over either animation.
 
 The [WebP renderer](hero.cjs) samples every sixth frame of the 60 fps film for the desktop loop. It renders the same 200 angles separately for the phone layout. Both previews loop without a duplicate final frame. The same renderer samples the two AVIF sequences independently at 70 frames per second. Each frame uses a new camera pose.
 

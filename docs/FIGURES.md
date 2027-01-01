@@ -333,7 +333,9 @@ For Acceleration, Defects, Equilibration, Inexact and Interfaces, substitute the
 | View | Open | What it shows |
 |---|---|---|
 | Static proof graph | [**Vector PDF**](figures/proof-graph.pdf?raw=1) · [Desktop](figures/proof-graph.png) · [Phone](figures/proof-graph-mobile.png) | [31 theory labels and their Lean sources](../Visualization/README.md#theory-labels) |
-| Animated vector graph | [Desktop](figures/proof-graph.svg) · [Phone](figures/proof-graph-mobile.svg) | The graph turns once every 16 seconds. Its 31 labels follow the highlighted modules. |
+| Animated vector graph | [Desktop](figures/proof-graph-motion.svg) · [Phone](figures/proof-graph-motion-mobile.svg) | The 31 labels follow the highlighted modules over a 20-second turn. |
+| Standard SVG | [Desktop](figures/proof-graph.svg) · [Phone](figures/proof-graph-mobile.svg) | The same view, with SVG animation elements for compatibility. |
+| AVIF downloads | [Desktop](figures/proof-graph.avif) · [Phone](figures/proof-graph-mobile.avif) | Each sequence samples 1,400 camera positions over 20 seconds. |
 | WebP previews | [Desktop](../Visualization/media/proof-graph.webp) · [Phone](../Visualization/media/proof-graph-mobile.webp) | One 10-second turn at 20 fps. The graph above shows the front view. |
 | Single rotating graph | [60 fps film](../Visualization/media/proof-graph.mp4?raw=1) · [Interactive HTML](../Visualization/proof-graph.html?raw=1) | All 31 labels follow their modules vertically as the graph turns. Open the downloaded HTML file and select a label or a point to read the Lean excerpt. |
 | Two layouts | [Desktop](../Visualization/media/orbit.webp) · [Phone](../Visualization/media/orbit-mobile.webp) · [GIF](../Visualization/media/orbit.gif) · [60 fps film](../Visualization/media/orbit.mp4) | 235 modules in both layouts |

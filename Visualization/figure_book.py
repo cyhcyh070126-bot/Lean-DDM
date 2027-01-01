@@ -55,7 +55,8 @@ def inventory():
         paths = {p.relative_to(ROOT).as_posix() for ext in ("*.png", "*.svg")
                  for p in ROOT.rglob(ext) if not p.relative_to(ROOT).parts[0].startswith(".")
                  and "node_modules" not in p.parts}
-    paths.discard("docs/figures/proof-graph.svg")
+    # Both animations reproduce the same network as the static printed plate.
+    paths.difference_update({"docs/figures/proof-graph.svg", "docs/figures/proof-graph-motion.svg"})
     paths = {k for k in paths if not k.endswith(("-mobile.png", "-mobile.svg"))
              and not (k.endswith(".png") and k[:-4] + ".svg" in paths)}
     assert sorted(r.path for r in rows) == sorted(paths), paths ^ {r.path for r in rows}

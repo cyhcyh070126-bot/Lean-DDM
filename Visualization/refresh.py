@@ -21,10 +21,11 @@ FILMS = (
     "dark-cinema export 1920 40", "dark-portrait export 1120 18", "dark-cinema gif 832",
 )
 RENDERERS = """build.py single.py foundations.py tree.js pair.js single.js volume.js
-viewer.html.in single.html.in scene_math.py scene_math.json hero.cjs rotation.cjs vector.cjs poster.cjs
+viewer.html.in single.html.in scene_math.py scene_math.json hero.cjs rotation.cjs svg_motion.py vector.cjs poster.cjs
 poster_pdf.py network_sheet.py render.cjs sweeps.py""".split()
 STILLS = ["proof-graph" + suffix for suffix in
-          (".pdf", ".svg", ".png", ".avif", "-mobile.avif", "-mobile.svg", "-mobile.png")]
+          (".pdf", ".svg", ".png", ".avif", "-mobile.avif", "-mobile.svg", "-mobile.png",
+           "-motion.svg", "-motion-mobile.svg")]
 
 
 def run(*args, cwd=HERE):
