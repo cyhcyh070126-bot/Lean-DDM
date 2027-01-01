@@ -188,6 +188,26 @@ def check_vertex_data():
     print("Vertex BDDC checked on 101 spectral rows and 17 trace nodes.")
 
 
+def check_landing_math(source):
+    """Leave space for two mounts of the README before the first paint.
+
+    GitHub's math-renderer charges one unit per expression and per opening
+    brace. The 2,000-unit total was observed in the client in January 2027.
+    Check the page as a whole, including content inside closed disclosures.
+    """
+    parts = re.finditer(
+        r"^(\x60{3}|~~~)([^\n]*)\n([\s\S]*?)^\1[ \t]*$|\$([^$\n]+)\$", source, re.M
+    )
+    expressions = [m[3] if m[1] else m[4] for m in parts
+                   if not m[1] or m[2].strip() == "math"]
+    units = sum(1 + expr.count("{") for expr in expressions)
+    if 2 * units > 2000:
+        raise ValueError(f"README mathematics may be truncated on a second render ({units} per pass)")
+    if source.count("<var>") != source.count("</var>"):
+        raise ValueError("Unpaired inline variable in README")
+    print(f"README mathematics: {len(expressions)} expressions, {units} units per pass.")
+
+
 def check():
     check_vertex_data()
     from check_diagrams import verify
@@ -206,6 +226,7 @@ def check():
     print(len(targets), "local links and embeds checked across", len(files), "documents")
 
     main = read(ROOT / "README.md")
+    check_landing_math(main)
     for block in re.findall(r"<picture>(.*?)</picture>", main, flags=re.S):
         assert "max-width:" in block and "-mobile." in block, block[:120]
     graph, manifest = build()
