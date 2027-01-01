@@ -2755,8 +2755,8 @@ On the P2 mesh, we compare a fixed relaxation factor of 0.1 with IQN-ILS using t
 
 | Solver | Steps <br> Residual | Trace <br> Force |
 |---|---:|---:|
-| Fixed | 118 <br> 9.46 × 10<sup>−8</sup> | 2.094% <br> 23.16% |
-| IQN-ILS | 24 <br> 7.13 × 10<sup>−8</sup> | 2.094% <br> 23.16% |
+| Fixed | 118 <br> $9.46\times10^{-8}$ | 2.094% <br> 23.16% |
+| IQN-ILS | 24 <br> $7.13\times10^{-8}$ | 2.094% <br> 23.16% |
 
 [Equation (27) of Wang et al.](https://arxiv.org/html/2606.08796v2#S2.E27) sums the <var>L</var><sup>2</sup> norms of the displacement increments in both subdomains. The residual in the table measures the defect of the unaccelerated map <var>T</var> relative to the norm of the tied FE trace $x_{\mathrm{FE}}$.
 
